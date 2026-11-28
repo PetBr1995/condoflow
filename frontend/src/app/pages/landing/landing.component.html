@@ -15,8 +15,9 @@
       <!-- Desktop Nav -->
       <nav class="lp-nav-links">
         <a (click)="scrollToSection('bento')">Recursos</a>
-        <a (click)="scrollToSection('demonstracao')">Demonstração</a>
-        <a (click)="scrollToSection('visoes')">Visões do Sistema</a>
+        <a (click)="scrollToSection('comparativo')">Comparativo</a>
+        <a (click)="scrollToSection('pilares')">Pilares</a>
+        <a (click)="scrollToSection('depoimentos')">Depoimentos</a>
         <a (click)="scrollToSection('precos')">Planos</a>
         <a (click)="scrollToSection('faq')">Dúvidas Frequentes</a>
       </nav>
@@ -42,8 +43,9 @@
     @if (menuMobileAberto) {
       <div class="lp-mobile-dropdown">
         <a (click)="scrollToSection('bento')">Recursos</a>
-        <a (click)="scrollToSection('demonstracao')">Demonstração</a>
-        <a (click)="scrollToSection('visoes')">Visões do Sistema</a>
+        <a (click)="scrollToSection('comparativo')">Comparativo</a>
+        <a (click)="scrollToSection('pilares')">Pilares</a>
+        <a (click)="scrollToSection('depoimentos')">Depoimentos</a>
         <a (click)="scrollToSection('precos')">Planos</a>
         <a (click)="scrollToSection('faq')">Dúvidas Frequentes</a>
         <div class="lp-mobile-actions">
@@ -105,6 +107,29 @@
           <mat-icon class="icon-blue">cloud_done</mat-icon>
           <span>100% Web: Direto no Navegador ou Celular</span>
         </span>
+      </div>
+
+      <!-- 2.1 Faixa de Estatísticas de Impacto (Stats Strip) -->
+      <div class="lp-stats-strip">
+        <div class="stats-item">
+          <div class="stats-number">&lt; 1s</div>
+          <div class="stats-label">Liberação Facial no Totem</div>
+        </div>
+        <div class="stats-divider"></div>
+        <div class="stats-item">
+          <div class="stats-number">Zero Obras</div>
+          <div class="stats-label">Opera com Webcam Comum USB</div>
+        </div>
+        <div class="stats-divider"></div>
+        <div class="stats-item">
+          <div class="stats-number">100% Web</div>
+          <div class="stats-label">Sem Obrigar App Pesado</div>
+        </div>
+        <div class="stats-divider"></div>
+        <div class="stats-item">
+          <div class="stats-number">-85%</div>
+          <div class="stats-label">Mensagens no WhatsApp do Síndico</div>
+        </div>
       </div>
 
       <!-- 3. Interactive Hero Simulator (App Window Frame) -->
@@ -277,6 +302,97 @@
     </div>
   </section>
 
+  <!-- 4.1 Seção Comparativa: O Modelo Antigo vs. O Modelo CondoFlow -->
+  <section id="comparativo" class="lp-comparativo-section">
+    <div class="lp-section-container">
+      <div class="lp-section-header">
+        <span class="lp-tag lp-tag-amber">TRANSFORMAÇÃO REAL</span>
+        <h2>O fim do improviso e das dores de cabeça na rotina do condomínio.</h2>
+        <p>Veja por que os síndicos estão trocando cadernos rasurados, planilhas soltas e grupos caóticos pelo CondoFlow.</p>
+      </div>
+
+      <div class="comparativo-grid">
+        <!-- Card Antes: O Modelo Tradicional -->
+        <div class="comparativo-card card-antes">
+          <div class="comp-badge badge-antes">
+            <mat-icon>warning</mat-icon>
+            <span>MODELO ANTIGO &amp; DESGASTANTE</span>
+          </div>
+          <h3>Como a maioria dos condomínios ainda sofre:</h3>
+          <ul class="comp-list">
+            <li>
+              <mat-icon class="icon-danger">close</mat-icon>
+              <div>
+                <strong>Cadernos de papel na guarita:</strong>
+                <span>Entregas extraviadas e falta de recibo oficial ao morador.</span>
+              </div>
+            </li>
+            <li>
+              <mat-icon class="icon-danger">close</mat-icon>
+              <div>
+                <strong>Tags e cartões RFID:</strong>
+                <span>Custo contínuo com reposição, perdas frequentes e riscos de clonagem.</span>
+              </div>
+            </li>
+            <li>
+              <mat-icon class="icon-danger">close</mat-icon>
+              <div>
+                <strong>WhatsApp pessoal do síndico:</strong>
+                <span>Mensagens em fins de semana cobrando reservas e reclamando de barulho.</span>
+              </div>
+            </li>
+            <li>
+              <mat-icon class="icon-danger">close</mat-icon>
+              <div>
+                <strong>Assembleias esvaziadas:</strong>
+                <span>Falta de quórum para aprovação de obras e atritos desnecessários entre vizinhos.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card Depois: Com o CondoFlow -->
+        <div class="comparativo-card card-depois">
+          <div class="comp-badge badge-depois">
+            <mat-icon>verified</mat-icon>
+            <span>COM O CONDOFLOW</span>
+          </div>
+          <h3>A tranquilidade da gestão moderna e conectada:</h3>
+          <ul class="comp-list">
+            <li>
+              <mat-icon class="icon-success">check_circle</mat-icon>
+              <div>
+                <strong>Biometria facial autônoma:</strong>
+                <span>Entrada liberada em 1 segundo por inteligência artificial com qualquer webcam.</span>
+              </div>
+            </li>
+            <li>
+              <mat-icon class="icon-success">check_circle</mat-icon>
+              <div>
+                <strong>Notificação instantânea de pacotes:</strong>
+                <span>Morador recebe aviso com código seguro de retirada no segundo em que a encomenda chega.</span>
+              </div>
+            </li>
+            <li>
+              <mat-icon class="icon-success">check_circle</mat-icon>
+              <div>
+                <strong>Chamados e reservas sem atrito:</strong>
+                <span>Agendamento com prevenção automática de conflitos e chamados documentados com fotos.</span>
+              </div>
+            </li>
+            <li>
+              <mat-icon class="icon-success">check_circle</mat-icon>
+              <div>
+                <strong>Votações e enquetes auditáveis:</strong>
+                <span>Decisões democráticas com 1 voto por unidade direto pelo celular dos moradores.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. Product Deep-Dive (Visão Síndico, Portaria e Morador) -->
   <section id="visoes" class="lp-visoes-section">
     <div class="lp-section-container">
@@ -377,6 +493,140 @@
             </div>
           </div>
         }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.1 Os 3 Pilares da Gestão Inteligente -->
+  <section id="pilares" class="lp-pilares-section">
+    <div class="lp-section-container">
+      <div class="lp-section-header">
+        <span class="lp-tag">ARQUITETURA DE VALOR</span>
+        <h2>Os três pilares que sustentam um condomínio moderno e seguro.</h2>
+        <p>Estrutura integrada para eliminar a sobrecarga do síndico e trazer previsibilidade total à administração.</p>
+      </div>
+
+      <div class="pilares-grid">
+        <!-- Pilar 1 -->
+        <div class="pilar-card">
+          <div class="pilar-num">01</div>
+          <div class="pilar-icon-box blue">
+            <mat-icon>shield</mat-icon>
+          </div>
+          <h3>Portaria &amp; Segurança Autônoma</h3>
+          <p>
+            Controle de acessos com reconhecimento facial deep learning (YuNet + SFace), pré-autorização de convidados via link de selfie no WhatsApp e histórico de cada entrada auditado com foto.
+          </p>
+          <ul class="pilar-features">
+            <li><mat-icon>check</mat-icon> Totem com estabilização anti-blur</li>
+            <li><mat-icon>check</mat-icon> Zero chaves ou cartões físicos</li>
+            <li><mat-icon>check</mat-icon> Conforme LGPD de ponta a ponta</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="pilar-card">
+          <div class="pilar-num">02</div>
+          <div class="pilar-icon-box emerald">
+            <mat-icon>sync_alt</mat-icon>
+          </div>
+          <h3>Operação &amp; Convivência Sem Fricção</h3>
+          <p>
+            Triagem de encomendas em 5 segundos por transportadora, protocolo anti-extravio, reservas de áreas de lazer por turnos e mural de comunicados oficiais com confirmação de leitura.
+          </p>
+          <ul class="pilar-features">
+            <li><mat-icon>check</mat-icon> Código anti-fraude para pacotes</li>
+            <li><mat-icon>check</mat-icon> Fim das reservas em duplicidade</li>
+            <li><mat-icon>check</mat-icon> Livro de ocorrências digital com fotos</li>
+          </ul>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="pilar-card">
+          <div class="pilar-num">03</div>
+          <div class="pilar-icon-box indigo">
+            <mat-icon>balance</mat-icon>
+          </div>
+          <h3>Governança &amp; Democracia Digital</h3>
+          <p>
+            Assembleias virtuais e enquetes transparentes com validação de 1 voto por unidade, repositório digital de convenções e atas em PDF, e relatórios claros para assembleias de prestação de contas.
+          </p>
+          <ul class="pilar-features">
+            <li><mat-icon>check</mat-icon> Votações com apuração em tempo real</li>
+            <li><mat-icon>check</mat-icon> Centralização de atas e regimentos</li>
+            <li><mat-icon>check</mat-icon> Relatórios auditáveis para o conselho</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.2 Prova Social: A Experiência de Quem Vive o Condomínio -->
+  <section id="depoimentos" class="lp-depoimentos-section">
+    <div class="lp-section-container">
+      <div class="lp-section-header">
+        <span class="lp-tag">QUEM USA RECOMENDA</span>
+        <h2>Validado por quem vivencia a rotina condominial todos os dias.</h2>
+        <p>A percepção real de quem administra, opera a portaria e mora no condomínio.</p>
+      </div>
+
+      <div class="depoimentos-grid">
+        <!-- Depoimento 1: Síndico -->
+        <div class="depoimento-card">
+          <div class="depoimento-stars">
+            <mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon>
+          </div>
+          <p class="depoimento-quote">
+            "Gerencio 4 condomínios e meu maior pesadelo eram as mensagens de moradores cobrando encomendas ou reclamando de reservas. Com o CondoFlow, ganhei mais de 12 horas livres por semana e a prestação de contas é 100% transparente."
+          </p>
+          <div class="depoimento-author">
+            <div class="author-avatar sindico">
+              <mat-icon>admin_panel_settings</mat-icon>
+            </div>
+            <div class="author-info">
+              <strong>Dr. Marcelo Albuquerque</strong>
+              <span>Síndico Profissional · 240 unidades</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Depoimento 2: Porteiro -->
+        <div class="depoimento-card">
+          <div class="depoimento-stars">
+            <mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon>
+          </div>
+          <p class="depoimento-quote">
+            "Nos horários de pico, acumular entregadores na portaria era motivo de estresse diário. Hoje, com a leitura facial e o cadastro rápido de pacotes com código, o atendimento flui em segundos e não temos mais nenhum extravio."
+          </p>
+          <div class="depoimento-author">
+            <div class="author-avatar porteiro">
+              <mat-icon>security</mat-icon>
+            </div>
+            <div class="author-info">
+              <strong>Valdemir Santos</strong>
+              <span>Líder de Portaria · Residencial Flores</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Depoimento 3: Moradora -->
+        <div class="depoimento-card">
+          <div class="depoimento-stars">
+            <mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon>
+          </div>
+          <p class="depoimento-quote">
+            "Entrar com as mãos ocupadas de sacolas e a porta liberar só com meu rosto é maravilhoso! Além disso, recebo o aviso no celular assim que minhas compras chegam na portaria. Mudou completamente a convivência no prédio."
+          </p>
+          <div class="depoimento-author">
+            <div class="author-avatar moradora">
+              <mat-icon>person</mat-icon>
+            </div>
+            <div class="author-info">
+              <strong>Dra. Camila Nogueira</strong>
+              <span>Condômina e Médica · Apto 402</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
