@@ -2,7 +2,7 @@
 
 # 🏢 CondoFlow
 ### Plataforma SaaS de Gestão Condominial & Portaria Autônoma com IA
-**Desenvolvida com Engenharia Agêntica (AI Tech Team), Spec-Driven Development (SDD) e RAG**
+**Desenvolvida com Engenharia Agêntica (AI Tech Team), Engenharia de Contexto, Spec-Driven Development (SDD) e RAG**
 
 [![Angular](https://img.shields.io/badge/Angular-18.2-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
 [![Django](https://img.shields.io/badge/Django-5.0+-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
@@ -10,6 +10,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-Deep%20Learning-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 [![Capacitor](https://img.shields.io/badge/Capacitor-Mobile%20Ready-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
+[![Context Engineering](https://img.shields.io/badge/Context%20Engineering-Token%20Optimized-f59e0b?style=for-the-badge)](docs/knowledge/)
 [![SDD](https://img.shields.io/badge/Methodology-SDD%20%2B%20RAG-10b981?style=for-the-badge)](docs/knowledge/)
 
 <p align="center">
@@ -28,9 +29,9 @@ Todo o ciclo de vida deste projeto foi concebido e acelerado através de **Engen
 
 ---
 
-## 🤖 Engenharia Agêntica, SDD & RAG
+## 🤖 Engenharia Agêntica, SDD, RAG & Engenharia de Contexto
 
-Este repositório serve como referência de como utilizar **Modelos de Linguagem e Agentes Autônomos como uma Equipe de Engenharia Real**, eliminando desenvolvimento improvisado e assegurando código limpo, testável e estritamente tipado.
+Este repositório serve como referência de como utilizar **Modelos de Linguagem e Agentes Autônomos como uma Equipe de Engenharia Real**, eliminando desenvolvimento improvisado e assegurando código limpo, testável e estritamente tipado através de rigorosa **Engenharia de Contexto**.
 
 ```mermaid
 flowchart TD
@@ -66,7 +67,15 @@ flowchart TD
 ### 2. Spec-Driven Development (SDD) & Governança
 - **Modo Completo:** Novas funcionalidades ou módulos críticos exigem a elaboração de especificações em `specs/<id-feature>/` contendo `01-spec-po.md`, `02-design-ui.md` e `03-plan-tech.md` antes de qualquer alteração no código.
 - **Modo Direto:** Correções pontuais e refinamentos de performance seguem diretamente para plano técnico e validação estrita sem burocracia desnecessária.
-- **Economia de Contexto & Zero Alucinações:** Configuração do `.geminiignore` e injeção direcionada dos arquivos de RAG em `docs/knowledge/` garantem que os agentes operem com precisão milimétrica sobre a arquitetura real.
+
+### 3. Engenharia de Contexto (Context Engineering) & Otimização de Tokens
+A performance e a assertividade dos agentes decorrem diretamente da **curadoria e governança do contexto injetado**:
+- **Otimização da Janela de Contexto (`.geminiignore`):** Expurgou-se sistematicamente ruídos de alta densidade (árvores de `node_modules/`, `dist/`, `.angular/`, ambientes virtuais `venv/`, caches `__pycache__/`, lockfiles extensos e binários de pesos de IA `*.onnx` de 38MB). Isso garante 100% da capacidade de atenção do modelo alocada estritamente no código e na lógica do sistema.
+- **Arquitetura de Contexto em Três Camadas (Layered Context):**
+  1. *Camada Estrutural (Invariantes):* Regras arquiteturais fixas, convenções de pasta e scripts obrigatórios (`.agents/rules/arquitetura.md` e `sdd-workflow.md`).
+  2. *Camada de Domínio (RAG Leve / Single Source of Truth):* Base viva de conhecimento contendo regras de negócio, design tokens de UI e contratos de API (`docs/knowledge/`).
+  3. *Camada Operacional (Sob Demanda):* Especificações dinâmicas por feature (`specs/`) e arquivos de código ativos na tarefa.
+- **Ancoragem Semântica (Grounding) Anti-Alucinação:** Os agentes operam ancorados em contratos pré-definidos de API (rotas, payloads e status codes) e tokens visuais pré-estabelecidos, eliminando criação de endpoints fantasmas ou quebras de integração entre o frontend Angular e o backend Django.
 
 ---
 
