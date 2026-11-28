@@ -8,18 +8,20 @@
         </div>
         <div class="lp-brand-text">
           <span class="lp-brand-name">CondoFlow</span>
-          <span class="lp-version-badge">v2.0</span>
         </div>
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="lp-nav-links">
-        <a (click)="scrollToSection('bento')">Recursos</a>
-        <a (click)="scrollToSection('comparativo')">Comparativo</a>
-        <a (click)="scrollToSection('pilares')">Pilares</a>
-        <a (click)="scrollToSection('depoimentos')">Depoimentos</a>
-        <a (click)="scrollToSection('precos')">Planos</a>
-        <a (click)="scrollToSection('faq')">Dúvidas Frequentes</a>
+      <nav class="lp-nav-links" (mouseleave)="onNavMouseLeave()">
+        <a #navLink data-section="bento" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('bento')" [class.active]="secaoAtiva === 'bento'">Recursos</a>
+        <a #navLink data-section="comparativo" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('comparativo')" [class.active]="secaoAtiva === 'comparativo'">Comparativo</a>
+        <a #navLink data-section="pilares" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('pilares')" [class.active]="secaoAtiva === 'pilares'">Pilares</a>
+        <a #navLink data-section="depoimentos" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('depoimentos')" [class.active]="secaoAtiva === 'depoimentos'">Depoimentos</a>
+        <a #navLink data-section="precos" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('precos')" [class.active]="secaoAtiva === 'precos'">Planos</a>
+        <a #navLink data-section="faq" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('faq')" [class.active]="secaoAtiva === 'faq'">Dúvidas Frequentes</a>
+        
+        <!-- Barra de Destaque Inferior Deslizante Suave -->
+        <span class="nav-sliding-underline" [ngStyle]="underlineStyle"></span>
       </nav>
 
       <!-- Desktop CTAs -->
