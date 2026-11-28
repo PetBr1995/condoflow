@@ -1,189 +1,243 @@
-# CondoFlow - Sistema Inteligente de Gestão Condominial
+<div align="center">
 
-Plataforma fullstack moderna para gestão integrada de condomínios residenciais e comerciais, simplificando a comunicação entre a administração (síndicos) e os moradores.
+# 🏢 CondoFlow
+### Plataforma SaaS de Gestão Condominial & Portaria Autônoma com IA
+**Desenvolvida com Engenharia Agêntica (AI Tech Team), Spec-Driven Development (SDD) e RAG**
 
----
+[![Angular](https://img.shields.io/badge/Angular-18.2-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
+[![Django](https://img.shields.io/badge/Django-5.0+-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-Deep%20Learning-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
+[![Capacitor](https://img.shields.io/badge/Capacitor-Mobile%20Ready-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
+[![SDD](https://img.shields.io/badge/Methodology-SDD%20%2B%20RAG-10b981?style=for-the-badge)](docs/knowledge/)
 
-## 🏢 Arquitetura Multi-Tenancy (SaaS Comercial)
-
-O sistema agora é **Multi-Condomínio**. Isso significa que múltiplos condomínios usam a mesma instalação com isolamento total dos dados:
-- O **Síndico A** gerencia exclusivamente o Condomínio A.
-- O **Síndico B** gerencia exclusivamente o Condomínio B.
-- Ao cadastrar um morador com o código da unidade (ex: `FLORES-A101-XXXX`), o sistema identifica o condomínio automaticamente e isola o acesso do morador.
-
-### 👥 Contas de Teste Pré-Configuradas
-
-| Perfil | Condomínio | CPF / Usuário | Senha | Código de Convite da Unidade |
-| :--- | :--- | :--- | :--- | :--- |
-| **SuperAdmin (SaaS)** | Administração Geral | `99999999999` | `admin123` | - |
-| **Síndico 1** | *Residencial Flores de Manaus* | `00000000000` | `admin123` | `FLORES-A101-QVMY` (Apto 101) |
-| **Síndico 2** | *Condomínio Parque do Sol* | `11111111111` | `admin123` | `PARQUE-B202-MXQS` (Apto 202) |
+<p align="center">
+  <b>Solução completa de portaria autônoma biométrica e governança predial em tempo real, combinando Deep Learning local com arquitetura corporativa moderna.</b>
+</p>
 
 ---
 
-## 🚀 Principais Funcionalidades
+</div>
 
-- **Autenticação Segura JWT:** Autenticação stateless via JSON Web Tokens com perfis diferenciados (*Role-Based Access Control*).
-- **Cadastro por Convite / Código de Unidade:** Moradores só podem se cadastrar vinculados à sua unidade informando o código exclusivo gerado pela administração (ex: `BLOCO-APTO-XXXX`).
-- **Acesso Descomplicado por CPF:** Moradores utilizam o número do CPF para acesso direto, com sanitização automática de caracteres.
-- **Módulo de Portaria & Encomendas:**
-  - Registro de pacotes e correspondências recebidas na portaria (Mercado Livre, Amazon, Correios, Shopee, etc.).
-  - Geração automática de código de retirada por unidade.
-  - Baixa e confirmação de entrega ao morador com 1 clique.
-- **Mural de Avisos & Comunicados:**
-  - Publicação de informativos oficiais pelo síndico.
-  - Sinalização de comunicados urgentes em destaque.
-- **Módulo de Reservas de Áreas Comuns:**
-  - Catálogo de espaços (Salão de Festas, Churrasqueira, Quadra, Espaço Gourmet) com capacidade e taxas.
-  - Agendamento por data e período (*Dia Inteiro*, *Manhã*, *Tarde*, *Noite*).
-  - Validação automática anti-conflito (impede reservas duplicadas no mesmo horário).
-  - Painel de aprovação/rejeição com 1 clique para o síndico.
-- **Gestão de Chamados e Ocorrências:**
-  - Abertura de chamados por categoria (Hidráulica, Elétrica, Áreas Comuns, Segurança, Barulho, Outros).
-  - Controle de prioridades (*Baixa*, *Média*, *Alta*, *Urgente*).
-  - Ciclo de vida (*Aberto*, *Em Andamento*, *Concluído*, *Cancelado*).
-  - Suporte a fotos e respostas da administração.
-- **Quadro de Avisos e Comunicados:** Publicação de avisos pelo síndico com destaque para recados urgentes.
-- **Dashboard Analítico:** Métricas consolidadas em tempo real com gráficos interativos.
-- **Painel Administrativo do Síndico:** Cadastro de unidades, geração de códigos de convite e gestão de condôminos.
+## 📌 Sumário Executivo
+
+O **CondoFlow** é um ecossistema SaaS *multi-tenant* de alta disponibilidade voltado para a modernização da gestão e segurança condominial. A plataforma integra um **Totem de Portaria Autônomo** com reconhecimento facial por redes neurais profundas (executadas localmente via ONNX), aplicativo do morador responsivo e empacotável para Android/iOS via Capacitor, além de um painel administrativo completo para síndicos e administradoras.
+
+Todo o ciclo de vida deste projeto foi concebido e acelerado através de **Engenharia de Software Agêntica**, utilizando agentes autônomos especializados atuando como um time técnico disciplinado sob os rigores do **Spec-Driven Development (SDD)** e recuperação de conhecimento com **RAG**.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🤖 Engenharia Agêntica, SDD & RAG
 
-### Backend
-- **Python 3.11+**
-- **Django 5.0+** & **Django REST Framework**
-- **SimpleJWT** (Autenticação JWT)
-- **Django CORS Headers**
-- **SQLite** (Desenvolvimento) / **PostgreSQL** (Produção)
-- **Pillow** (Processamento e upload de fotos)
+Este repositório serve como referência de como utilizar **Modelos de Linguagem e Agentes Autônomos como uma Equipe de Engenharia Real**, eliminando desenvolvimento improvisado e assegurando código limpo, testável e estritamente tipado.
 
-### Frontend
-- **Angular 18** (Standalone Components)
-- **TypeScript**
-- **Angular Material & CDK**
-- **Chart.js** (Gráficos analíticos)
-- **RxJS**
+```mermaid
+flowchart TD
+    subgraph RAG ["📚 RAG & Context Base (docs/knowledge/)"]
+        RN["regras-negocio.md<br/>Regras de Domínio e Permissões"]
+        DS["design-system.md<br/>Tokens CSS e Diretrizes Visuais"]
+        CA["contratos-api.md<br/>Contratos REST, Auth e Schemas"]
+    end
+
+    subgraph Agents ["🤖 AI Agents Team (Hierarquia de Papéis)"]
+        PO["Product Owner Agent<br/>Requisitos e User Stories"]
+        TL["Tech Lead Agent<br/>Arquitetura e Contratos de API"]
+        UX["UI/UX Designer Agent<br/>Wireframes e Tokens Visuais"]
+        DEV["Developer Agent<br/>Implementação, Tipagem e Testes"]
+    end
+
+    subgraph SDD ["📐 Spec-Driven Development (Dois Ritmos)"]
+        M1["Modo Completo (Novas Features)<br/>specs/id-feature/ (01-po, 02-ui, 03-tech)"]
+        M2["Modo Direto (Bugs e Otimizações)<br/>Tech-Lead + Dev direto com validação estrita"]
+    end
+
+    RAG --> Agents
+    Agents --> SDD
+    SDD --> CODE["💻 Código de Produção (Angular 18 + Django 5)"]
+```
+
+### 1. Papéis Especializados da Equipe de IA
+- **Product Owner (PO):** Define épicos, histórias de usuário, fluxos de jornada e critérios de aceitação rigorosos.
+- **Tech Lead:** Modela a arquitetura de dados, contratos REST, estratégias de multi-tenancy e validações de segurança.
+- **UI/UX Designer:** Garante fidelidade ao Design System (estilo SaaS refinado Linear/Stripe), acessibilidade WCAG e ergonomia de totem.
+- **Developer (Dev):** Implementa os componentes Standalone, services RxJS reativos, serializers Django e suítes de testes unitários.
+
+### 2. Spec-Driven Development (SDD) & Governança
+- **Modo Completo:** Novas funcionalidades ou módulos críticos exigem a elaboração de especificações em `specs/<id-feature>/` contendo `01-spec-po.md`, `02-design-ui.md` e `03-plan-tech.md` antes de qualquer alteração no código.
+- **Modo Direto:** Correções pontuais e refinamentos de performance seguem diretamente para plano técnico e validação estrita sem burocracia desnecessária.
+- **Economia de Contexto & Zero Alucinações:** Configuração do `.geminiignore` e injeção direcionada dos arquivos de RAG em `docs/knowledge/` garantem que os agentes operem com precisão milimétrica sobre a arquitetura real.
 
 ---
 
-## 📁 Estrutura do Projeto
+## 👁️ Pipeline de Visão Computacional & Deep Learning
 
-```text
+Diferente de soluções convencionais que dependem de APIs externas pagas e com latência de rede, o **CondoFlow executa inferência biométrica de alta precisão 100% no backend local**:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Morador as 👤 Morador / Visitante
+    participant Totem as 🖥️ Totem de Acesso (Angular HUD)
+    participant API as 🛡️ API Portaria (Django)
+    participant YuNet as 🧠 YuNet CNN (Detecção & Alinhamento)
+    participant SFace as 🧬 SFace (Extrator de Embeddings 128D)
+    participant DB as 🗄️ Base de Biometrias
+
+    Morador->>Totem: Enquadra o rosto na câmera
+    Totem->>Totem: Dispara anel de contagem regressiva (2s de estabilização)
+    Totem->>API: POST /api/portaria/identificar-face/ (Base64 JPEG)
+    API->>YuNet: Detecta face e alinha 5 marcos (olhos, nariz, boca)
+    YuNet-->>API: Bounding box e matriz alinhada
+    API->>SFace: Extrai vetor numérico normalizado de 128 dimensões
+    SFace-->>API: Embedding facial 128D
+    API->>DB: Calcula Cosseno de Similaridade contra faces ativas
+    alt Similaridade >= 0.50 (Calibrado)
+        API->>DB: Registra Log de Acesso (status: autorizado)
+        API-->>Totem: 200 OK (status: autorizado, nome, unidade, score)
+        Totem-->>Morador: HUD Esmeralda + Liberação de Catraca
+    else Similaridade < 0.50 ou não detectado
+        API->>DB: Registra Tentativa com foto (status: negado)
+        API-->>Totem: 200 OK (status: negado, motivo)
+        Totem-->>Morador: HUD Carmim + Instrução de Suporte
+    end
+```
+
+### Destaques Técnicos da Biometria:
+- **Detecção & Alinhamento CNN (YuNet):** Modelo convolucional leve (232 KB) capaz de detectar faces mesmo com rotações de até 45° e variações de luminosidade.
+- **Vetorização Facial (SFace):** Topologia MobileFaceNet/ResNet treinada para gerar representações densas em espaço euclidiano (128D).
+- **Eliminação de Falsos Positivos:** Limiar mínimo calibrado em `0.50` (50% de similaridade angular de cosseno), garantindo que parentes próximos ou indivíduos semelhantes sem cadastro sejam rigorosamente bloqueados.
+- **Mitigação de Motion Blur:** O Totem frontend conta com anel dinâmico SVG de contagem regressiva (2 segundos) no escaneamento manual, forçando foco postural e estabilização de cena antes do envio do frame.
+
+---
+
+## 🏛️ Arquitetura do Sistema
+
+```
 condoflow/
-├── backend/                  # API REST com Django
-│   ├── manage.py
-│   ├── requirements.txt
-│   ├── core/                 # Configurações globais (settings, urls, asgi/wsgi)
-│   ├── condominio/           # Módulos, regras de negócio, serializers e views
-│   └── media/                # Diretório de uploads (fotos de chamados e perfis)
+├── backend/                              # Backend Django REST Framework (Python 3.12)
+│   ├── core/                             # Configurações globais, JWT e roteamento raiz
+│   ├── condominio/                       # Aplicação central de domínio condominial
+│   │   ├── models.py                     # Entidades Multi-Tenancy (Condominio, Usuario, Acesso, etc.)
+│   │   ├── views.py                      # ViewSets REST e endpoints da Portaria
+│   │   ├── serializers.py                # Serializadores com validação defensiva
+│   │   ├── permissions.py                # RBAC (IsSindico, Morador, Portaria)
+│   │   ├── facial_engine.py              # Motor biométrico com YuNet e SFace ONNX
+│   │   ├── tests.py                      # Suíte de testes automatizados de integração
+│   │   └── models_weights/               # Pesos das Redes Neurais (YuNet CNN + SFace)
+│   ├── requirements.txt                  # Dependências Python fixadas
+│   └── manage.py
 │
-└── frontend/                 # Interface SPA com Angular 18
-    ├── package.json
-    ├── angular.json
-    └── src/
-        ├── app/
-        │   ├── components/   # Navbar e componentes reutilizáveis
-        │   ├── guards/       # AuthGuard de proteção de rotas
-        │   ├── interceptors/ # Interceptor JWT automático
-        │   ├── pages/        # Telas (login, cadastro, dashboard, chamados, moradores)
-        │   └── services/     # Serviços de comunicação HTTP
-        └── index.html
+├── frontend/                             # Frontend SPA Angular 18 & Mobile Capacitor
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── components/               # Navbar, Command Palette, Modais
+│   │   │   ├── guards/                   # AuthGuard e RedirectAuthenticatedGuard
+│   │   │   ├── interceptors/             # Injeção automática de JWT Bearer Token
+│   │   │   ├── pages/                    # Módulos de tela (Acessos, Encomendas, Reservas, etc.)
+│   │   │   └── services/                 # Camada de comunicação HTTP reativa com RxJS
+│   │   ├── styles.css                    # Design System tokens (Cores, espaçamento, tipografia)
+│   │   └── index.html
+│   ├── capacitor.config.json             # Configuração para empacotamento nativo Android
+│   └── package.json                      # Scripts de build, test e lint estrito
+│
+├── .agents/                              # Governança de Agentes de IA
+│   └── rules/
+│       ├── arquitetura.md                # Mapa técnico real e scripts de validação
+│       └── sdd-workflow.md               # Regras dos dois ritmos de desenvolvimento
+│
+├── docs/
+│   └── knowledge/                        # RAG Local (Base de Conhecimento Rápida)
+│       ├── regras-negocio.md             # Regras de isolamento, permissões e fluxos
+│       ├── design-system.md              # Tokens de interface, tipografia e acessibilidade
+│       └── contratos-api.md              # Endpoints, contratos JSON e códigos de erro
+│
+└── .geminiignore                         # Regras de economia de contexto e tokens
 ```
 
 ---
 
-## 💻 Como Executar o Projeto Localmente
+## ⚡ Principais Módulos do Produto
 
-### 1. Configurando e Executando o Backend (Django)
-
-1. Abra o terminal na pasta `condoflow/backend`:
-   ```bash
-   cd condoflow/backend
-   ```
-
-2. Crie e ative o ambiente virtual Python:
-   ```bash
-   # Windows (PowerShell):
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-
-   # Linux/macOS:
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-
-3. Instale as dependências:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Execute as migrações do banco de dados:
-   ```bash
-   python manage.py makemigrations
-   python manage.py migrate
-   ```
-
-5. Crie o usuário administrador (Síndico Principal):
-   ```bash
-   python manage.py createsuperuser
-   ```
-
-6. Inicie o servidor da API:
-   ```bash
-   python manage.py runserver
-   ```
-   A API estará disponível em: `http://127.0.0.1:8000/api/`  
-   O painel administrativo em: `http://127.0.0.1:8000/admin/`
+| Módulo | Descrição | Tecnologias Chave |
+| :--- | :--- | :--- |
+| **Portaria & Totem Inteligente** | Leitura facial em tempo real com HUD visual, detecção de rostos, histórico auditável com fotos e liberação automática. | OpenCV, YuNet, SFace, Angular HUD, Canvas API |
+| **Multi-Tenancy Comercial** | Suporte a múltiplos condomínios independentes com planos comercializáveis (*Trial, Básico, Pro, Enterprise*). | Django Multi-Tenancy, Unique Slugs |
+| **Gestão de Encomendas** | Cadastro rápido de entregas na portaria (Mercado Livre, Correios, Shopee) e baixa com carimbo de retirada. | Django REST, Angular Reactive Forms |
+| **Reservas Anti-Conflito** | Agendamento de áreas comuns (churrasqueiras, salões) com validação rígida de sobreposição de horários. | Django QuerySets, Validação de Conflito |
+| **Controle de Visitantes** | Geração de pré-autorizações com códigos de acesso únicos prefixados (`CF-XXXXXX`) e validade temporal. | Django Signals, Tokens Alfanuméricos |
+| **Assembleias & Enquetes** | Votações digitais democráticas com validação de voto único por unidade habitacional. | Restrições `unique_together`, RxJS |
 
 ---
 
-### 2. Configurando e Executando o Frontend (Angular)
+## 🧪 Padrões de Código e Qualidade
 
-1. Abra um segundo terminal na pasta `condoflow/frontend`:
-   ```bash
-   cd condoflow/frontend
-   ```
+O projeto impõe validações automatizadas antes de qualquer entrega:
 
-2. Instale as dependências Node.js:
-   ```bash
-   npm install
-   ```
-
-3. Certifique-se de que o arquivo `src/app/config.ts` aponta para o backend local:
-   ```typescript
-   export const API_CONFIG = {
-     baseUrl: 'http://127.0.0.1:8000/api/'
-   };
-   ```
-
-4. Inicie o servidor de desenvolvimento:
-   ```bash
-   npm start
-   # ou: npx ng serve
-   ```
-
-5. Acesse no navegador:
-   `http://localhost:4200`
+- **TypeScript Estrito:** Proibição de tipos genéricos `any`, tipagem rigorosa para todas as respostas HTTP e interfaces de componentes.
+- **Linting de Tipos:** Executado via `npm run lint` (`tsc --noEmit`).
+- **Build de Produção Angular:** `npm run build` (`ng build`) com zero avisos de depreciação ou tags órfãs.
+- **Suíte de Testes do Backend:** `python manage.py test condominio` com cobertura de fluxos de login, permissões, reservas e persistência biométrica.
 
 ---
 
-## 🔑 Endpoints Principais da API
+## 🚀 Como Executar o Projeto Localmente
 
-| Método | Endpoint | Descrição | Acesso |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/token/` | Obtenção do token JWT (Login por CPF) | Público |
-| `POST` | `/api/token/refresh/` | Renovação do token JWT | Autenticado |
-| `GET/POST` | `/api/usuarios/` | Cadastro de moradores (POST) e listagem (GET) | POST (Público) / GET (Síndico) |
-| `GET` | `/api/usuarios/me/` | Dados do usuário logado | Autenticado |
-| `GET/POST` | `/api/enderecos/` | Gestão de apartamentos e códigos de convite | Síndico |
-| `GET/POST` | `/api/chamados/` | Listagem e abertura de chamados | Autenticado |
-| `PUT/PATCH/DELETE` | `/api/chamados/{id}/` | Atualização de status e exclusão | Síndico |
-| `GET/POST` | `/api/avisos/` | Quadro de avisos e comunicados | GET (Todos) / POST (Síndico) |
-| `GET` | `/api/dashboard/` | Métricas resumidas e analíticas | Autenticado |
+### Pré-requisitos
+- **Node.js** (v18 ou superior) e **npm**
+- **Python** (v3.11 ou v3.12)
+- Câmera/Webcam funcional (para testes do Totem Biométrico)
+
+### 1. Inicializando o Backend (Django)
+```bash
+cd backend
+python -m venv venv
+
+# Ativação no Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+# No Linux/Mac:
+# source venv/bin/activate
+
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py test condominio  # Validação dos testes
+python manage.py runserver 0.0.0.0:8000
+```
+> O backend estará disponível em `http://127.0.0.1:8000/api/`.
+
+### 2. Inicializando o Frontend (Angular 18)
+```bash
+cd frontend
+npm install
+npm run lint    # Checagem estrita de tipagem
+npm run build   # Validação do build de produção
+npm start       # Inicia o servidor de desenvolvimento
+```
+> O frontend estará disponível em `http://localhost:4200/`.
 
 ---
 
-## 📄 Licença
-Distribuído sob licença privada. Desenvolvido para modernização da gestão condominial.
+## 👥 Contas de Acesso para Testes
+
+O banco de dados de desenvolvimento possui credenciais configuradas para teste imediato de todos os perfis:
+
+| Perfil | Condomínio Vinculado | CPF (Login) | Senha | Acesso / Permissão |
+| :--- | :--- | :--- | :--- | :--- |
+| **SuperAdmin** | Gestão SaaS Global | `99999999999` | `admin123` | Painel Django Admin e Métricas Globais |
+| **Síndico** | Residencial Flores de Manaus | `00000000000` | `admin123` | Gestão Total, Aprovação de Reservas, Moradores |
+| **Síndico 2** | Condomínio Parque do Sol | `11111111111` | `admin123` | Isolamento Multi-Tenancy (outro condomínio) |
+
+---
+
+## 👨‍💻 Autor & Contato
+
+Projeto desenvolvido e arquitetado por **Peterson Silva**.
+
+- **GitHub:** [@PetBr1995](https://github.com/PetBr1995)
+- **Repositório do Projeto:** [github.com/PetBr1995/condoflow](https://github.com/PetBr1995/condoflow)
+
+---
+
+<div align="center">
+  <sub>Construído com excelência técnica, Inteligência Artificial de ponta e metodologia ágil orientada a especificações.</sub>
+</div>
