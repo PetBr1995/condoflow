@@ -240,9 +240,9 @@
 /* 2. Hero Section */
 .lp-hero {
   position: relative;
-  padding: 60px 24px 80px;
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-  border-bottom: 1px solid #e2e8f0;
+  padding: 40px 24px 80px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .lp-hero-container {
@@ -652,7 +652,7 @@
 /* 4. Bento Grid */
 .lp-bento-section, .lp-visoes-section, .lp-precos-section {
   padding: 80px 24px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .lp-section-container {
@@ -1254,8 +1254,8 @@
 /* 7. Seção de FAQ */
 .lp-faq-section {
   padding: 100px 0;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
 }
 
 .lp-faq-accordion {
@@ -1331,8 +1331,8 @@
 
 /* 8. Footer */
 .lp-footer {
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
   padding-top: 60px;
 }
 
@@ -1478,9 +1478,9 @@
 /* 2. Seção Comparativa Antes vs Depois */
 .lp-comparativo-section {
   padding: 80px 0;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
 }
 
 .lp-tag-amber {
@@ -1714,8 +1714,8 @@
 /* 4. Seção de Prova Social em Triângulo */
 .lp-depoimentos-section {
   padding: 80px 0;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
 }
 
 .depoimentos-grid {
