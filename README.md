@@ -240,7 +240,7 @@ O banco de dados de desenvolvimento possui credenciais configuradas para teste i
 
 ## 👨‍💻 Autor & Contato
 
-Projeto desenvolvido e arquitetado por **Peterson Silva**.
+Projeto desenvolvido e arquitetado por **Peterson Brito**.
 
 - **GitHub:** [@PetBr1995](https://github.com/PetBr1995)
 - **Repositório do Projeto:** [github.com/PetBr1995/condoflow](https://github.com/PetBr1995/condoflow)
