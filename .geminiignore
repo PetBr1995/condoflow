@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.next/
+.angular/
+coverage/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+*.min.js
+*.map
+venv/
+__pycache__/
+*.pyc
+*.onnx
+db.sqlite3
+media/
