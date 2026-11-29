@@ -3195,3 +3195,198 @@
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   PROPOSTA 1: EDITORIAL TECH GRID + HALO ATMOSFÉRICO + MAGIC CARD LIGHT
+   (Unificação de profundidade nas 4 seções claras: Demo, Comparativo, Pilares, FAQ)
+   ========================================================================== */
+
+.lp-demo-section,
+.lp-comparativo-section,
+.lp-pilares-section,
+.lp-faq-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.085) 0%, rgba(56, 189, 248, 0.03) 45%, transparent 75%),
+    #f8fafc !important;
+  border-top: none !important;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Malha Arquitetônica de Pontos (desaparece suavemente nas bordas) */
+.lp-demo-section::before,
+.lp-comparativo-section::before,
+.lp-pilares-section::before,
+.lp-faq-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.095) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 35%, #000000 18%, transparent 85%);
+  mask-image: radial-gradient(ellipse 85% 78% at 50% 35%, #000000 18%, transparent 85%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Linha Luminosa em Gradiente no Topo de Cada Seção Clara */
+.lp-demo-section::after,
+.lp-comparativo-section::after,
+.lp-pilares-section::after,
+.lp-faq-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, rgba(37, 99, 235, 0.28) 50%, transparent 95%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lp-demo-section .lp-demo-container,
+.lp-comparativo-section .lp-section-container,
+.lp-pilares-section .lp-section-container,
+.lp-faq-section .lp-section-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Tags Refinadas nas Seções Claras (com superfície elevada e borda azul suave) */
+.lp-comparativo-section .lp-tag,
+.lp-pilares-section .lp-tag,
+.lp-faq-section .lp-tag {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  padding: 5px 14px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+}
+
+.lp-comparativo-section .lp-tag-amber {
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.25);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.06);
+}
+
+/* Stats Strip Elevado sobre o Canvas Gelo + Grid */
+.lp-demo-section .lp-stats-strip {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 18px 40px -12px rgba(15, 23, 42, 0.09);
+}
+
+/* Magic Card Light — Comparativo & Pilares */
+.comparativo-card,
+.pilar-card {
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+  --spotlight-opacity: 0;
+  --gradient-size: 260px;
+
+  position: relative;
+  border: 1px solid transparent !important;
+  border-radius: 16px !important;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 28px -10px rgba(15, 23, 42, 0.07) !important;
+}
+
+.comparativo-card::after,
+.pilar-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    var(--light-surface-glow, rgba(37, 99, 235, 0.05)) 0%,
+    transparent 75%
+  );
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.comparativo-card > *,
+.pilar-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Card Antes (Spotlight Vermelho/Âmbar Discreto) */
+.comparativo-card.card-antes {
+  --light-surface-glow: rgba(239, 68, 68, 0.045);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fffcfc 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ef4444 0%,
+      #fca5a5 35%,
+      #e2e8f0 100%
+    ) border-box !important;
+}
+
+/* Card Depois (Spotlight Azul CondoFlow + Leve Glow) */
+.comparativo-card.card-depois {
+  --light-surface-glow: rgba(37, 99, 235, 0.055);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #2563eb 0%,
+      #60a5fa 35%,
+      #bfdbfe 100%
+    ) border-box !important;
+  box-shadow:
+    0 1px 2px rgba(37, 99, 235, 0.06),
+    0 16px 36px -10px rgba(37, 99, 235, 0.14) !important;
+}
+
+/* Cards de Pilares (Branco Puro Elevado + Spotlight Azul CondoFlow) */
+.pilar-card {
+  --light-surface-glow: rgba(37, 99, 235, 0.05);
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fcfdff 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #2563eb 0%,
+      #60a5fa 35%,
+      #e2e8f0 100%
+    ) border-box !important;
+}
+
+.pilar-card:hover {
+  box-shadow:
+    0 2px 4px rgba(37, 99, 235, 0.06),
+    0 16px 32px -10px rgba(37, 99, 235, 0.13) !important;
+}
+
+/* FAQ Items Elevados em Branco Puro sobre o Canvas Gelo + Grid */
+.lp-faq-section .faq-item {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 6px 18px -8px rgba(15, 23, 42, 0.06);
+}
+
+.lp-faq-section .faq-item:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.lp-faq-section .faq-item.open {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow:
+    0 2px 4px rgba(37, 99, 235, 0.06),
+    0 14px 30px -10px rgba(37, 99, 235, 0.14);
+}

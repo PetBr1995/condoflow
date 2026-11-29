@@ -528,7 +528,11 @@
 
       <div class="comparativo-grid">
         <!-- Card Antes: O Modelo Tradicional -->
-        <div class="comparativo-card card-antes" data-reveal="left" data-delay="1">
+        <div class="comparativo-card card-antes"
+             data-reveal="left"
+             data-delay="1"
+             (mousemove)="onCtaMouseMove($event)"
+             (mouseleave)="onCtaMouseLeave($event)">
           <div class="comp-badge badge-antes">
             <mat-icon>warning</mat-icon>
             <span>MODELO ANTIGO &amp; DESGASTANTE</span>
@@ -567,7 +571,11 @@
         </div>
 
         <!-- Card Depois: Com o CondoFlow -->
-        <div class="comparativo-card card-depois" data-reveal="right" data-delay="2">
+        <div class="comparativo-card card-depois"
+             data-reveal="right"
+             data-delay="2"
+             (mousemove)="onCtaMouseMove($event)"
+             (mouseleave)="onCtaMouseLeave($event)">
           <div class="comp-badge badge-depois">
             <mat-icon>verified</mat-icon>
             <span>COM O CONDOFLOW</span>
@@ -729,7 +737,11 @@
 
       <div class="pilares-grid">
         <!-- Pilar 1 -->
-        <div class="pilar-card" data-reveal="up" data-delay="1">
+        <div class="pilar-card"
+             data-reveal="up"
+             data-delay="1"
+             (mousemove)="onCtaMouseMove($event)"
+             (mouseleave)="onCtaMouseLeave($event)">
           <div class="pilar-num">01</div>
           <div class="pilar-icon-box blue">
             <mat-icon>shield</mat-icon>
@@ -746,7 +758,11 @@
         </div>
 
         <!-- Pilar 2 -->
-        <div class="pilar-card" data-reveal="up" data-delay="2">
+        <div class="pilar-card"
+             data-reveal="up"
+             data-delay="2"
+             (mousemove)="onCtaMouseMove($event)"
+             (mouseleave)="onCtaMouseLeave($event)">
           <div class="pilar-num">02</div>
           <div class="pilar-icon-box emerald">
             <mat-icon>sync_alt</mat-icon>
@@ -763,7 +779,11 @@
         </div>
 
         <!-- Pilar 3 -->
-        <div class="pilar-card" data-reveal="up" data-delay="3">
+        <div class="pilar-card"
+             data-reveal="up"
+             data-delay="3"
+             (mousemove)="onCtaMouseMove($event)"
+             (mouseleave)="onCtaMouseLeave($event)">
           <div class="pilar-num">03</div>
           <div class="pilar-icon-box indigo">
             <mat-icon>balance</mat-icon>
