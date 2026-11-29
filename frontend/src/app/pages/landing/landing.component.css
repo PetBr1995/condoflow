@@ -594,7 +594,7 @@
 
 .lp-demo-section .lp-section-header {
   text-align: center;
-  max-width: 820px;
+  max-width: 1140px;
   margin: 0 auto 48px auto;
 }
 
@@ -654,10 +654,10 @@
 }
 
 .lp-demo-section .lp-section-header h2 {
-  font-size: 2.35rem;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
-  color: #0f2942;
+  letter-spacing: -0.03em;
+  color: #0b1528;
   line-height: 1.25;
   margin: 0 0 16px;
 }
@@ -666,7 +666,8 @@
   font-size: 1.05rem;
   color: #475569;
   line-height: 1.6;
-  margin: 0;
+  max-width: 740px;
+  margin: 0 auto;
 }
 
 @media (min-width: 768px) {
@@ -1233,25 +1234,24 @@
 }
 
 .bento-header-text {
-  max-width: 700px;
+  flex: 1;
+  min-width: 0;
 }
 
 .bento-header-text h2 {
-  font-size: 2.25rem;
+  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   margin: 0 0 14px 0;
   line-height: 1.25;
   color: #ffffff;
-  background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
-.bento-header-text p {
+.lp-bento-section .bento-header-text p {
   font-size: 1.05rem;
   color: #94a3b8;
   margin: 0;
+  max-width: 700px;
   line-height: 1.6;
 }
 
@@ -1837,8 +1837,23 @@
 
 .lp-section-header {
   text-align: center;
-  max-width: 760px;
+  max-width: 1140px;
   margin: 0 auto 50px auto;
+}
+
+/* Efeito de Destaque Gradiente nos Títulos (padrão editorial da marca) */
+.title-accent {
+  background: linear-gradient(90deg, #1d3f6e 0%, #2563eb 55%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.title-accent-dark {
+  background: linear-gradient(90deg, #93c5fd 0%, #38bdf8 55%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .lp-tag {
@@ -1852,10 +1867,10 @@
 }
 
 .lp-section-header h2 {
-  font-size: 2.25rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
   font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.025em;
+  color: #0b1528;
+  letter-spacing: -0.03em;
   margin: 0 0 14px 0;
   line-height: 1.25;
 }
@@ -1863,7 +1878,8 @@
 .lp-section-header p {
   font-size: 1.05rem;
   color: #64748b;
-  margin: 0;
+  max-width: 740px;
+  margin: 0 auto;
   line-height: 1.6;
 }
 
