@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChildren, ViewChild, QueryList, ElementRef, HostListener } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, ViewChildren, ViewChild, QueryList, ElementRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css'
 })
-export class LandingComponent implements OnInit, AfterViewInit {
+export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   cicloPreco: 'anual' | 'mensal' = 'anual';
   abaVisaoAtiva: 'sindico' | 'portaria' | 'morador' = 'sindico';
   menuMobileAberto: boolean = false;
@@ -27,6 +27,9 @@ export class LandingComponent implements OnInit, AfterViewInit {
   private startX: number = 0;
   private scrollLeftStart: number = 0;
 
+  // Motor de animações com gatilho no scroll (IntersectionObserver)
+  private scrollObserver: IntersectionObserver | null = null;
+
   secaoAtiva: string = '';
   underlineStyle: { left: string; width: string; opacity: number } = {
     left: '0px',
@@ -36,12 +39,49 @@ export class LandingComponent implements OnInit, AfterViewInit {
 
   @ViewChildren('navLink') navLinks!: QueryList<ElementRef<HTMLAnchorElement>>;
 
+  constructor(private hostEl: ElementRef<HTMLElement>) {}
+
   ngOnInit(): void {}
 
   ngAfterViewInit(): void {
+    this.iniciarScrollReveal();
     setTimeout(() => {
       this.atualizarSecaoAtivaPorScroll();
     }, 250);
+  }
+
+  ngOnDestroy(): void {
+    if (this.scrollObserver) {
+      this.scrollObserver.disconnect();
+      this.scrollObserver = null;
+    }
+  }
+
+  private iniciarScrollReveal(): void {
+    const targets = this.hostEl.nativeElement.querySelectorAll('[data-reveal]');
+    if (!targets.length) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      targets.forEach(el => el.classList.add('is-revealed'));
+      return;
+    }
+
+    this.scrollObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            this.scrollObserver?.unobserve(entry.target);
+          }
+        }
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    );
+
+    targets.forEach(el => this.scrollObserver?.observe(el));
   }
 
   // Métodos de navegação do Slider de Módulos

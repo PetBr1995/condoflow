@@ -142,7 +142,7 @@
   <!-- 3. Seção Dedicada: Demonstração ao Vivo da Portaria & Resultados -->
   <section id="demonstracao" class="lp-demo-section">
     <div class="lp-demo-container">
-      <div class="lp-section-header">
+      <div class="lp-section-header" data-reveal="up">
         <span class="lp-tag-cyan">
           <span class="tag-label">SIMULAÇÃO INTERATIVA DA PORTARIA</span>
           <svg class="border-beam-svg" xmlns="http://www.w3.org/2000/svg">
@@ -161,7 +161,7 @@
       </div>
 
       <!-- Simulador do Sistema (Window Frame) -->
-      <div class="lp-app-frame-wrapper">
+      <div class="lp-app-frame-wrapper" data-reveal="scale" data-delay="1">
         <div class="lp-app-frame">
           <!-- Frame Topbar -->
           <div class="frame-topbar">
@@ -269,7 +269,7 @@
       </div>
 
       <!-- Faixa de Estatísticas de Impacto (Stats Strip) -->
-      <div class="lp-stats-strip">
+      <div class="lp-stats-strip" data-reveal="up" data-delay="2">
         <div class="stats-item">
           <div class="stats-icon-pill icon-pill-blue">
             <mat-icon>crop_free</mat-icon>
@@ -308,7 +308,7 @@
   <!-- 4. Slider de Módulos Integrados (Showcase Interativo Estilo Apple/Linear) -->
   <section id="bento" class="lp-bento-section">
     <div class="lp-section-container">
-      <div class="lp-section-header bento-header-flex">
+      <div class="lp-section-header bento-header-flex" data-reveal="up">
         <div class="bento-header-text">
           <span class="lp-tag">MÓDULOS INTEGRADOS DE VERDADE</span>
           <h2>Tranquilidade para o síndico, <span class="title-accent-dark">agilidade para o morador</span>.</h2>
@@ -333,7 +333,7 @@
     </div>
 
     <!-- Pista do Slider Full-Bleed (sem caixa, sangrando de ponta a ponta) -->
-    <div class="bento-slider-wrapper">
+    <div class="bento-slider-wrapper" data-reveal="up" data-delay="1">
       <div class="bento-slider-track" 
            #bentoSlider 
            (scroll)="onBentoScroll()"
@@ -520,7 +520,7 @@
   <!-- 4.1 Seção Comparativa: O Modelo Antigo vs. O Modelo CondoFlow -->
   <section id="comparativo" class="lp-comparativo-section">
     <div class="lp-section-container">
-      <div class="lp-section-header">
+      <div class="lp-section-header" data-reveal="up">
         <span class="lp-tag lp-tag-amber">TRANSFORMAÇÃO REAL</span>
         <h2>O fim do improviso e das <span class="title-accent">dores de cabeça</span> na rotina.</h2>
         <p>Veja por que os síndicos estão trocando cadernos rasurados, planilhas soltas e grupos caóticos pelo CondoFlow.</p>
@@ -528,7 +528,7 @@
 
       <div class="comparativo-grid">
         <!-- Card Antes: O Modelo Tradicional -->
-        <div class="comparativo-card card-antes">
+        <div class="comparativo-card card-antes" data-reveal="left" data-delay="1">
           <div class="comp-badge badge-antes">
             <mat-icon>warning</mat-icon>
             <span>MODELO ANTIGO &amp; DESGASTANTE</span>
@@ -567,7 +567,7 @@
         </div>
 
         <!-- Card Depois: Com o CondoFlow -->
-        <div class="comparativo-card card-depois">
+        <div class="comparativo-card card-depois" data-reveal="right" data-delay="2">
           <div class="comp-badge badge-depois">
             <mat-icon>verified</mat-icon>
             <span>COM O CONDOFLOW</span>
@@ -611,13 +611,13 @@
   <!-- 5. Product Deep-Dive (Visão Síndico, Portaria e Morador) -->
   <section id="visoes" class="lp-visoes-section">
     <div class="lp-section-container">
-      <div class="lp-section-header">
+      <div class="lp-section-header" data-reveal="up">
         <span class="lp-tag">EXPERIÊNCIA DEDICADA</span>
         <h2>Feito para quem <span class="title-accent-dark">administra, opera e vive</span> no condomínio.</h2>
       </div>
 
       <!-- Segmented Tabs (idêntico ao toggle de preços) -->
-      <div class="visoes-tabs-wrapper">
+      <div class="visoes-tabs-wrapper" data-reveal="up" data-delay="1">
         <div class="visoes-tabs">
           <button type="button" [class.active]="abaVisaoAtiva === 'sindico'" (click)="abaVisaoAtiva = 'sindico'">
             <mat-icon>admin_panel_settings</mat-icon>
@@ -636,6 +636,8 @@
 
       <!-- Conteúdo da Visão -->
       <div class="visao-card"
+           data-reveal="scale"
+           data-delay="2"
            (mousemove)="onCtaMouseMove($event)"
            (mouseleave)="onCtaMouseLeave($event)">
         @if (abaVisaoAtiva === 'sindico') {
@@ -719,7 +721,7 @@
   <!-- 5.1 Os 3 Pilares da Gestão Inteligente -->
   <section id="pilares" class="lp-pilares-section">
     <div class="lp-section-container">
-      <div class="lp-section-header">
+      <div class="lp-section-header" data-reveal="up">
         <span class="lp-tag">ARQUITETURA DE VALOR</span>
         <h2>Os três pilares de um <span class="title-accent">condomínio moderno e seguro</span>.</h2>
         <p>Estrutura integrada para eliminar a sobrecarga do síndico e trazer previsibilidade total à administração.</p>
@@ -727,7 +729,7 @@
 
       <div class="pilares-grid">
         <!-- Pilar 1 -->
-        <div class="pilar-card">
+        <div class="pilar-card" data-reveal="up" data-delay="1">
           <div class="pilar-num">01</div>
           <div class="pilar-icon-box blue">
             <mat-icon>shield</mat-icon>
@@ -744,7 +746,7 @@
         </div>
 
         <!-- Pilar 2 -->
-        <div class="pilar-card">
+        <div class="pilar-card" data-reveal="up" data-delay="2">
           <div class="pilar-num">02</div>
           <div class="pilar-icon-box emerald">
             <mat-icon>sync_alt</mat-icon>
@@ -761,7 +763,7 @@
         </div>
 
         <!-- Pilar 3 -->
-        <div class="pilar-card">
+        <div class="pilar-card" data-reveal="up" data-delay="3">
           <div class="pilar-num">03</div>
           <div class="pilar-icon-box indigo">
             <mat-icon>balance</mat-icon>
@@ -783,7 +785,7 @@
   <!-- 6. Tabela de Preços e Planos -->
   <section id="precos" class="lp-precos-section">
     <div class="lp-section-container">
-      <div class="lp-section-header">
+      <div class="lp-section-header" data-reveal="up">
         <span class="lp-tag">PLANOS TRANSPARENTES</span>
         <h2>Escolha o <span class="title-accent-dark">plano ideal</span> para o tamanho do seu condomínio.</h2>
         
@@ -799,6 +801,8 @@
       <div class="pricing-cards-grid">
         <!-- Plano Essencial -->
         <div class="pricing-card"
+             data-reveal="up"
+             data-delay="1"
              (mousemove)="onCtaMouseMove($event)"
              (mouseleave)="onCtaMouseLeave($event)">
           <div class="plan-header">
@@ -823,6 +827,8 @@
 
         <!-- Plano Pro Facial (Destaque) -->
         <div class="pricing-card highlight"
+             data-reveal="up"
+             data-delay="2"
              (mousemove)="onCtaMouseMove($event)"
              (mouseleave)="onCtaMouseLeave($event)">
           <div class="plan-badge-top">MAIS ESCOLHIDO</div>
@@ -850,6 +856,8 @@
 
         <!-- Plano Enterprise -->
         <div class="pricing-card"
+             data-reveal="up"
+             data-delay="3"
              (mousemove)="onCtaMouseMove($event)"
              (mouseleave)="onCtaMouseLeave($event)">
           <div class="plan-header">
@@ -872,7 +880,7 @@
       </div>
 
       <!-- Ancoragem e Redução de Risco de Preço -->
-      <div class="pricing-risk-reversal">
+      <div class="pricing-risk-reversal" data-reveal="up" data-delay="2">
         <div class="risk-item">
           <mat-icon>lock_open</mat-icon>
           <span>Sem fidelidade obrigatória &bull; Cancele a qualquer momento</span>
@@ -892,13 +900,13 @@
   <!-- 7. Seção de FAQ Estratégico (Quebra de Objeções) -->
   <section id="faq" class="lp-faq-section">
     <div class="lp-section-container">
-      <div class="lp-section-header">
+      <div class="lp-section-header" data-reveal="up">
         <span class="lp-tag">RESPOSTAS DIRETAS</span>
         <h2>Perguntas frequentes de <span class="title-accent">síndicos e administradoras</span>.</h2>
         <p>Transparência total sobre equipamentos, custos, segurança e implantação no seu condomínio.</p>
       </div>
 
-      <div class="lp-faq-accordion">
+      <div class="lp-faq-accordion" data-reveal="up" data-delay="1">
         <!-- Pergunta 1 -->
         <div class="faq-item" [class.open]="faqAberta === 0">
           <button type="button" class="faq-question" (click)="toggleFaq(0)">
@@ -981,6 +989,7 @@
   <section class="lp-final-cta-section">
     <div class="lp-section-container">
       <div class="final-cta-box"
+           data-reveal="scale"
            (mousemove)="onCtaMouseMove($event)"
            (mouseleave)="onCtaMouseLeave($event)">
         <h2>Pronto para <span class="title-accent-dark">modernizar o seu condomínio</span>?</h2>

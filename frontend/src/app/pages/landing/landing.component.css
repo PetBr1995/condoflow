@@ -3075,3 +3075,123 @@
   font-size: 0.78rem;
   color: #64748b;
 }
+
+/* ==========================================================================
+   ANIMAÇÕES DE TRANSIÇÃO & SCROLL REVEAL (GPU 60fps — Gatilho por Scroll)
+   ========================================================================== */
+
+/* 1. Coreografia de Entrada do Hero (ao carregar a página) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroTotemIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.lp-hero-pill-wrap {
+  animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.lp-hero-title {
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.lp-hero-subtitle {
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.lp-hero-visual {
+  animation: heroTotemIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.lp-hero-bottom-centered {
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+
+/* 2. Transição Suave na Troca de Abas de Visões (Síndico / Portaria / Moradores) */
+@keyframes visaoTabSwitch {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.visao-content {
+  animation: visaoTabSwitch 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 3. Scroll Reveal Engine (IntersectionObserver -> .is-revealed) */
+[data-reveal] {
+  --reveal-delay: 0s;
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1) 0s,
+    border-color 0.25s ease 0s;
+}
+
+[data-reveal="up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-reveal="scale"] {
+  transform: translate3d(0, 22px, 0) scale(0.965);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-28px, 0, 0);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(28px, 0, 0);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Atrasos escalonados (Stagger apenas para entrada; hover responde em 0s) */
+[data-reveal][data-delay="1"] { --reveal-delay: 0.08s; }
+[data-reveal][data-delay="2"] { --reveal-delay: 0.17s; }
+[data-reveal][data-delay="3"] { --reveal-delay: 0.26s; }
+[data-reveal][data-delay="4"] { --reveal-delay: 0.35s; }
+
+/* 4. Acessibilidade: Respeita preferência do sistema por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero-pill-wrap,
+  .lp-hero-title,
+  .lp-hero-subtitle,
+  .lp-hero-visual,
+  .lp-hero-bottom-centered,
+  .visao-content {
+    animation: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
