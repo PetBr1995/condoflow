@@ -16,7 +16,6 @@
         <a #navLink data-section="bento" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('bento')" [class.active]="secaoAtiva === 'bento'">Recursos</a>
         <a #navLink data-section="comparativo" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('comparativo')" [class.active]="secaoAtiva === 'comparativo'">Comparativo</a>
         <a #navLink data-section="pilares" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('pilares')" [class.active]="secaoAtiva === 'pilares'">Pilares</a>
-        <a #navLink data-section="depoimentos" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('depoimentos')" [class.active]="secaoAtiva === 'depoimentos'">Depoimentos</a>
         <a #navLink data-section="precos" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('precos')" [class.active]="secaoAtiva === 'precos'">Planos</a>
         <a #navLink data-section="faq" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('faq')" [class.active]="secaoAtiva === 'faq'">Dúvidas Frequentes</a>
         
@@ -50,7 +49,6 @@
         <a (click)="scrollToSection('bento')">Recursos</a>
         <a (click)="scrollToSection('comparativo')">Comparativo</a>
         <a (click)="scrollToSection('pilares')">Pilares</a>
-        <a (click)="scrollToSection('depoimentos')">Depoimentos</a>
         <a (click)="scrollToSection('precos')">Planos</a>
         <a (click)="scrollToSection('faq')">Dúvidas Frequentes</a>
         <div class="lp-mobile-actions">
@@ -778,82 +776,12 @@
     </div>
   </section>
 
-  <!-- 5.2 Prova Social: A Experiência de Quem Vive o Condomínio -->
-  <section id="depoimentos" class="lp-depoimentos-section">
-    <div class="lp-section-container">
-      <div class="lp-section-header">
-        <span class="lp-tag">QUEM USA RECOMENDA</span>
-        <h2>Validado por quem vive a <span class="title-accent-dark">rotina condominial</span> todos os dias.</h2>
-        <p>A percepção real de quem administra, opera a portaria e mora no condomínio.</p>
-      </div>
-
-      <div class="depoimentos-grid">
-        <!-- Depoimento 1: Síndico -->
-        <div class="depoimento-card">
-          <div class="depoimento-stars">
-            <mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon>
-          </div>
-          <p class="depoimento-quote">
-            "Gerencio 4 condomínios e meu maior pesadelo eram as mensagens de moradores cobrando encomendas ou reclamando de reservas. Com o CondoFlow, ganhei mais de 12 horas livres por semana e a prestação de contas é 100% transparente."
-          </p>
-          <div class="depoimento-author">
-            <div class="author-avatar sindico">
-              <mat-icon>admin_panel_settings</mat-icon>
-            </div>
-            <div class="author-info">
-              <strong>Dr. Marcelo Albuquerque</strong>
-              <span>Síndico Profissional · 240 unidades</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Depoimento 2: Porteiro -->
-        <div class="depoimento-card">
-          <div class="depoimento-stars">
-            <mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon>
-          </div>
-          <p class="depoimento-quote">
-            "Nos horários de pico, acumular entregadores na portaria era motivo de estresse diário. Hoje, com a leitura facial e o cadastro rápido de pacotes com código, o atendimento flui em segundos e não temos mais nenhum extravio."
-          </p>
-          <div class="depoimento-author">
-            <div class="author-avatar porteiro">
-              <mat-icon>security</mat-icon>
-            </div>
-            <div class="author-info">
-              <strong>Valdemir Santos</strong>
-              <span>Líder de Portaria · Residencial Flores</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Depoimento 3: Moradora -->
-        <div class="depoimento-card">
-          <div class="depoimento-stars">
-            <mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon><mat-icon>star</mat-icon>
-          </div>
-          <p class="depoimento-quote">
-            "Entrar com as mãos ocupadas de sacolas e a porta liberar só com meu rosto é maravilhoso! Além disso, recebo o aviso no celular assim que minhas compras chegam na portaria. Mudou completamente a convivência no prédio."
-          </p>
-          <div class="depoimento-author">
-            <div class="author-avatar moradora">
-              <mat-icon>person</mat-icon>
-            </div>
-            <div class="author-info">
-              <strong>Dra. Camila Nogueira</strong>
-              <span>Condômina e Médica · Apto 402</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 6. Tabela de Preços e Planos -->
   <section id="precos" class="lp-precos-section">
     <div class="lp-section-container">
       <div class="lp-section-header">
         <span class="lp-tag">PLANOS TRANSPARENTES</span>
-        <h2>Escolha o <span class="title-accent">plano ideal</span> para o tamanho do seu condomínio.</h2>
+        <h2>Escolha o <span class="title-accent-dark">plano ideal</span> para o tamanho do seu condomínio.</h2>
         
         <!-- Toggle Anual / Mensal -->
         <div class="pricing-toggle">

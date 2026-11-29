@@ -1825,10 +1825,24 @@
   color: #94a3b8;
 }
 
+/* 6. Preços e Planos (ESCURO) */
 .lp-precos-section {
-  padding: 80px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 96px 24px;
+  background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0a0f1d 75%, #070b14 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-precos-section .lp-section-header h2 {
+  color: #ffffff !important;
+}
+
+.lp-precos-section .lp-tag {
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  padding: 4px 14px;
+  border-radius: 9999px;
 }
 
 .lp-section-container {
@@ -2021,14 +2035,14 @@
   font-weight: 600;
 }
 
-/* 6. Preços e Planos */
+/* 6. Preços e Planos (ESCURO) */
 .pricing-toggle {
   display: inline-flex;
   gap: 6px;
-  background: #f1f5f9;
+  background: #111827;
   padding: 4px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   margin-top: 18px;
 }
 
@@ -2038,21 +2052,25 @@
   padding: 8px 18px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #64748b;
+  color: #94a3b8;
   cursor: pointer;
   border-radius: 8px;
   transition: all 0.15s ease;
 }
 
+.pricing-toggle button:hover {
+  color: #ffffff;
+}
+
 .pricing-toggle button.active {
-  background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
 }
 
 .badge-desconto {
-  background: #dcfce7;
-  color: #15803d;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
   font-size: 0.7rem;
   padding: 2px 6px;
   border-radius: 4px;
@@ -2067,21 +2085,22 @@
 }
 
 .pricing-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: #111a2e;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 16px;
   padding: 36px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 
 .pricing-card.highlight {
-  border-color: #2563eb;
+  background: linear-gradient(180deg, #132242 0%, #0f172a 100%);
+  border-color: #3b82f6;
   border-width: 2px;
-  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 32px -4px rgba(59, 130, 246, 0.4);
 }
 
 .plan-badge-top {
@@ -2101,12 +2120,12 @@
 .plan-header h3 {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #ffffff;
   margin: 0 0 6px 0;
 }
 
 .plan-header p {
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.875rem;
   line-height: 1.5;
   margin: 0 0 20px 0;
@@ -2119,24 +2138,24 @@
   gap: 4px;
   margin-bottom: 24px;
   padding-bottom: 20px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .plan-price .currency {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #64748b;
+  color: #94a3b8;
 }
 
 .plan-price .price-val {
   font-size: 2.5rem;
   font-weight: 900;
-  color: #0f172a;
+  color: #ffffff;
   letter-spacing: -0.03em;
 }
 
 .plan-price .period {
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.85rem;
 }
 
@@ -2154,7 +2173,7 @@
   align-items: center;
   gap: 8px;
   font-size: 0.875rem;
-  color: #334155;
+  color: #cbd5e1;
   font-weight: 500;
 }
 
@@ -2162,16 +2181,17 @@
   font-size: 16px;
   width: 16px;
   height: 16px;
-  color: #059669;
+  color: #34d399;
 }
 
 .btn-plan-outline {
   display: block;
   text-align: center;
   padding: 12px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 10px;
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
   font-weight: 700;
   text-decoration: none;
   font-size: 0.9rem;
@@ -2179,43 +2199,43 @@
 }
 
 .btn-plan-outline:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .btn-plan-highlight {
   display: block;
   text-align: center;
   padding: 12px;
-  background: #0f213d;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: #ffffff;
   border-radius: 10px;
   font-weight: 700;
   text-decoration: none;
   font-size: 0.9rem;
-  box-shadow: 0 2px 8px rgba(15, 33, 61, 0.2);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
   transition: all 0.15s ease;
 }
 
 .btn-plan-highlight:hover {
-  background: #1a325a;
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
 }
 
-/* 7. Final Call to Action (CLARO) */
+/* 7. Final Call to Action (ESCURO) */
 .lp-final-cta-section {
   padding: 88px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0a0f1d 75%, #070b14 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .final-cta-box {
-  background: #0f213d;
+  background: linear-gradient(135deg, #111e38 0%, #0d1629 100%);
+  border: 1px solid rgba(96, 165, 250, 0.2);
   border-radius: 20px;
   padding: 60px 40px;
   text-align: center;
   color: #ffffff;
-  box-shadow: 0 20px 40px rgba(15, 33, 61, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
 .final-cta-box h2 {
@@ -2314,7 +2334,7 @@
   color: #38bdf8;
 }
 
-/* Redução de Risco na Tabela de Preços */
+/* Redução de Risco na Tabela de Preços (ESCURO) */
 .pricing-risk-reversal {
   display: flex;
   align-items: center;
@@ -2323,7 +2343,7 @@
   flex-wrap: wrap;
   margin-top: 40px;
   padding-top: 24px;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
 }
 
 .risk-item {
@@ -2331,7 +2351,7 @@
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  color: #475569;
+  color: #cbd5e1;
   font-weight: 500;
 }
 
@@ -2339,23 +2359,22 @@
   font-size: 18px;
   width: 18px;
   height: 18px;
-  color: #2563eb;
+  color: #60a5fa;
 }
 
-/* 7. Seção de FAQ (ESCURO) */
+/* 7. Seção de FAQ (CLARO) */
 .lp-faq-section {
-  padding: 100px 0;
-  background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0a0f1d 75%, #070b14 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 96px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .lp-faq-section .lp-section-header h2 {
-  color: #ffffff;
+  color: #0b1528 !important;
 }
 
 .lp-faq-section .lp-section-header p {
-  color: #94a3b8;
+  color: #475569;
 }
 
 .lp-faq-accordion {
@@ -2367,20 +2386,21 @@
 }
 
 .faq-item {
-  background: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.2s ease;
 }
 
 .faq-item:hover {
-  border-color: rgba(96, 165, 250, 0.35);
+  border-color: #93c5fd;
 }
 
 .faq-item.open {
-  border-color: #3b82f6;
-  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
 }
 
 .faq-question {
@@ -2395,12 +2415,12 @@
   text-align: left;
   font-size: 1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   gap: 16px;
 }
 
 .faq-question mat-icon {
-  color: #94a3b8;
+  color: #64748b;
   font-size: 20px;
   width: 20px;
   height: 20px;
@@ -2409,15 +2429,15 @@
 }
 
 .faq-item.open .faq-question mat-icon {
-  color: #60a5fa;
+  color: #2563eb;
 }
 
 .faq-answer {
   padding: 0 24px 22px 24px;
-  color: #cbd5e1;
+  color: #475569;
   font-size: 0.95rem;
   line-height: 1.65;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid #e2e8f0;
   padding-top: 16px;
 }
 
@@ -2426,7 +2446,7 @@
 }
 
 .faq-answer strong {
-  color: #ffffff;
+  color: #0f172a;
 }
 
 /* 8. Footer (ESCURO) */

@@ -109,7 +109,7 @@ export class LandingComponent implements OnInit, AfterViewInit {
   }
 
   private atualizarSecaoAtivaPorScroll(): void {
-    const secoes = ['bento', 'comparativo', 'pilares', 'depoimentos', 'precos', 'faq'];
+    const secoes = ['bento', 'comparativo', 'pilares', 'precos', 'faq'];
     const scrollPos = window.scrollY + 220;
 
     let secaoEncontrada = '';
