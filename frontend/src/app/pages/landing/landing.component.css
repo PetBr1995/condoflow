@@ -614,6 +614,75 @@
   margin-bottom: 20px;
 }
 
+/* Magic UI - Border Beam Tag */
+@property --border-beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes borderBeamSpin {
+  0% {
+    --border-beam-angle: 0deg;
+  }
+  100% {
+    --border-beam-angle: 360deg;
+  }
+}
+
+@keyframes spinBeamLegacy {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.border-beam-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  margin-bottom: 20px;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 0 4px 20px -2px rgba(2, 132, 199, 0.2);
+}
+
+.border-beam-tag::before {
+  content: '';
+  position: absolute;
+  inset: -160%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 280deg,
+    rgba(56, 189, 248, 0.8) 325deg,
+    #0284c7 355deg,
+    transparent 360deg
+  );
+  animation: spinBeamLegacy 3.5s linear infinite;
+  z-index: 1;
+}
+
+.border-beam-tag .beam-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 20px;
+  background: #e0f2fe;
+  border-radius: 9999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #0284c7;
+  position: relative;
+  z-index: 2;
+  box-shadow: inset 0 0 10px rgba(186, 230, 253, 0.4);
+}
+
 .lp-demo-section .lp-section-header h2 {
   font-size: 2.35rem;
   font-weight: 800;
@@ -729,23 +798,84 @@
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.07);
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sim-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.6);
 }
 
+/* Magic UI - Magic Card para os Mockup Cards */
+.sim-card.magic-card {
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+  --spotlight-opacity: 0;
+  --gradient-size: 200px;
+
+  isolation: isolate;
+}
+
+/* Magic Card Surface Spotlight (iluminação suave seguindo o cursor) */
+.sim-card.magic-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    var(--card-spotlight-color, rgba(56, 189, 248, 0.16)) 0%,
+    transparent 80%
+  );
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+/* Magic Card Border Spotlight (borda dinâmica acesa no ponto do cursor) */
+.sim-card.magic-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    var(--card-border-spotlight, #38bdf8) 0%,
+    rgba(255, 255, 255, 0.2) 35%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 2;
+}
+
+.sim-card.magic-card > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Preservação das cores nativas de cada card com o Magic Card */
 .sim-card-access {
+  --card-spotlight-color: rgba(56, 189, 248, 0.18);
+  --card-border-spotlight: #38bdf8;
   background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
 }
 
 .sim-card-package {
+  --card-spotlight-color: rgba(245, 158, 11, 0.18);
+  --card-border-spotlight: #fbbf24;
   background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.14) 0%, transparent 65%), #111a2d;
 }
 
 .sim-card-booking {
+  --card-spotlight-color: rgba(16, 185, 129, 0.18);
+  --card-border-spotlight: #34d399;
   background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
 }
 
