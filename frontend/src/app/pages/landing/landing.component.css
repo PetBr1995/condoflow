@@ -761,35 +761,35 @@
   background: #0b1220;
 }
 
+/* Magic UI - Magic Card para os Mockup Cards (mesma mecânica do botão do header) */
 .sim-card {
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+  --spotlight-opacity: 0;
+  --gradient-size: 200px;
+
   position: relative;
   border-radius: 14px;
   padding: 18px 20px;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
-  isolation: isolate;
+  border: 1px solid transparent;
   transform: none;
+  isolation: isolate;
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Magic UI - Magic Card para os Mockup Cards (idêntico ao botão do header) */
-.sim-card.magic-card {
-  --mouse-x: -500px;
-  --mouse-y: -500px;
-  --spotlight-opacity: 0;
-  --gradient-size: 160px;
-}
-
-/* Magic Card Surface Spotlight interno */
-.sim-card.magic-card::before {
+/* Magic Card Surface Spotlight (ilumina a superfície interna onde o mouse está) */
+.sim-card::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(
     var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
-    var(--card-surface-glow, rgba(56, 189, 248, 0.12)) 0%,
-    transparent 75%
+    rgba(255, 255, 255, 0.22) 0%,
+    var(--card-surface-glow, rgba(56, 189, 248, 0.12)) 40%,
+    transparent 80%
   );
   opacity: var(--spotlight-opacity);
   pointer-events: none;
@@ -797,53 +797,69 @@
   z-index: 1;
 }
 
-/* Magic Card Border Spotlight: Ilumina pontualmente a borda de exatamente 1px */
-.sim-card.magic-card::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
-    var(--card-border-glow-1, #ffffff) 0%,
-    var(--card-border-glow-2, #38bdf8) 40%,
-    transparent 80%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: var(--spotlight-opacity);
-  pointer-events: none;
-  transition: opacity 0.2s ease;
+.sim-card > * {
+  position: relative;
   z-index: 2;
 }
 
-.sim-card.magic-card > * {
-  position: relative;
-  z-index: 3;
-}
-
-/* Preservação das cores nativas e auras de cada card */
+/* 1. Último Acesso no Totem (Ciano / Azul) */
 .sim-card-access {
-  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
-  --card-border-glow-1: #ffffff;
-  --card-border-glow-2: #38bdf8;
   --card-surface-glow: rgba(56, 189, 248, 0.14);
+  background: 
+    linear-gradient(180deg, #112038 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #7dd3fc 25%,
+      #0284c7 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box;
+  box-shadow: 0 0 16px -2px rgba(2, 132, 199, 0.45);
 }
 
+.sim-card-access:hover {
+  transform: none;
+  box-shadow: 0 0 24px 2px rgba(56, 189, 248, 0.65);
+}
+
+/* 2. Encomenda na Portaria (Âmbar / Laranja) */
 .sim-card-package {
-  background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.14) 0%, transparent 65%), #111a2d;
-  --card-border-glow-1: #fffbeb;
-  --card-border-glow-2: #fbbf24;
   --card-surface-glow: rgba(245, 158, 11, 0.14);
+  background: 
+    linear-gradient(180deg, #241c14 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #fde047 25%,
+      #f59e0b 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box;
+  box-shadow: 0 0 16px -2px rgba(245, 158, 11, 0.45);
 }
 
+.sim-card-package:hover {
+  transform: none;
+  box-shadow: 0 0 24px 2px rgba(245, 158, 11, 0.65);
+}
+
+/* 3. Próxima Reserva Ativa (Esmeralda / Verde) */
 .sim-card-booking {
-  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
-  --card-border-glow-1: #ecfdf5;
-  --card-border-glow-2: #34d399;
   --card-surface-glow: rgba(16, 185, 129, 0.14);
+  background: 
+    linear-gradient(180deg, #0e2420 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #6ee7b7 25%,
+      #10b981 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box;
+  box-shadow: 0 0 16px -2px rgba(16, 185, 129, 0.45);
+}
+
+.sim-card-booking:hover {
+  transform: none;
+  box-shadow: 0 0 24px 2px rgba(16, 185, 129, 0.65);
 }
 
 .sim-card-header {
