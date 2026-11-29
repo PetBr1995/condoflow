@@ -23,7 +23,7 @@
 
 ## 📌 Sumário Executivo
 
-O **CondoFlow** é um ecossistema SaaS *multi-tenant* de alta disponibilidade voltado para a modernização da gestão e segurança condominial. A plataforma integra um **Totem de Portaria Autônomo** com reconhecimento facial por redes neurais profundas (executadas localmente via ONNX), aplicativo do morador responsivo e empacotável para Android/iOS via Capacitor, além de um painel administrativo completo para síndicos e administradoras.
+O **CondoFlow** é um ecossistema SaaS *multi-tenant* de alta disponibilidade voltado para a modernização da gestão e segurança condominial. A plataforma integra uma **Landing Page Comercial interativa**, um **Totem de Portaria Autônomo** com reconhecimento facial por redes neurais profundas (executadas localmente via ONNX), aplicativo do morador responsivo e empacotável para Android/iOS via Capacitor, além de um painel administrativo completo para síndicos e administradoras com identidade visual unificada.
 
 Todo o ciclo de vida deste projeto foi concebido e acelerado através de **Engenharia de Software Agêntica**, utilizando agentes autônomos especializados atuando como um time técnico disciplinado sob os rigores do **Spec-Driven Development (SDD)** e recuperação de conhecimento com **RAG**.
 
@@ -140,12 +140,12 @@ condoflow/
 ├── frontend/                             # Frontend SPA Angular 18 & Mobile Capacitor
 │   ├── src/
 │   │   ├── app/
-│   │   │   ├── components/               # Navbar, Command Palette, Modais
+│   │   │   ├── components/               # Navbar, Command Palette (Ctrl+K), Modais
 │   │   │   ├── guards/                   # AuthGuard e RedirectAuthenticatedGuard
 │   │   │   ├── interceptors/             # Injeção automática de JWT Bearer Token
-│   │   │   ├── pages/                    # Módulos de tela (Acessos, Encomendas, Reservas, etc.)
+│   │   │   ├── pages/                    # Landing Page, Dashboard, Acessos, Encomendas, Reservas, Chamados, Avisos, Documentos, Enquetes
 │   │   │   └── services/                 # Camada de comunicação HTTP reativa com RxJS
-│   │   ├── styles.css                    # Design System tokens (Cores, espaçamento, tipografia)
+│   │   ├── styles.css                    # Design System global (Paleta CondoFlow, botões, tokens)
 │   │   └── index.html
 │   ├── capacitor.config.json             # Configuração para empacotamento nativo Android
 │   └── package.json                      # Scripts de build, test e lint estrito
@@ -161,6 +161,12 @@ condoflow/
 │       ├── design-system.md              # Tokens de interface, tipografia e acessibilidade
 │       └── contratos-api.md              # Endpoints, contratos JSON e códigos de erro
 │
+├── docker-compose.yml                    # Orquestração local via Docker (Backend + Frontend)
+├── render.yaml                           # Infraestrutura como código para deploy no Render
+├── DEPLOY_GUIDE.md                       # Guia passo a passo de publicação em produção
+├── DESIGN_SYSTEM.md                      # Documentação oficial de tokens e diretrizes de UI
+├── UI_DESIGN_GUIDELINES.md               # Regras visuais e padrões de componentes
+├── .env.example                          # Modelo de variáveis de ambiente
 └── .geminiignore                         # Regras de economia de contexto e tokens
 ```
 
@@ -170,12 +176,17 @@ condoflow/
 
 | Módulo | Descrição | Tecnologias Chave |
 | :--- | :--- | :--- |
+| **Landing Page Comercial** | Página de apresentação de alta conversão com Hero 3D biométrico, Simulador Interativo da Portaria, Slider horizontal com Grab/Drag e Micro-UIs, alternância rítmica Dark/Light (Editorial Tech Grid + Magic Card) e Scroll Reveal 60fps. | Angular Standalone, IntersectionObserver, SVG Border Beam, CSS GPU Motion |
 | **Portaria & Totem Inteligente** | Leitura facial em tempo real com HUD visual, detecção de rostos, histórico auditável com fotos e liberação automática. | OpenCV, YuNet, SFace, Angular HUD, Canvas API |
-| **Multi-Tenancy Comercial** | Suporte a múltiplos condomínios independentes com planos comercializáveis (*Trial, Básico, Pro, Enterprise*). | Django Multi-Tenancy, Unique Slugs |
-| **Gestão de Encomendas** | Cadastro rápido de entregas na portaria (Mercado Livre, Correios, Shopee) e baixa com carimbo de retirada. | Django REST, Angular Reactive Forms |
-| **Reservas Anti-Conflito** | Agendamento de áreas comuns (churrasqueiras, salões) com validação rígida de sobreposição de horários. | Django QuerySets, Validação de Conflito |
-| **Controle de Visitantes** | Geração de pré-autorizações com códigos de acesso únicos prefixados (`CF-XXXXXX`) e validade temporal. | Django Signals, Tokens Alfanuméricos |
-| **Assembleias & Enquetes** | Votações digitais democráticas com validação de voto único por unidade habitacional. | Restrições `unique_together`, RxJS |
+| **Dashboard Analítico** | Visão executiva consolidada para síndicos com indicadores operacionais e gráficos interativos de chamados e acessos. | Chart.js, Angular Signals/RxJS |
+| **Multi-Tenancy Comercial** | Suporte a múltiplos condomínios independentes com planos comercializáveis (*Essencial, Pro Facial, Enterprise*). | Django Multi-Tenancy, Unique Slugs |
+| **Gestão de Encomendas** | Cadastro rápido de entregas na portaria (Mercado Livre, Amazon, Correios, Shopee), código de retirada e baixa com protocolo. | Django REST, Angular Reactive Forms |
+| **Reservas Anti-Conflito** | Agendamento de áreas comuns (churrasqueiras, salões) por turnos com validação rígida de sobreposição de horários e bloqueio administrativo. | Django QuerySets, Validação de Conflito |
+| **Chamados de Manutenção** | Abertura de ocorrências com fotos anexadas, acompanhamento de status em tempo real e histórico para prestação de contas. | Django Media Storage, Angular Material |
+| **Mural de Avisos & Documentos** | Publicação de comunicados oficiais com confirmação de leitura e repositório centralizado de atas, regimentos e PDFs. | Django FileField, RBAC |
+| **Controle de Visitantes** | Geração de pré-autorizações com códigos de acesso únicos prefixados (`CF-XXXXXX`), link de selfie e validade temporal. | Django Signals, Tokens Alfanuméricos |
+| **Assembleias & Enquetes** | Votações digitais democráticas auditáveis com validação de voto único por unidade habitacional. | Restrições `unique_together`, RxJS |
+| **Command Palette (`Ctrl+K`)** | Navegação rápida por teclado em todo o painel SaaS para máxima produtividade da equipe de gestão e portaria. | Angular HostListener, RxJS |
 
 ---
 
@@ -223,6 +234,14 @@ npm run build   # Validação do build de produção
 npm start       # Inicia o servidor de desenvolvimento
 ```
 > O frontend estará disponível em `http://localhost:4200/`.
+
+### 3. Execução via Docker & Deploy em Produção
+Se preferir subir o ambiente completo com Docker:
+```bash
+cp .env.example .env
+docker-compose up --build
+```
+Para publicar em produção (Render + Frontend SPA), consulte o guia completo em [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md) e o manifesto [render.yaml](render.yaml). Para detalhes do Design System e padrões visuais, consulte [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ---
 
