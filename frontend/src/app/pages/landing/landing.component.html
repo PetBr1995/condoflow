@@ -33,12 +33,8 @@
            class="btn-lp-primary magic-card-btn"
            (mousemove)="onCtaMouseMove($event)"
            (mouseleave)="onCtaMouseLeave($event)">
-          <span class="magic-card-border"></span>
-          <span class="magic-card-surface"></span>
-          <span class="btn-content">
-            <span>Testar 14 Dias Grátis</span>
-            <mat-icon>arrow_forward</mat-icon>
-          </span>
+          <span>Testar 14 Dias Grátis</span>
+          <mat-icon>arrow_forward</mat-icon>
         </a>
       </div>
 
@@ -89,7 +85,10 @@
 
       <!-- CTAs -->
       <div class="lp-hero-ctas">
-        <a routerLink="/cadastro" class="btn-hero-main">
+        <a routerLink="/cadastro" 
+           class="btn-hero-main magic-card-btn"
+           (mousemove)="onCtaMouseMove($event)"
+           (mouseleave)="onCtaMouseLeave($event)">
           <span>Iniciar Teste Grátis de 14 Dias</span>
           <mat-icon>arrow_forward</mat-icon>
         </a>
