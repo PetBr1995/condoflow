@@ -110,6 +110,21 @@ export class LandingComponent implements OnInit, AfterViewInit {
     this.faqAberta = this.faqAberta === index ? null : index;
   }
 
+  onCtaMouseMove(event: MouseEvent): void {
+    const el = event.currentTarget as HTMLElement;
+    const rect = el.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    el.style.setProperty('--mouse-x', `${x}px`);
+    el.style.setProperty('--mouse-y', `${y}px`);
+    el.style.setProperty('--spotlight-opacity', '1');
+  }
+
+  onCtaMouseLeave(event: MouseEvent): void {
+    const el = event.currentTarget as HTMLElement;
+    el.style.setProperty('--spotlight-opacity', '0');
+  }
+
   scrollToSection(id: string): void {
     this.menuMobileAberto = false;
     const el = document.getElementById(id);

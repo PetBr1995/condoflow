@@ -152,99 +152,116 @@
   color: #ffffff;
 }
 
-.btn-lp-primary {
+/* Magic UI - Magic Card CTA Button (Spotlight interativo que segue o mouse) */
+.magic-card-btn {
+  --mouse-x: -200px;
+  --mouse-y: -200px;
+  --spotlight-opacity: 0;
+  --gradient-size: 130px;
+  --gradient-from: #ffffff;
+  --gradient-via: #93c5fd;
+  --gradient-to: #3b82f6;
+
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   padding: 8px 18px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
   overflow: hidden;
-  isolation: isolate;
   box-shadow: 0 0 16px -2px rgba(37, 99, 235, 0.5), 0 2px 6px rgba(0, 0, 0, 0.25);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  isolation: isolate;
 }
 
-/* Magic UI - Efeito Magic Box / Border Beam com feixe de luz giratório */
-.btn-lp-primary::before {
+/* 1. Base subtle border track */
+.magic-card-btn::before {
   content: '';
   position: absolute;
-  width: 280px;
-  height: 280px;
-  top: calc(50% - 140px);
-  left: calc(50% - 140px);
-  background: conic-gradient(
-    from 0deg at 50% 50%,
-    transparent 0deg,
-    transparent 240deg,
-    rgba(59, 130, 246, 0.25) 280deg,
-    #38bdf8 320deg,
-    #93c5fd 345deg,
-    #ffffff 355deg,
-    #60a5fa 360deg
-  );
-  animation: magic-beam-spin 3s linear infinite;
-  z-index: -2;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Magic UI - Núcleo com acabamento e degradê interno */
-.btn-lp-primary::after {
-  content: '';
+/* 2. Magic Card Border Glow Layer (segue dinamicamente o cursor) */
+.magic-card-btn .magic-card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    var(--gradient-from) 0%,
+    var(--gradient-via) 25%,
+    var(--gradient-to) 55%,
+    transparent 100%
+  );
+  opacity: var(--spotlight-opacity);
+  transition: opacity 0.25s ease;
+}
+
+/* 3. Magic Card Surface Mask (deixa a borda de 1.5px visível) */
+.magic-card-btn .magic-card-surface {
   position: absolute;
   inset: 1.5px;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 60%),
-              linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  z-index: 2;
+  overflow: hidden;
   transition: background 0.25s ease;
 }
 
-.btn-lp-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 24px 2px rgba(59, 130, 246, 0.7), 0 6px 16px rgba(0, 0, 0, 0.3);
+/* 4. Magic Card Spotlight Layer (ilumina a superfície interna onde o mouse está) */
+.magic-card-btn .magic-card-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(147, 197, 253, 0.16) 45%,
+    transparent 100%
+  );
+  opacity: var(--spotlight-opacity);
+  transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.btn-lp-primary:hover::before {
-  animation-duration: 1.8s;
-}
-
-.btn-lp-primary:hover::after {
-  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.28) 0%, transparent 60%),
-              linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-}
-
-.btn-lp-primary span,
-.btn-lp-primary mat-icon {
+/* 5. Conteúdo e Ícone do Botão */
+.magic-card-btn .btn-content {
   position: relative;
-  z-index: 1;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-.btn-lp-primary mat-icon {
+.magic-card-btn mat-icon {
   font-size: 16px;
   width: 16px;
   height: 16px;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-lp-primary:hover mat-icon {
-  transform: translateX(3px);
+.magic-card-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px 2px rgba(59, 130, 246, 0.7), 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
-@keyframes magic-beam-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.magic-card-btn:hover mat-icon {
+  transform: translateX(3px);
 }
 
 .btn-lp-mobile-toggle {

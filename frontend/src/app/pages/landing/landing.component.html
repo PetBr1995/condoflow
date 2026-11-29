@@ -29,9 +29,16 @@
         <a routerLink="/login" class="btn-lp-login">
           <span>Entrar</span>
         </a>
-        <a routerLink="/cadastro" class="btn-lp-primary">
-          <span>Testar 14 Dias Grátis</span>
-          <mat-icon>arrow_forward</mat-icon>
+        <a routerLink="/cadastro" 
+           class="btn-lp-primary magic-card-btn"
+           (mousemove)="onCtaMouseMove($event)"
+           (mouseleave)="onCtaMouseLeave($event)">
+          <span class="magic-card-border"></span>
+          <span class="magic-card-surface"></span>
+          <span class="btn-content">
+            <span>Testar 14 Dias Grátis</span>
+            <mat-icon>arrow_forward</mat-icon>
+          </span>
         </a>
       </div>
 
