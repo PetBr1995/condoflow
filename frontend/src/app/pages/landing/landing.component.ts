@@ -194,6 +194,13 @@ export class LandingComponent implements OnInit, AfterViewInit {
     el.style.setProperty('--spotlight-opacity', '0');
   }
 
+  voltarParaHero(): void {
+    this.menuMobileAberto = false;
+    this.secaoAtiva = '';
+    this.underlineStyle = { ...this.underlineStyle, opacity: 0 };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   scrollToSection(id: string): void {
     this.menuMobileAberto = false;
     const el = document.getElementById(id);

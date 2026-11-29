@@ -2,14 +2,14 @@
   <!-- 1. Navbar Glassmorphism -->
   <header class="lp-navbar">
     <div class="lp-navbar-container">
-      <a routerLink="/" class="lp-brand">
+      <button type="button" class="lp-brand" (click)="voltarParaHero()" aria-label="Voltar ao início">
         <div class="lp-logo-box">
           <mat-icon>apartment</mat-icon>
         </div>
         <div class="lp-brand-text">
           <span class="lp-brand-name">CondoFlow</span>
         </div>
-      </a>
+      </button>
 
       <!-- Desktop Nav -->
       <nav class="lp-nav-links" (mouseleave)="onNavMouseLeave()">
