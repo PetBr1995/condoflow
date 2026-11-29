@@ -20,8 +20,8 @@
         <a #navLink data-section="precos" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('precos')" [class.active]="secaoAtiva === 'precos'">Planos</a>
         <a #navLink data-section="faq" (mouseenter)="onNavMouseEnter($event)" (click)="navegarPara('faq')" [class.active]="secaoAtiva === 'faq'">Dúvidas Frequentes</a>
         
-        <!-- Barra de Destaque Inferior Deslizante Suave -->
-        <span class="nav-sliding-underline" [ngStyle]="underlineStyle"></span>
+        <!-- Pilula de Destaque Deslizante Suave (Padrao do botao entrar) -->
+        <span class="nav-sliding-pill" [ngStyle]="underlineStyle"></span>
       </nav>
 
       <!-- Desktop CTAs -->

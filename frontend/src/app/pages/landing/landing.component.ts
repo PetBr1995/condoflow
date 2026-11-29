@@ -96,8 +96,8 @@ export class LandingComponent implements OnInit, AfterViewInit {
     const offsetLeft = el.offsetLeft;
     const width = el.offsetWidth;
     this.underlineStyle = {
-      left: `${offsetLeft + 6}px`,
-      width: `${Math.max(width - 12, 16)}px`,
+      left: `${offsetLeft}px`,
+      width: `${width}px`,
       opacity: 1
     };
   }
