@@ -637,11 +637,11 @@
 .beam-rect {
   fill: none;
   stroke: url(#tagBeamGradient);
-  stroke-width: 2;
+  stroke-width: 1;
   stroke-linecap: round;
   stroke-dasharray: 24 76;
   animation: beamStroke 3.5s linear infinite;
-  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.85));
+  filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.7));
 }
 
 @keyframes beamStroke {
@@ -766,27 +766,34 @@
   border-radius: 14px;
   padding: 18px 20px;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid transparent;
+  background: 
+    var(--card-base-bg, #111a2d) padding-box,
+    radial-gradient(
+      var(--gradient-size, 160px) circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      var(--card-border-glow-1, #38bdf8) 0%,
+      var(--card-border-glow-2, #0284c7) 35%,
+      rgba(255, 255, 255, 0.08) 100%
+    ) border-box;
   overflow: hidden;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  isolation: isolate;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sim-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
 }
 
-/* Magic UI - Magic Card para os Mockup Cards */
+/* Magic UI - Magic Card para os Mockup Cards (idêntico ao botão do header) */
 .sim-card.magic-card {
   --mouse-x: -500px;
   --mouse-y: -500px;
   --spotlight-opacity: 0;
-  --gradient-size: 200px;
-
-  isolation: isolate;
+  --gradient-size: 160px;
 }
 
-/* Magic Card Surface Spotlight (iluminação suave seguindo o cursor) */
+/* Magic Card Surface Spotlight interno suave */
 .sim-card.magic-card::before {
   content: '';
   position: absolute;
@@ -794,8 +801,8 @@
   border-radius: inherit;
   background: radial-gradient(
     var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
-    var(--card-spotlight-color, rgba(56, 189, 248, 0.16)) 0%,
-    transparent 80%
+    var(--card-surface-glow, rgba(56, 189, 248, 0.12)) 0%,
+    transparent 75%
   );
   opacity: var(--spotlight-opacity);
   pointer-events: none;
@@ -803,50 +810,31 @@
   z-index: 1;
 }
 
-/* Magic Card Border Spotlight (borda dinâmica acesa no ponto do cursor) */
-.sim-card.magic-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: radial-gradient(
-    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
-    var(--card-border-spotlight, #38bdf8) 0%,
-    rgba(255, 255, 255, 0.2) 35%,
-    transparent 70%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: var(--spotlight-opacity);
-  pointer-events: none;
-  transition: opacity 0.25s ease;
+.sim-card.magic-card > * {
+  position: relative;
   z-index: 2;
 }
 
-.sim-card.magic-card > * {
-  position: relative;
-  z-index: 3;
-}
-
-/* Preservação das cores nativas de cada card com o Magic Card */
+/* Preservação das cores nativas de cada card com borda exata de 1px */
 .sim-card-access {
-  --card-spotlight-color: rgba(56, 189, 248, 0.18);
-  --card-border-spotlight: #38bdf8;
-  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
+  --card-base-bg: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
+  --card-border-glow-1: #ffffff;
+  --card-border-glow-2: #38bdf8;
+  --card-surface-glow: rgba(56, 189, 248, 0.14);
 }
 
 .sim-card-package {
-  --card-spotlight-color: rgba(245, 158, 11, 0.18);
-  --card-border-spotlight: #fbbf24;
-  background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.14) 0%, transparent 65%), #111a2d;
+  --card-base-bg: radial-gradient(circle at top left, rgba(245, 158, 11, 0.14) 0%, transparent 65%), #111a2d;
+  --card-border-glow-1: #fffbeb;
+  --card-border-glow-2: #fbbf24;
+  --card-surface-glow: rgba(245, 158, 11, 0.14);
 }
 
 .sim-card-booking {
-  --card-spotlight-color: rgba(16, 185, 129, 0.18);
-  --card-border-spotlight: #34d399;
-  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
+  --card-base-bg: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
+  --card-border-glow-1: #ecfdf5;
+  --card-border-glow-2: #34d399;
+  --card-surface-glow: rgba(16, 185, 129, 0.14);
 }
 
 .sim-card-header {
