@@ -22,6 +22,11 @@ export class LandingComponent implements OnInit, AfterViewInit {
   slideAtualBento: number = 0;
   totalSlidesBento: number = 5;
 
+  // Controle de Mouse Drag (Grab)
+  isDraggingBento: boolean = false;
+  private startX: number = 0;
+  private scrollLeftStart: number = 0;
+
   secaoAtiva: string = '';
   underlineStyle: { left: string; width: string; opacity: number } = {
     left: '0px',
@@ -54,7 +59,7 @@ export class LandingComponent implements OnInit, AfterViewInit {
   }
 
   onBentoScroll(): void {
-    if (!this.bentoSliderRef) return;
+    if (!this.bentoSliderRef || this.isDraggingBento) return;
     const el = this.bentoSliderRef.nativeElement;
     const card = el.querySelector('.bento-slide-card') as HTMLElement;
     const cardWidth = card ? card.offsetWidth + 24 : 380;
@@ -69,6 +74,33 @@ export class LandingComponent implements OnInit, AfterViewInit {
     const cardWidth = card ? card.offsetWidth + 24 : 380;
     el.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
     this.slideAtualBento = index;
+  }
+
+  // Interação de Drag / Grab
+  onBentoMouseDown(event: MouseEvent): void {
+    if (!this.bentoSliderRef) return;
+    const el = this.bentoSliderRef.nativeElement;
+    this.isDraggingBento = true;
+    this.startX = event.pageX - el.offsetLeft;
+    this.scrollLeftStart = el.scrollLeft;
+  }
+
+  @HostListener('window:mousemove', ['$event'])
+  onWindowMouseMove(event: MouseEvent): void {
+    if (!this.isDraggingBento || !this.bentoSliderRef) return;
+    const el = this.bentoSliderRef.nativeElement;
+    event.preventDefault();
+    const x = event.pageX - el.offsetLeft;
+    const walk = (x - this.startX) * 1.4;
+    el.scrollLeft = this.scrollLeftStart - walk;
+  }
+
+  @HostListener('window:mouseup', [])
+  onWindowMouseUp(): void {
+    if (this.isDraggingBento) {
+      this.isDraggingBento = false;
+      this.onBentoScroll();
+    }
   }
 
   @HostListener('window:scroll', [])

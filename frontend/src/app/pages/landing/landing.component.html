@@ -333,12 +333,16 @@
         </div>
       </div>
 
-      <!-- Pista do Slider com Scroll Snap e Suporte a Touch/Swipe -->
+      <!-- Pista do Slider com Scroll Snap, Drag/Grab e Suporte a Touch/Swipe -->
       <div class="bento-slider-wrapper">
-        <div class="bento-slider-track" #bentoSlider (scroll)="onBentoScroll()">
+        <div class="bento-slider-track" 
+             #bentoSlider 
+             (scroll)="onBentoScroll()"
+             (mousedown)="onBentoMouseDown($event)"
+             [class.grabbing]="isDraggingBento">
 
           <!-- Slide 1: Biometria Facial & Totem -->
-          <div class="bento-slide-card card-totem">
+          <div class="bento-slide-card mod-card-totem">
             <div class="slide-card-top">
               <span class="slide-tag tag-blue">PORTARIA INTELIGENTE</span>
               <div class="bento-icon-box blue">
@@ -368,7 +372,7 @@
           </div>
 
           <!-- Slide 2: Gestão de Encomendas -->
-          <div class="bento-slide-card card-encomenda">
+          <div class="bento-slide-card mod-card-encomenda">
             <div class="slide-card-top">
               <span class="slide-tag tag-amber">LOGÍSTICA &amp; RECEBIMENTO</span>
               <div class="bento-icon-box amber">
@@ -398,7 +402,7 @@
           </div>
 
           <!-- Slide 3: Reservas Sem Conflito -->
-          <div class="bento-slide-card card-reserva">
+          <div class="bento-slide-card mod-card-reserva">
             <div class="slide-card-top">
               <span class="slide-tag tag-emerald">ÁREAS COMUNS &amp; LAZER</span>
               <div class="bento-icon-box emerald">
@@ -430,7 +434,7 @@
           </div>
 
           <!-- Slide 4: Chamados de Manutenção -->
-          <div class="bento-slide-card card-manutencao">
+          <div class="bento-slide-card mod-card-manutencao">
             <div class="slide-card-top">
               <span class="slide-tag tag-purple">CONSERVAÇÃO &amp; OBRAS</span>
               <div class="bento-icon-box purple">
@@ -459,7 +463,7 @@
           </div>
 
           <!-- Slide 5: Consultas e Assembleias -->
-          <div class="bento-slide-card card-assembleia">
+          <div class="bento-slide-card mod-card-assembleia">
             <div class="slide-card-top">
               <span class="slide-tag tag-teal">GOVERNANÇA &amp; DEMOCRACIA</span>
               <div class="bento-icon-box teal">
