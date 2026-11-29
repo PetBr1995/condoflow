@@ -472,27 +472,14 @@
 .icon-amber { color: #fbbf24; }
 .icon-blue { color: #60a5fa; }
 
-/* 3. Seção Dedicada: Demonstração Interativa da Portaria & Resultados */
+/* 3. Seção Dedicada: Demonstração Interativa da Portaria & Resultados (CLARO) */
 .lp-demo-section {
   position: relative;
   padding: 88px 24px 96px;
-  background: radial-gradient(ellipse at 50% -10%, #172554 0%, #080d1a 65%, #05070e 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
   overflow: hidden;
-}
-
-.lp-demo-section::before {
-  content: '';
-  position: absolute;
-  top: -150px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 900px;
-  height: 450px;
-  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 .lp-demo-section .lp-section-container {
@@ -510,17 +497,14 @@
   font-size: 2.35rem;
   font-weight: 800;
   letter-spacing: -0.035em;
-  color: #ffffff;
-  background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #0f172a;
   line-height: 1.2;
   margin: 16px 0 16px;
 }
 
 .lp-demo-section .lp-section-header p {
   font-size: 1.1rem;
-  color: #94a3b8;
+  color: #475569;
   line-height: 1.6;
 }
 
@@ -532,19 +516,18 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #0284c7;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
   padding: 6px 16px;
   border-radius: 9999px;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
 }
 
 .lp-app-frame-wrapper {
   margin-top: 0;
   margin-bottom: 44px;
   border-radius: 16px;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 45px -10px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.1);
   overflow: hidden;
   background: #0f172a;
   text-align: left;
@@ -793,9 +776,128 @@
   color: #34d399;
 }
 
-/* 4. Bento Grid */
-.lp-bento-section, .lp-visoes-section, .lp-precos-section {
+/* 4. Bento Grid (ESCURO) */
+.lp-bento-section {
+  padding: 96px 24px;
+  background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0a0f1d 75%, #070b14 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-bento-section .lp-section-header h2 {
+  color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lp-bento-section .lp-section-header p {
+  color: #94a3b8;
+}
+
+.lp-bento-section .lp-tag {
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  padding: 4px 14px;
+  border-radius: 9999px;
+}
+
+.lp-bento-section .bento-card {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.lp-bento-section .bento-card:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.lp-bento-section .bento-card h3 {
+  color: #f8fafc;
+}
+
+.lp-bento-section .bento-card p {
+  color: #94a3b8;
+}
+
+.lp-bento-section .bento-mini-preview {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-bento-section .mini-hud-box {
+  background: #1f2937;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.lp-visoes-section {
+  padding: 96px 24px;
+  background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0a0f1d 75%, #070b14 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-visoes-section .lp-section-header h2 {
+  color: #ffffff;
+}
+
+.lp-visoes-section .lp-section-header p {
+  color: #94a3b8;
+}
+
+.lp-visoes-section .visoes-tabs button {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+}
+
+.lp-visoes-section .visoes-tabs button:hover {
+  background: #1f2937;
+  color: #ffffff;
+}
+
+.lp-visoes-section .visoes-tabs button.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+}
+
+.lp-visoes-section .visao-card {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+.lp-visoes-section .visao-text h3 {
+  color: #ffffff;
+}
+
+.lp-visoes-section .visao-text p {
+  color: #94a3b8;
+}
+
+.lp-visoes-section .visao-bullets li {
+  color: #e2e8f0;
+}
+
+.lp-visoes-section .metric-pill {
+  background: #1f2937;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.lp-visoes-section .metric-pill strong {
+  color: #60a5fa;
+}
+
+.lp-visoes-section .metric-pill span {
+  color: #94a3b8;
+}
+
+.lp-precos-section {
   padding: 80px 24px;
+  background: #ffffff;
   border-bottom: 1px solid #f1f5f9;
 }
 
@@ -1258,9 +1360,11 @@
   transform: translateY(-1px);
 }
 
-/* 7. Final Call to Action */
+/* 7. Final Call to Action (CLARO) */
 .lp-final-cta-section {
-  padding: 80px 24px;
+  padding: 88px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .final-cta-box {
@@ -1395,11 +1499,20 @@
   color: #2563eb;
 }
 
-/* 7. Seção de FAQ */
+/* 7. Seção de FAQ (ESCURO) */
 .lp-faq-section {
   padding: 100px 0;
-  background: #ffffff;
-  border-top: 1px solid #f1f5f9;
+  background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0a0f1d 75%, #070b14 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-faq-section .lp-section-header h2 {
+  color: #ffffff;
+}
+
+.lp-faq-section .lp-section-header p {
+  color: #94a3b8;
 }
 
 .lp-faq-accordion {
@@ -1411,20 +1524,20 @@
 }
 
 .faq-item {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.2s ease;
 }
 
 .faq-item:hover {
-  border-color: #cbd5e1;
+  border-color: rgba(96, 165, 250, 0.35);
 }
 
 .faq-item.open {
   border-color: #3b82f6;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
 }
 
 .faq-question {
@@ -1439,12 +1552,12 @@
   text-align: left;
   font-size: 1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #ffffff;
   gap: 16px;
 }
 
 .faq-question mat-icon {
-  color: #64748b;
+  color: #94a3b8;
   font-size: 20px;
   width: 20px;
   height: 20px;
@@ -1453,15 +1566,15 @@
 }
 
 .faq-item.open .faq-question mat-icon {
-  color: #2563eb;
+  color: #60a5fa;
 }
 
 .faq-answer {
   padding: 0 24px 22px 24px;
-  color: #475569;
+  color: #cbd5e1;
   font-size: 0.95rem;
   line-height: 1.65;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding-top: 16px;
 }
 
@@ -1470,13 +1583,13 @@
 }
 
 .faq-answer strong {
-  color: #0f172a;
+  color: #ffffff;
 }
 
-/* 8. Footer */
+/* 8. Footer (ESCURO) */
 .lp-footer {
-  background: #ffffff;
-  border-top: 1px solid #f1f5f9;
+  background: #070b14;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 60px;
 }
 
@@ -1488,7 +1601,7 @@
 }
 
 .footer-brand p {
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.9rem;
   line-height: 1.6;
   max-width: 320px;
@@ -1498,13 +1611,13 @@
 .footer-col h4 {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #ffffff;
   margin: 0 0 16px 0;
 }
 
 .footer-col a, .footer-col span {
   display: block;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.85rem;
   text-decoration: none;
   margin-bottom: 10px;
@@ -1513,14 +1626,14 @@
 }
 
 .footer-col a:hover {
-  color: #0f172a;
+  color: #ffffff;
 }
 
 .footer-bottom {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 20px 0;
   text-align: center;
-  color: #94a3b8;
+  color: #64748b;
   font-size: 0.8rem;
 }
 
@@ -1580,20 +1693,18 @@
    Novos Módulos Criativos (Benchmark: uCondo, TownSq, ByDoor, SIN+)
    ========================================================================== */
 
-/* 1. Stats Strip */
+/* 1. Stats Strip (tema claro integrado à Demo) */
 .lp-stats-strip {
   display: flex;
   align-items: center;
   justify-content: space-around;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 14px;
-  padding: 18px 24px;
+  padding: 20px 24px;
   margin: 0 auto;
   max-width: 1040px;
-  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
 }
 
 .stats-item {
@@ -1604,9 +1715,9 @@
 }
 
 .stats-number {
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -1615,14 +1726,14 @@
 .stats-label {
   font-size: 0.8rem;
   font-weight: 500;
-  color: #94a3b8;
+  color: #64748b;
   margin-top: 4px;
 }
 
 .stats-divider {
   width: 1px;
   height: 36px;
-  background: rgba(255, 255, 255, 0.12);
+  background: #e2e8f0;
 }
 
 /* 2. Seção Comparativa Antes vs Depois */
@@ -1861,11 +1972,42 @@
   color: #059669;
 }
 
-/* 4. Seção de Prova Social em Triângulo */
+/* 4. Seção de Prova Social em Triângulo (ESCURO) */
 .lp-depoimentos-section {
-  padding: 80px 0;
-  background: #ffffff;
-  border-top: 1px solid #f1f5f9;
+  padding: 88px 0;
+  background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0a0f1d 75%, #070b14 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-depoimentos-section .lp-section-header h2 {
+  color: #ffffff;
+}
+
+.lp-depoimentos-section .lp-section-header p {
+  color: #94a3b8;
+}
+
+.lp-depoimentos-section .depoimento-card {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.lp-depoimentos-section .depoimento-quote {
+  color: #cbd5e1;
+}
+
+.lp-depoimentos-section .depoimento-author {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lp-depoimentos-section .author-info strong {
+  color: #ffffff;
+}
+
+.lp-depoimentos-section .author-info span {
+  color: #94a3b8;
 }
 
 .depoimentos-grid {
