@@ -450,7 +450,8 @@
   flex-wrap: wrap;
   font-size: 0.85rem;
   color: #94a3b8;
-  margin-bottom: 40px;
+  margin-top: 36px;
+  margin-bottom: 0;
 }
 
 .proof-item {
@@ -471,9 +472,77 @@
 .icon-amber { color: #fbbf24; }
 .icon-blue { color: #60a5fa; }
 
-/* 3. Interactive Hero Simulator (App Window Frame) */
+/* 3. Seção Dedicada: Demonstração Interativa da Portaria & Resultados */
+.lp-demo-section {
+  position: relative;
+  padding: 88px 24px 96px;
+  background: radial-gradient(ellipse at 50% -10%, #172554 0%, #080d1a 65%, #05070e 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.lp-demo-section::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 450px;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lp-demo-section .lp-section-container {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-demo-section .lp-section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 52px auto;
+}
+
+.lp-demo-section .lp-section-header h2 {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+  margin: 16px 0 16px;
+}
+
+.lp-demo-section .lp-section-header p {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.lp-tag-cyan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 6px 16px;
+  border-radius: 9999px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+}
+
 .lp-app-frame-wrapper {
-  margin-top: 10px;
+  margin-top: 0;
+  margin-bottom: 44px;
   border-radius: 16px;
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 45px -10px rgba(37, 99, 235, 0.25);
   overflow: hidden;
@@ -1466,6 +1535,9 @@
   .lp-hero-title {
     font-size: 2.25rem;
   }
+  .lp-demo-section .lp-section-header h2 {
+    font-size: 1.85rem;
+  }
   .frame-body {
     grid-template-columns: 1fr;
   }
@@ -1519,7 +1591,7 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
   padding: 18px 24px;
-  margin: 32px auto 44px;
+  margin: 0 auto;
   max-width: 1040px;
   box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.35);
 }
