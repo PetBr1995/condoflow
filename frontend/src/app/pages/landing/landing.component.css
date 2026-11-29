@@ -766,18 +766,9 @@
   border-radius: 14px;
   padding: 18px 20px;
   color: #ffffff;
-  border: 1px solid transparent;
-  background: 
-    var(--card-base-bg, #111a2d) padding-box,
-    radial-gradient(
-      var(--gradient-size, 160px) circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-      var(--card-border-glow-1, #38bdf8) 0%,
-      var(--card-border-glow-2, #0284c7) 35%,
-      rgba(255, 255, 255, 0.08) 100%
-    ) border-box;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
   isolation: isolate;
-  /* Card estático sem translateY no hover */
   transform: none;
 }
 
@@ -789,7 +780,7 @@
   --gradient-size: 160px;
 }
 
-/* Magic Card Surface Spotlight interno suave */
+/* Magic Card Surface Spotlight interno */
 .sim-card.magic-card::before {
   content: '';
   position: absolute;
@@ -806,28 +797,50 @@
   z-index: 1;
 }
 
-.sim-card.magic-card > * {
-  position: relative;
+/* Magic Card Border Spotlight: Ilumina pontualmente a borda de exatamente 1px */
+.sim-card.magic-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    var(--card-border-glow-1, #ffffff) 0%,
+    var(--card-border-glow-2, #38bdf8) 40%,
+    transparent 80%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
   z-index: 2;
 }
 
-/* Preservação das cores nativas de cada card com borda exata de 1px */
+.sim-card.magic-card > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Preservação das cores nativas e auras de cada card */
 .sim-card-access {
-  --card-base-bg: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
+  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
   --card-border-glow-1: #ffffff;
   --card-border-glow-2: #38bdf8;
   --card-surface-glow: rgba(56, 189, 248, 0.14);
 }
 
 .sim-card-package {
-  --card-base-bg: radial-gradient(circle at top left, rgba(245, 158, 11, 0.14) 0%, transparent 65%), #111a2d;
+  background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.14) 0%, transparent 65%), #111a2d;
   --card-border-glow-1: #fffbeb;
   --card-border-glow-2: #fbbf24;
   --card-surface-glow: rgba(245, 158, 11, 0.14);
 }
 
 .sim-card-booking {
-  --card-base-bg: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
+  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
   --card-border-glow-1: #ecfdf5;
   --card-border-glow-2: #34d399;
   --card-surface-glow: rgba(16, 185, 129, 0.14);
