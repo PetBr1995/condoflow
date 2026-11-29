@@ -198,9 +198,9 @@
   gap: 6px;
   height: 36px;
   padding: 0 14px;
-  background-color: #0f172a;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
   color: #ffffff;
-  border: 1px solid #0f172a;
+  border: 1px solid rgba(37, 99, 235, 0.9);
   border-radius: 6px;
   font-weight: 500;
   font-size: 13px;
@@ -211,9 +211,10 @@
 }
 
 .btn-principal:hover {
-  background-color: #1e293b;
-  border-color: #1e293b;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  border-color: #3b82f6;
   transform: none;
+  box-shadow: 0 0 14px -2px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-principal.grande {
@@ -272,9 +273,9 @@
   gap: 6px;
   height: 36px;
   padding: 0 14px;
-  background: #0f172a;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
   color: #ffffff;
-  border: 1px solid #0f172a;
+  border: 1px solid rgba(37, 99, 235, 0.9);
   border-radius: 6px;
   font-weight: 500;
   font-size: 13px;
@@ -283,8 +284,9 @@
 }
 
 .btn-confirmar:hover:not(:disabled) {
-  background: #1e293b;
-  border-color: #1e293b;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  border-color: #3b82f6;
+  box-shadow: 0 0 14px -2px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-cancelar {
@@ -546,9 +548,9 @@
   flex: 2;
   height: 36px;
   padding: 0 14px;
-  background: #0f172a;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
   color: #ffffff;
-  border: 1px solid #0f172a;
+  border: 1px solid rgba(37, 99, 235, 0.9);
   border-radius: 6px;
   font-weight: 500;
   font-size: 13px;
@@ -561,8 +563,9 @@
 }
 
 .btn-disparar:hover {
-  background: #1e293b;
-  border-color: #1e293b;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  border-color: #3b82f6;
+  box-shadow: 0 0 14px -2px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .preview-captura {
@@ -1239,9 +1242,9 @@
   flex: 1;
   height: 36px;
   padding: 0 12px;
-  background: #0f172a;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
   color: #ffffff;
-  border: 1px solid #0f172a;
+  border: 1px solid rgba(37, 99, 235, 0.9);
   border-radius: 6px;
   font-weight: 500;
   font-size: 13px;
@@ -1254,8 +1257,9 @@
 }
 
 .btn-scan-manual:hover:not(:disabled) {
-  background: #1e293b;
-  border-color: #1e293b;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  border-color: #3b82f6;
+  box-shadow: 0 0 14px -2px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-auto-scan {
