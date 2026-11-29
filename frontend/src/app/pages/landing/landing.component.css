@@ -1347,46 +1347,148 @@
   display: none;
 }
 
+/* Magic UI - Magic Card para os Slides de Módulos (idêntico aos cards da simulação) */
 .bento-slide-card {
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+  --spotlight-opacity: 0;
+  --gradient-size: 240px;
+
   flex: 0 0 380px;
   scroll-snap-align: start;
-  background: #111a2e !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid transparent !important;
   border-radius: 18px !important;
   padding: 26px 22px 20px 22px !important;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3) !important;
   transform: none !important;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  isolation: isolate;
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
+}
+
+/* Magic Card Surface Spotlight interno */
+.bento-slide-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.2) 0%,
+    var(--card-surface-glow, rgba(56, 189, 248, 0.14)) 40%,
+    transparent 80%
+  );
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.bento-slide-card > * {
+  position: relative;
+  z-index: 2;
 }
 
 .bento-slide-card:hover {
   transform: none !important;
 }
 
-.bento-slide-card.mod-card-totem:hover { 
-  border-color: rgba(56, 189, 248, 0.45) !important;
-  box-shadow: 0 0 24px -2px rgba(2, 132, 199, 0.35) !important;
+/* 1. Totem Facial (Ciano / Azul) */
+.bento-slide-card.mod-card-totem {
+  --card-surface-glow: rgba(56, 189, 248, 0.14);
+  background:
+    linear-gradient(180deg, #112038 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #7dd3fc 25%,
+      #0284c7 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box !important;
+  box-shadow: 0 0 16px -2px rgba(2, 132, 199, 0.45) !important;
 }
-.bento-slide-card.mod-card-encomenda:hover { 
-  border-color: rgba(245, 158, 11, 0.45) !important;
-  box-shadow: 0 0 24px -2px rgba(245, 158, 11, 0.35) !important;
+
+.bento-slide-card.mod-card-totem:hover {
+  box-shadow: 0 0 24px 2px rgba(56, 189, 248, 0.65) !important;
 }
-.bento-slide-card.mod-card-reserva:hover { 
-  border-color: rgba(16, 185, 129, 0.45) !important;
-  box-shadow: 0 0 24px -2px rgba(16, 185, 129, 0.35) !important;
+
+/* 2. Encomendas (Âmbar / Laranja) */
+.bento-slide-card.mod-card-encomenda {
+  --card-surface-glow: rgba(245, 158, 11, 0.14);
+  background:
+    linear-gradient(180deg, #241c14 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #fde047 25%,
+      #f59e0b 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box !important;
+  box-shadow: 0 0 16px -2px rgba(245, 158, 11, 0.45) !important;
 }
-.bento-slide-card.mod-card-manutencao:hover { 
-  border-color: rgba(168, 85, 247, 0.45) !important;
-  box-shadow: 0 0 24px -2px rgba(168, 85, 247, 0.35) !important;
+
+.bento-slide-card.mod-card-encomenda:hover {
+  box-shadow: 0 0 24px 2px rgba(245, 158, 11, 0.65) !important;
 }
-.bento-slide-card.mod-card-assembleia:hover { 
-  border-color: rgba(20, 184, 166, 0.45) !important;
-  box-shadow: 0 0 24px -2px rgba(20, 184, 166, 0.35) !important;
+
+/* 3. Reservas (Esmeralda / Verde) */
+.bento-slide-card.mod-card-reserva {
+  --card-surface-glow: rgba(16, 185, 129, 0.14);
+  background:
+    linear-gradient(180deg, #0e2420 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #6ee7b7 25%,
+      #10b981 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box !important;
+  box-shadow: 0 0 16px -2px rgba(16, 185, 129, 0.45) !important;
+}
+
+.bento-slide-card.mod-card-reserva:hover {
+  box-shadow: 0 0 24px 2px rgba(16, 185, 129, 0.65) !important;
+}
+
+/* 4. Manutenção (Roxo / Violeta) */
+.bento-slide-card.mod-card-manutencao {
+  --card-surface-glow: rgba(168, 85, 247, 0.14);
+  background:
+    linear-gradient(180deg, #1f1430 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #d8b4fe 25%,
+      #9333ea 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box !important;
+  box-shadow: 0 0 16px -2px rgba(147, 51, 234, 0.45) !important;
+}
+
+.bento-slide-card.mod-card-manutencao:hover {
+  box-shadow: 0 0 24px 2px rgba(168, 85, 247, 0.65) !important;
+}
+
+/* 5. Assembleias (Teal / Turquesa) */
+.bento-slide-card.mod-card-assembleia {
+  --card-surface-glow: rgba(20, 184, 166, 0.14);
+  background:
+    linear-gradient(180deg, #0d2626 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #5eead4 25%,
+      #0d9488 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box !important;
+  box-shadow: 0 0 16px -2px rgba(13, 148, 136, 0.45) !important;
+}
+
+.bento-slide-card.mod-card-assembleia:hover {
+  box-shadow: 0 0 24px 2px rgba(20, 184, 166, 0.65) !important;
 }
 
 .slide-card-top {
