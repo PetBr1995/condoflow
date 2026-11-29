@@ -382,13 +382,13 @@
   height: 14px;
 }
 
-/* Bloco Central: H1 + Subtítulo ao lado da Imagem menor (na mesma altura) */
+/* Bloco Central: H1 + Subtítulo ao lado do Totem */
 .lp-hero-split {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 40px;
-  max-width: 1060px;
+  gap: 48px;
+  max-width: 1140px;
   margin: 0 auto 36px auto;
 }
 
@@ -419,7 +419,7 @@
   text-align: left;
 }
 
-/* Imagem Menor na altura do H1 + Subtítulo */
+/* Ilustração do Totem Ampliada */
 .lp-hero-visual {
   position: relative;
   display: flex;
@@ -430,10 +430,10 @@
 
 .totem-glow-backdrop {
   position: absolute;
-  width: 280px;
-  height: 280px;
+  width: 360px;
+  height: 360px;
   background: radial-gradient(circle, rgba(37, 99, 235, 0.4) 0%, rgba(56, 189, 248, 0.18) 45%, transparent 72%);
-  filter: blur(36px);
+  filter: blur(44px);
   border-radius: 50%;
   z-index: 0;
   pointer-events: none;
@@ -449,12 +449,12 @@
 }
 
 .hero-totem-img {
-  height: 260px;
-  max-height: 270px;
+  height: 350px;
+  max-height: 370px;
   width: auto;
-  max-width: 290px;
+  max-width: 380px;
   object-fit: contain;
-  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 25px rgba(56, 189, 248, 0.3));
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 30px rgba(56, 189, 248, 0.3));
   transition: transform 0.3s ease;
 }
 
@@ -1987,9 +1987,9 @@
     margin-right: auto;
   }
   .hero-totem-img {
-    height: 200px;
-    max-height: 210px;
-    max-width: 220px;
+    height: 250px;
+    max-height: 270px;
+    max-width: 270px;
   }
   .lp-hero-ctas {
     justify-content: center;
