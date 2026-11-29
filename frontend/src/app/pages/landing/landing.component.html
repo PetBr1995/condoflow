@@ -616,24 +616,28 @@
         <h2>Feito para quem <span class="title-accent-dark">administra, opera e vive</span> no condomínio.</h2>
       </div>
 
-      <!-- Segmented Tabs -->
-      <div class="visoes-tabs">
-        <button type="button" [class.active]="abaVisaoAtiva === 'sindico'" (click)="abaVisaoAtiva = 'sindico'">
-          <mat-icon>admin_panel_settings</mat-icon>
-          <span>Para o Síndico & Administradora</span>
-        </button>
-        <button type="button" [class.active]="abaVisaoAtiva === 'portaria'" (click)="abaVisaoAtiva = 'portaria'">
-          <mat-icon>security</mat-icon>
-          <span>Para a Portaria & Segurança</span>
-        </button>
-        <button type="button" [class.active]="abaVisaoAtiva === 'morador'" (click)="abaVisaoAtiva = 'morador'">
-          <mat-icon>home</mat-icon>
-          <span>Para os Moradores</span>
-        </button>
+      <!-- Segmented Tabs (idêntico ao toggle de preços) -->
+      <div class="visoes-tabs-wrapper">
+        <div class="visoes-tabs">
+          <button type="button" [class.active]="abaVisaoAtiva === 'sindico'" (click)="abaVisaoAtiva = 'sindico'">
+            <mat-icon>admin_panel_settings</mat-icon>
+            <span>Para o Síndico & Administradora</span>
+          </button>
+          <button type="button" [class.active]="abaVisaoAtiva === 'portaria'" (click)="abaVisaoAtiva = 'portaria'">
+            <mat-icon>security</mat-icon>
+            <span>Para a Portaria & Segurança</span>
+          </button>
+          <button type="button" [class.active]="abaVisaoAtiva === 'morador'" (click)="abaVisaoAtiva = 'morador'">
+            <mat-icon>home</mat-icon>
+            <span>Para os Moradores</span>
+          </button>
+        </div>
       </div>
 
       <!-- Conteúdo da Visão -->
-      <div class="visao-card">
+      <div class="visao-card"
+           (mousemove)="onCtaMouseMove($event)"
+           (mouseleave)="onCtaMouseLeave($event)">
         @if (abaVisaoAtiva === 'sindico') {
           <div class="visao-content">
             <div class="visao-text">
@@ -644,7 +648,7 @@
                 <li><mat-icon>check_circle</mat-icon> Mural digital de avisos oficiais com confirmação de leitura</li>
                 <li><mat-icon>check_circle</mat-icon> Exportação instantânea de relatórios para prestação de contas</li>
               </ul>
-              <a routerLink="/cadastro" class="btn-visao-cta">Testar Painel do Síndico por 14 Dias</a>
+              <a routerLink="/cadastro" class="btn-visao-cta magic-card-btn" (mousemove)="onCtaMouseMove($event)" (mouseleave)="onCtaMouseLeave($event)"><span>Testar Painel do Síndico por 14 Dias</span></a>
             </div>
             <div class="visao-metric-box">
               <div class="metric-pill">
@@ -669,7 +673,7 @@
                 <li><mat-icon>check_circle</mat-icon> Triagem rápida de pacotes por transportadora com recibo digital</li>
                 <li><mat-icon>check_circle</mat-icon> Lista de visitantes pré-autorizados pelos moradores</li>
               </ul>
-              <a (click)="scrollToSection('demonstracao')" class="btn-visao-cta">Ver Simulação da Portaria</a>
+              <a (click)="scrollToSection('demonstracao')" class="btn-visao-cta magic-card-btn" (mousemove)="onCtaMouseMove($event)" (mouseleave)="onCtaMouseLeave($event)"><span>Ver Simulação da Portaria</span></a>
             </div>
             <div class="visao-metric-box">
               <div class="metric-pill">
@@ -694,7 +698,7 @@
                 <li><mat-icon>check_circle</mat-icon> Convite expresso para visitantes via link do WhatsApp</li>
                 <li><mat-icon>check_circle</mat-icon> Abertura de chamados com fotos e votação em assembleias</li>
               </ul>
-              <a routerLink="/cadastro" class="btn-visao-cta">Experimentar com Meu Condomínio</a>
+              <a routerLink="/cadastro" class="btn-visao-cta magic-card-btn" (mousemove)="onCtaMouseMove($event)" (mouseleave)="onCtaMouseLeave($event)"><span>Experimentar com Meu Condomínio</span></a>
             </div>
             <div class="visao-metric-box">
               <div class="metric-pill">
@@ -794,7 +798,9 @@
 
       <div class="pricing-cards-grid">
         <!-- Plano Essencial -->
-        <div class="pricing-card">
+        <div class="pricing-card"
+             (mousemove)="onCtaMouseMove($event)"
+             (mouseleave)="onCtaMouseLeave($event)">
           <div class="plan-header">
             <h3>Essencial</h3>
             <p>Para condomínios residenciais que buscam digitalizar avisos, encomendas e manutenções.</p>
@@ -816,7 +822,9 @@
         </div>
 
         <!-- Plano Pro Facial (Destaque) -->
-        <div class="pricing-card highlight">
+        <div class="pricing-card highlight"
+             (mousemove)="onCtaMouseMove($event)"
+             (mouseleave)="onCtaMouseLeave($event)">
           <div class="plan-badge-top">MAIS ESCOLHIDO</div>
           <div class="plan-header">
             <h3>Pro Facial</h3>
@@ -837,11 +845,13 @@
             <li><mat-icon>check</mat-icon> Histórico Auditável de Acessos</li>
             <li><mat-icon>check</mat-icon> Suporte Prioritário</li>
           </ul>
-          <a routerLink="/cadastro" class="btn-plan-highlight">Experimentar Pro por 14 Dias</a>
+          <a routerLink="/cadastro" class="btn-plan-highlight magic-card-btn" (mousemove)="onCtaMouseMove($event)" (mouseleave)="onCtaMouseLeave($event)"><span>Experimentar Pro por 14 Dias</span></a>
         </div>
 
         <!-- Plano Enterprise -->
-        <div class="pricing-card">
+        <div class="pricing-card"
+             (mousemove)="onCtaMouseMove($event)"
+             (mouseleave)="onCtaMouseLeave($event)">
           <div class="plan-header">
             <h3>Enterprise Multi-Torre</h3>
             <p>Para grandes complexos residenciais, condomínios de múltiplos blocos e administradoras.</p>
@@ -970,7 +980,9 @@
   <!-- 8. Final Call to Action Banner -->
   <section class="lp-final-cta-section">
     <div class="lp-section-container">
-      <div class="final-cta-box">
+      <div class="final-cta-box"
+           (mousemove)="onCtaMouseMove($event)"
+           (mouseleave)="onCtaMouseLeave($event)">
         <h2>Pronto para <span class="title-accent-dark">modernizar o seu condomínio</span>?</h2>
         <p>Junte-se aos condomínios que abandonaram o papel, reduziram filas e ganharam tranquilidade com o CondoFlow.</p>
         <div class="final-cta-buttons">

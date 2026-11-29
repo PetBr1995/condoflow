@@ -1776,28 +1776,101 @@
   color: #94a3b8;
 }
 
-.lp-visoes-section .visoes-tabs button {
+.visoes-tabs-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.lp-visoes-section .visoes-tabs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   background: #111827;
+  padding: 5px;
+  border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+
+.lp-visoes-section .visoes-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
   color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.18s ease;
 }
 
 .lp-visoes-section .visoes-tabs button:hover {
-  background: #1f2937;
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
 }
 
 .lp-visoes-section .visoes-tabs button.active {
   background: #2563eb;
   color: #ffffff;
-  border-color: #2563eb;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
 }
 
+/* Magic Card na Seção Visões do Sistema */
 .lp-visoes-section .visao-card {
-  background: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+  --spotlight-opacity: 0;
+  --gradient-size: 320px;
+
+  position: relative;
+  border-radius: 18px;
+  padding: 40px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, #112038 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #7dd3fc 25%,
+      #0284c7 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box;
+  box-shadow: 0 0 18px -2px rgba(2, 132, 199, 0.4);
+  isolation: isolate;
+  overflow: hidden;
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lp-visoes-section .visao-card:hover {
+  box-shadow: 0 0 26px 2px rgba(56, 189, 248, 0.6);
+}
+
+.lp-visoes-section .visao-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(56, 189, 248, 0.12) 40%,
+    transparent 80%
+  );
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.lp-visoes-section .visao-card > * {
+  position: relative;
+  z-index: 2;
 }
 
 .lp-visoes-section .visao-text h3 {
@@ -1813,12 +1886,13 @@
 }
 
 .lp-visoes-section .metric-pill {
-  background: #1f2937;
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(8, 14, 26, 0.65);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 14px;
 }
 
 .lp-visoes-section .metric-pill strong {
-  color: #60a5fa;
+  color: #38bdf8;
 }
 
 .lp-visoes-section .metric-pill span {
@@ -1900,50 +1974,7 @@
 
 
 
-/* 5. Product Deep-Dive (Visões do Sistema) */
-.visoes-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 28px;
-  flex-wrap: wrap;
-}
-
-.visoes-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 12px 20px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #475569;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.visoes-tabs button:hover {
-  background: #e2e8f0;
-  color: #0f172a;
-}
-
-.visoes-tabs button.active {
-  background: #0f213d;
-  color: #ffffff;
-  border-color: #0f213d;
-  box-shadow: 0 4px 12px rgba(15, 33, 61, 0.15);
-}
-
-.visao-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 40px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-}
-
+/* 5. Product Deep-Dive (Visões do Sistema - Layout) */
 .visao-content {
   display: grid;
   grid-template-columns: 1.4fr 0.6fr;
@@ -1992,19 +2023,15 @@
 }
 
 .btn-visao-cta {
-  display: inline-block;
-  background: #0f213d;
   color: #ffffff;
   font-weight: 600;
-  padding: 10px 20px;
-  border-radius: 8px;
-  text-decoration: none;
+  padding: 11px 22px;
+  border-radius: 10px;
   font-size: 0.9rem;
-  transition: all 0.15s ease;
 }
 
 .btn-visao-cta:hover {
-  background: #1a325a;
+  transform: none;
 }
 
 .visao-metric-box {
@@ -2084,23 +2111,75 @@
   align-items: stretch;
 }
 
+/* Magic Card nos Cards de Preço (Escuro) */
 .pricing-card {
-  background: #111a2e;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 16px;
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+  --spotlight-opacity: 0;
+  --gradient-size: 260px;
+
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, #111c33 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #7dd3fc 25%,
+      #0284c7 50%,
+      rgba(255, 255, 255, 0.12) 100%
+    ) border-box;
+  border-radius: 18px;
   padding: 36px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  isolation: isolate;
+  box-shadow: 0 0 16px -2px rgba(2, 132, 199, 0.32);
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pricing-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(56, 189, 248, 0.12) 40%,
+    transparent 80%
+  );
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.pricing-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.pricing-card:hover {
+  box-shadow: 0 0 24px 2px rgba(56, 189, 248, 0.55);
 }
 
 .pricing-card.highlight {
-  background: linear-gradient(180deg, #132242 0%, #0f172a 100%);
-  border-color: #3b82f6;
-  border-width: 2px;
-  box-shadow: 0 0 32px -4px rgba(59, 130, 246, 0.4);
+  background:
+    linear-gradient(180deg, #13254a 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #93c5fd 25%,
+      #3b82f6 50%,
+      rgba(59, 130, 246, 0.45) 100%
+    ) border-box;
+  box-shadow: 0 0 22px -2px rgba(37, 99, 235, 0.55);
+}
+
+.pricing-card.highlight:hover {
+  box-shadow: 0 0 32px 2px rgba(59, 130, 246, 0.75);
 }
 
 .plan-badge-top {
@@ -2204,21 +2283,16 @@
 }
 
 .btn-plan-highlight {
-  display: block;
-  text-align: center;
+  width: 100%;
   padding: 12px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: #ffffff;
   border-radius: 10px;
   font-weight: 700;
-  text-decoration: none;
   font-size: 0.9rem;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
-  transition: all 0.15s ease;
 }
 
 .btn-plan-highlight:hover {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  transform: none;
 }
 
 /* 7. Final Call to Action (ESCURO) */
@@ -2229,13 +2303,56 @@
 }
 
 .final-cta-box {
-  background: linear-gradient(135deg, #111e38 0%, #0d1629 100%);
-  border: 1px solid rgba(96, 165, 250, 0.2);
+  --mouse-x: -500px;
+  --mouse-y: -500px;
+  --spotlight-opacity: 0;
+  --gradient-size: 360px;
+
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, #112038 0%, #0b1322 100%) padding-box,
+    radial-gradient(
+      var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+      #ffffff 0%,
+      #93c5fd 25%,
+      #3b82f6 50%,
+      rgba(255, 255, 255, 0.14) 100%
+    ) border-box;
   border-radius: 20px;
   padding: 60px 40px;
   text-align: center;
   color: #ffffff;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 0 22px -2px rgba(37, 99, 235, 0.45);
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.final-cta-box:hover {
+  box-shadow: 0 0 32px 2px rgba(59, 130, 246, 0.65);
+}
+
+.final-cta-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--gradient-size) circle at var(--mouse-x) var(--mouse-y),
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(56, 189, 248, 0.1) 40%,
+    transparent 80%
+  );
+  opacity: var(--spotlight-opacity);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.final-cta-box > * {
+  position: relative;
+  z-index: 2;
 }
 
 .final-cta-box h2 {
@@ -2278,7 +2395,7 @@
 
 .btn-final-white:hover {
   background: #f1f5f9;
-  transform: translateY(-2px);
+  transform: none;
 }
 
 .btn-final-outline {
@@ -2724,15 +2841,16 @@
 .pilar-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 28px 24px;
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pilar-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transform: none;
+  border-color: #93c5fd;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
 }
 
 .pilar-num {
