@@ -307,80 +307,198 @@
     </div>
   </section>
 
-  <!-- 4. Bento Grid de Módulos Reais -->
+  <!-- 4. Slider de Módulos Integrados (Showcase Interativo Estilo Apple/Linear) -->
   <section id="bento" class="lp-bento-section">
     <div class="lp-section-container">
-      <div class="lp-section-header">
-        <span class="lp-tag">MÓDULOS INTEGRADOS DE VERDADE</span>
-        <h2>A tranquilidade que o síndico precisa. A agilidade que o morador espera.</h2>
-        <p>Elimine as planilhas soltas, os livros de papel da portaria e as cobranças descontroladas em grupos de WhatsApp.</p>
+      <div class="lp-section-header bento-header-flex">
+        <div class="bento-header-text">
+          <span class="lp-tag">MÓDULOS INTEGRADOS DE VERDADE</span>
+          <h2>A tranquilidade que o síndico precisa.<br class="desktop-br">A agilidade que o morador espera.</h2>
+          <p>Elimine as planilhas soltas, os livros de papel da portaria e as cobranças descontroladas em grupos de WhatsApp.</p>
+        </div>
+
+        <!-- Controles do Slider no Desktop -->
+        <div class="bento-slider-controls">
+          <button type="button" class="btn-slider-nav" (click)="scrollBento('left')" aria-label="Slide anterior">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+          <div class="slider-counter">
+            <span class="current-slide">0{{ slideAtualBento + 1 }}</span>
+            <span class="divider">/</span>
+            <span class="total-slides">0{{ totalSlidesBento }}</span>
+          </div>
+          <button type="button" class="btn-slider-nav" (click)="scrollBento('right')" aria-label="Próximo slide">
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
       </div>
 
-      <div class="lp-bento-grid">
-        <!-- Card 1: Biometria Facial & Totem (2 Colunas) -->
-        <div class="bento-card bento-span-2">
-          <div class="bento-icon-box blue">
-            <mat-icon>photo_camera_front</mat-icon>
-          </div>
-          <h3>Entrada Liberada pelo Rosto em 1 Segundo</h3>
-          <p>
-            Sem chaves esquecidas ou tags que quebram. Moradores e prestadores entram com biometria facial segura pelo navegador com qualquer webcam. Visitantes recebem um link no WhatsApp para cadastrar a selfie antes de chegar, acabando com as filas na portaria.
-          </p>
-          <div class="bento-mini-preview">
-            <div class="mini-hud-box">
-              <div class="mini-hud-reticle"></div>
-              <span>Identificação Biométrica Segura</span>
+      <!-- Pista do Slider com Scroll Snap e Suporte a Touch/Swipe -->
+      <div class="bento-slider-wrapper">
+        <div class="bento-slider-track" #bentoSlider (scroll)="onBentoScroll()">
+
+          <!-- Slide 1: Biometria Facial & Totem -->
+          <div class="bento-slide-card card-totem">
+            <div class="slide-card-top">
+              <span class="slide-tag tag-blue">PORTARIA INTELIGENTE</span>
+              <div class="bento-icon-box blue">
+                <mat-icon>photo_camera_front</mat-icon>
+              </div>
             </div>
-            <div class="mini-hud-pill">
-              <mat-icon>check_circle</mat-icon>
-              <span>Funciona com Qualquer Webcam Comum</span>
+            <h3>Entrada Liberada pelo Rosto em 1 Segundo</h3>
+            <p>
+              Sem chaves esquecidas ou tags que quebram. Moradores e prestadores entram com biometria facial segura pelo navegador com qualquer webcam USB. Visitantes recebem link no WhatsApp para cadastrar selfie antes de chegar.
+            </p>
+            
+            <!-- Micro-UI Preview 1 -->
+            <div class="slide-micro-preview preview-blue">
+              <div class="preview-hud-scan">
+                <div class="hud-target-circle">
+                  <mat-icon>face</mat-icon>
+                </div>
+                <div class="hud-info-line">
+                  <span class="hud-val">0.8s Reconhecido</span>
+                  <span class="hud-sub">Webcam USB Comum 1080p</span>
+                </div>
+                <span class="hud-status-badge">
+                  <mat-icon>check_circle</mat-icon> Liberado
+                </span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Card 2: Encomendas com Marcas Reais -->
-        <div class="bento-card">
-          <div class="bento-icon-box amber">
-            <mat-icon>markunread_mailbox</mat-icon>
+          <!-- Slide 2: Gestão de Encomendas -->
+          <div class="bento-slide-card card-encomenda">
+            <div class="slide-card-top">
+              <span class="slide-tag tag-amber">LOGÍSTICA &amp; RECEBIMENTO</span>
+              <div class="bento-icon-box amber">
+                <mat-icon>markunread_mailbox</mat-icon>
+              </div>
+            </div>
+            <h3>Fim das Encomendas Extraviadas na Guarita</h3>
+            <p>
+              O porteiro registra pacotes em 5 segundos identificando a transportadora (Mercado Livre, Amazon, Correios, Shopee). O morador recebe aviso instantâneo no WhatsApp e retira com código seguro anti-fraude.
+            </p>
+            
+            <!-- Micro-UI Preview 2 -->
+            <div class="slide-micro-preview preview-amber">
+              <div class="preview-carrier-tags">
+                <span class="carrier-chip ml">Mercado Livre</span>
+                <span class="carrier-chip amz">Amazon</span>
+                <span class="carrier-chip cor">Correios</span>
+              </div>
+              <div class="preview-code-box">
+                <span class="code-label">CÓDIGO DE RETIRADA:</span>
+                <code class="code-text">CF-8942</code>
+                <span class="wa-sent-chip">
+                  <mat-icon>check</mat-icon> Notificado no WhatsApp
+                </span>
+              </div>
+            </div>
           </div>
-          <h3>Fim das Encomendas Extraviadas na Guarita</h3>
-          <p>
-            O porteiro registra pacotes em 5 segundos identificando a transportadora (Mercado Livre, Amazon, Correios, Shopee). O morador recebe aviso instantâneo no celular e retira com código de segurança anti-fraude.
-          </p>
-        </div>
 
-        <!-- Card 3: Reservas Sem Conflito -->
-        <div class="bento-card">
-          <div class="bento-icon-box green">
-            <mat-icon>calendar_month</mat-icon>
+          <!-- Slide 3: Reservas Sem Conflito -->
+          <div class="bento-slide-card card-reserva">
+            <div class="slide-card-top">
+              <span class="slide-tag tag-emerald">ÁREAS COMUNS &amp; LAZER</span>
+              <div class="bento-icon-box emerald">
+                <mat-icon>calendar_month</mat-icon>
+              </div>
+            </div>
+            <h3>Reservas de Espaços Sem Brigas entre Vizinhos</h3>
+            <p>
+              Agendamento simples de churrasqueiras, salões e quadras por turnos (Manhã, Tarde e Noite). O sistema anti-conflito impede reservas duplicadas e bloqueia inadimplentes conforme regimento interno.
+            </p>
+            
+            <!-- Micro-UI Preview 3 -->
+            <div class="slide-micro-preview preview-emerald">
+              <div class="preview-calendar-box">
+                <div class="mini-cal-badge">
+                  <span class="cal-day">27</span>
+                  <span class="cal-mon">NOV</span>
+                </div>
+                <div class="cal-info">
+                  <strong>Churrasqueira Gourmet 01</strong>
+                  <span>Turno Noite • 18h às 23h30</span>
+                </div>
+              </div>
+              <div class="preview-rule-badge">
+                <mat-icon>verified</mat-icon>
+                <span>Zero duplicidade de reserva garantida</span>
+              </div>
+            </div>
           </div>
-          <h3>Reservas de Espaços Sem Brigas entre Vizinhos</h3>
-          <p>
-            Agendamento simples de churrasqueiras e salões por turnos (Manhã, Tarde e Noite). O sistema anti-conflito impede reservas duplicadas e permite bloqueios administrativos para manutenção.
-          </p>
-        </div>
 
-        <!-- Card 4: Chamados de Manutenção -->
-        <div class="bento-card">
-          <div class="bento-icon-box purple">
-            <mat-icon>handyman</mat-icon>
+          <!-- Slide 4: Chamados de Manutenção -->
+          <div class="bento-slide-card card-manutencao">
+            <div class="slide-card-top">
+              <span class="slide-tag tag-purple">CONSERVAÇÃO &amp; OBRAS</span>
+              <div class="bento-icon-box purple">
+                <mat-icon>handyman</mat-icon>
+              </div>
+            </div>
+            <h3>Chamados de Manutenção com Fotos e Histórico</h3>
+            <p>
+              Moradores registram avarias diretamente pelo celular com fotos anexadas. O síndico acompanha status em tempo real, delega serviços a prestadores e gera relatórios claros para assembleia.
+            </p>
+            
+            <!-- Micro-UI Preview 4 -->
+            <div class="slide-micro-preview preview-purple">
+              <div class="ticket-header-box">
+                <span class="ticket-id">#CH-304</span>
+                <span class="ticket-status-pill">Em Atendimento</span>
+              </div>
+              <div class="ticket-body-box">
+                <mat-icon class="ticket-icon">plumbing</mat-icon>
+                <div class="ticket-text">
+                  <strong>Vazamento Bomba Bloco B</strong>
+                  <span>Prestador acionado • SLA 24h</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <h3>Chamados de Manutenção com Fotos e Histórico</h3>
-          <p>
-            Moradores registram avarias diretamente pelo celular com fotos. O síndico acompanha status em tempo real, delega serviços e gera relatórios claros para prestação de contas na assembleia.
-          </p>
-        </div>
 
-        <!-- Card 5: Assembleias & Enquetes (2 Colunas) -->
-        <div class="bento-card bento-span-2">
-          <div class="bento-icon-box teal">
-            <mat-icon>how_to_vote</mat-icon>
+          <!-- Slide 5: Consultas e Assembleias -->
+          <div class="bento-slide-card card-assembleia">
+            <div class="slide-card-top">
+              <span class="slide-tag tag-teal">GOVERNANÇA &amp; DEMOCRACIA</span>
+              <div class="bento-icon-box teal">
+                <mat-icon>how_to_vote</mat-icon>
+              </div>
+            </div>
+            <h3>Consultas e Assembleias Virtuais Auditáveis</h3>
+            <p>
+              Decisões coletivas registradas com transparência: uma unidade, um voto. Enquetes com apuração em tempo real e prazos automáticos, evitando discussões desgastantes e contestações jurídicas.
+            </p>
+            
+            <!-- Micro-UI Preview 5 -->
+            <div class="slide-micro-preview preview-teal">
+              <div class="poll-question-title">
+                <span>Pauta: Reforma da Portaria</span>
+                <span class="poll-votes">133 votos</span>
+              </div>
+              <div class="poll-bar-container">
+                <div class="poll-bar-fill" style="width: 84%;"></div>
+              </div>
+              <div class="poll-result-line">
+                <span class="poll-pct">84% A Favor</span>
+                <span class="poll-audit"><mat-icon>lock</mat-icon> Criptografia e Auditoria</span>
+              </div>
+            </div>
           </div>
-          <h3>Consultas e Assembleias Virtuais Auditáveis</h3>
-          <p>
-            Decisões coletivas registradas com transparência: uma unidade, um voto. Enquetes com apuração em tempo real e prazos automáticos, evitando discussões desgastantes e contestações jurídicas.
-          </p>
+
         </div>
+      </div>
+
+      <!-- Indicadores de Paginação (Dots Clicáveis) -->
+      <div class="bento-slider-dots">
+        <button *ngFor="let s of [0,1,2,3,4]; let i = index" 
+                type="button" 
+                class="slider-dot" 
+                [class.active]="slideAtualBento === i"
+                (click)="irParaSlideBento(i)"
+                [attr.aria-label]="'Ir para slide ' + (i + 1)">
+        </button>
       </div>
     </div>
   </section>

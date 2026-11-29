@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ViewChildren, QueryList, ElementRef, HostListener } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChildren, ViewChild, QueryList, ElementRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -17,6 +17,11 @@ export class LandingComponent implements OnInit, AfterViewInit {
   menuMobileAberto: boolean = false;
   faqAberta: number | null = 0;
 
+  // Slider de Módulos (Seção 4: Módulos Integrados de Verdade)
+  @ViewChild('bentoSlider') bentoSliderRef!: ElementRef<HTMLDivElement>;
+  slideAtualBento: number = 0;
+  totalSlidesBento: number = 5;
+
   secaoAtiva: string = '';
   underlineStyle: { left: string; width: string; opacity: number } = {
     left: '0px',
@@ -32,6 +37,38 @@ export class LandingComponent implements OnInit, AfterViewInit {
     setTimeout(() => {
       this.atualizarSecaoAtivaPorScroll();
     }, 250);
+  }
+
+  // Métodos de navegação do Slider de Módulos
+  scrollBento(direcao: 'left' | 'right'): void {
+    if (!this.bentoSliderRef) return;
+    const el = this.bentoSliderRef.nativeElement;
+    const card = el.querySelector('.bento-slide-card') as HTMLElement;
+    const cardWidth = card ? card.offsetWidth + 24 : 380;
+
+    if (direcao === 'left') {
+      el.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: cardWidth, behavior: 'smooth' });
+    }
+  }
+
+  onBentoScroll(): void {
+    if (!this.bentoSliderRef) return;
+    const el = this.bentoSliderRef.nativeElement;
+    const card = el.querySelector('.bento-slide-card') as HTMLElement;
+    const cardWidth = card ? card.offsetWidth + 24 : 380;
+    const index = Math.round(el.scrollLeft / cardWidth);
+    this.slideAtualBento = Math.min(Math.max(index, 0), this.totalSlidesBento - 1);
+  }
+
+  irParaSlideBento(index: number): void {
+    if (!this.bentoSliderRef) return;
+    const el = this.bentoSliderRef.nativeElement;
+    const card = el.querySelector('.bento-slide-card') as HTMLElement;
+    const cardWidth = card ? card.offsetWidth + 24 : 380;
+    el.scrollTo({ left: index * cardWidth, behavior: 'smooth' });
+    this.slideAtualBento = index;
   }
 
   @HostListener('window:scroll', [])
