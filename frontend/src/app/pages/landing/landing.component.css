@@ -599,8 +599,10 @@
 }
 
 .lp-tag-cyan {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   font-size: 0.72rem;
   font-weight: 700;
@@ -612,75 +614,43 @@
   padding: 6px 18px;
   border-radius: 9999px;
   margin-bottom: 20px;
+  overflow: visible;
 }
 
-/* Magic UI - Border Beam Tag */
-@property --border-beam-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes borderBeamSpin {
-  0% {
-    --border-beam-angle: 0deg;
-  }
-  100% {
-    --border-beam-angle: 360deg;
-  }
-}
-
-@keyframes spinBeamLegacy {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.border-beam-tag {
+.lp-tag-cyan .tag-label {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5px;
-  border-radius: 9999px;
-  border: none;
-  background: transparent;
-  margin-bottom: 20px;
-  text-decoration: none;
-  overflow: hidden;
-  box-shadow: 0 4px 20px -2px rgba(2, 132, 199, 0.2);
-}
-
-.border-beam-tag::before {
-  content: '';
-  position: absolute;
-  inset: -160%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 280deg,
-    rgba(56, 189, 248, 0.8) 325deg,
-    #0284c7 355deg,
-    transparent 360deg
-  );
-  animation: spinBeamLegacy 3.5s linear infinite;
   z-index: 1;
 }
 
-.border-beam-tag .beam-text {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 20px;
-  background: #e0f2fe;
+/* Magic UI - Border Beam SVG Nativo */
+.border-beam-svg {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+  overflow: visible;
   border-radius: 9999px;
-  font-size: 0.73rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #0284c7;
-  position: relative;
   z-index: 2;
-  box-shadow: inset 0 0 10px rgba(186, 230, 253, 0.4);
+}
+
+.beam-rect {
+  fill: none;
+  stroke: url(#tagBeamGradient);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 24 76;
+  animation: beamStroke 3.5s linear infinite;
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.85));
+}
+
+@keyframes beamStroke {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .lp-demo-section .lp-section-header h2 {
