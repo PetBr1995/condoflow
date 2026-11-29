@@ -321,9 +321,23 @@
 .lp-hero-container {
   position: relative;
   z-index: 1;
-  max-width: 1100px;
+  max-width: 1260px;
   margin: 0 auto;
-  text-align: center;
+}
+
+/* Hero 2 Colunas */
+.lp-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.lp-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .lp-hero-pill {
@@ -335,7 +349,7 @@
   border: 1px solid rgba(96, 165, 250, 0.25);
   border-radius: 9999px;
   font-size: 0.8rem;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .pulse-dot {
@@ -375,7 +389,7 @@
 }
 
 .lp-hero-title {
-  font-size: 3.25rem;
+  font-size: 3rem;
   font-weight: 800;
   line-height: 1.15;
   color: #ffffff;
@@ -383,25 +397,32 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.035em;
-  max-width: 900px;
-  margin: 0 auto 20px auto;
+  max-width: 680px;
+  margin: 0 0 20px 0;
+  text-align: left;
 }
 
 .lp-hero-subtitle {
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   color: #94a3b8;
   line-height: 1.6;
-  max-width: 760px;
-  margin: 0 auto 36px auto;
+  max-width: 620px;
+  margin: 0 0 32px 0;
+  text-align: left;
 }
 
 .lp-hero-ctas {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
+}
+
+.lp-hero-content .hero-cta-reassurance {
+  justify-content: flex-start;
+  margin-top: 10px;
 }
 
 .btn-hero-main {
@@ -445,13 +466,117 @@
 .lp-hero-proofs {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 28px;
+  justify-content: flex-start;
+  gap: 20px;
   flex-wrap: wrap;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: #94a3b8;
-  margin-top: 36px;
+  margin-top: 28px;
   margin-bottom: 0;
+}
+
+/* Coluna Visual do Totem 3D */
+.lp-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.totem-glow-backdrop {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.38) 0%, rgba(56, 189, 248, 0.18) 45%, rgba(10, 15, 29, 0) 72%);
+  filter: blur(44px);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.totem-img-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: floatTotem 6s ease-in-out infinite;
+}
+
+.hero-totem-img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 30px rgba(56, 189, 248, 0.25));
+  transition: transform 0.4s ease;
+}
+
+.hero-totem-img:hover {
+  transform: scale(1.02);
+}
+
+.totem-tag-overlay {
+  position: absolute;
+  bottom: 24px;
+  left: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.2);
+  z-index: 2;
+  animation: pulseTotemTag 3s ease-in-out infinite;
+}
+
+.totem-tag-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.totem-tag-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.totem-tag-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.totem-tag-status {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #38bdf8;
+}
+
+@keyframes floatTotem {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulseTotemTag {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
 }
 
 .proof-item {
@@ -1645,8 +1770,46 @@
   .btn-lp-mobile-toggle {
     display: inline-flex;
   }
+  .lp-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  .lp-hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  .lp-hero-pill {
+    margin-left: auto;
+    margin-right: auto;
+  }
   .lp-hero-title {
     font-size: 2.25rem;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .lp-hero-subtitle {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .lp-hero-ctas {
+    justify-content: center;
+  }
+  .lp-hero-content .hero-cta-reassurance {
+    justify-content: center;
+  }
+  .lp-hero-proofs {
+    justify-content: center;
+  }
+  .hero-totem-img {
+    max-width: 320px;
+  }
+  .totem-tag-overlay {
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
   }
   .lp-demo-section .lp-section-header h2 {
     font-size: 1.85rem;
