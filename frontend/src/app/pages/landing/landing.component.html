@@ -145,11 +145,11 @@
 
   <!-- 3. Seção Dedicada: Demonstração ao Vivo da Portaria & Resultados -->
   <section id="demonstracao" class="lp-demo-section">
-    <div class="lp-section-container">
+    <div class="lp-demo-container">
       <div class="lp-section-header">
-        <span class="lp-tag lp-tag-cyan">SIMULAÇÃO INTERATIVA DA PORTARIA</span>
-        <h2>Veja como funciona a rotina do condomínio na prática</h2>
-        <p>Acompanhe em tempo real a validação facial no totem, o registro de encomendas recebidas e as reservas de áreas comuns sem filas e sem planilhas.</p>
+        <span class="lp-tag-cyan">SIMULAÇÃO INTERATIVA DA PORTARIA</span>
+        <h2>Veja como funciona a rotina do condomínio<br>na prática</h2>
+        <p>Acompanhe em tempo real a validação facial no totem, o registro de encomendas recebidas e as<br class="desktop-br">reservas de áreas comuns sem filas e sem planilhas.</p>
       </div>
 
       <!-- Simulador do Sistema (Window Frame) -->
@@ -175,33 +175,43 @@
           <!-- Frame Content Grid -->
           <div class="frame-body">
             <!-- Coluna 1: Acesso Facial Recente -->
-            <div class="sim-card">
+            <div class="sim-card sim-card-access">
               <div class="sim-card-header">
-                <mat-icon class="header-icon-blue">face</mat-icon>
-                <span>Último Acesso no Totem</span>
+                <div class="sim-head-title">
+                  <mat-icon class="header-icon-blue">face</mat-icon>
+                  <span>Último Acesso no Totem</span>
+                </div>
                 <span class="badge-sim-live">Agora</span>
               </div>
               <div class="sim-access-content">
                 <div class="sim-avatar-box">
-                  <mat-icon>person</mat-icon>
+                  <img src="assets/avatar_mariana.png" alt="Mariana Souza" class="avatar-photo" />
                   <span class="sim-avatar-check"><mat-icon>check</mat-icon></span>
                 </div>
                 <div class="sim-access-info">
                   <strong>Mariana Souza</strong>
                   <span class="sim-muted">Bloco B · Apto 302 · Moradora</span>
                   <div class="sim-telemetry">
-                    <span class="pill-sim-liberado">Entrada Liberada</span>
+                    <span class="pill-sim-liberado">
+                      <mat-icon class="pill-check-icon">check</mat-icon>
+                      ENTRADA LIBERADA
+                    </span>
                     <span class="text-sim-simil">Liberado em 0.8s • Reconhecido</span>
                   </div>
+                </div>
+                <div class="sim-hud-face">
+                  <img src="assets/hud_face_transparent.png" alt="Biometria HUD" class="hud-face-img" />
                 </div>
               </div>
             </div>
 
             <!-- Coluna 2: Encomenda em Espera -->
-            <div class="sim-card">
+            <div class="sim-card sim-card-package">
               <div class="sim-card-header">
-                <mat-icon class="header-icon-amber">inventory_2</mat-icon>
-                <span>Encomenda na Portaria</span>
+                <div class="sim-head-title">
+                  <mat-icon class="header-icon-amber">inventory_2</mat-icon>
+                  <span>Encomenda na Portaria</span>
+                </div>
                 <span class="badge-sim-amber">Retirada Pendente</span>
               </div>
               <div class="sim-package-content">
@@ -212,7 +222,7 @@
                   <strong>Mercado Livre · Caixa Média</strong>
                   <span class="sim-muted">Destino: Bloco A · Apto 104</span>
                   <div class="sim-pickup-code">
-                    <small>Cód. Retirada:</small>
+                    <small>CÓD. RETIRADA:</small>
                     <code>CF-8942</code>
                   </div>
                 </div>
@@ -220,10 +230,12 @@
             </div>
 
             <!-- Coluna 3: Reserva Confirmada -->
-            <div class="sim-card">
+            <div class="sim-card sim-card-booking">
               <div class="sim-card-header">
-                <mat-icon class="header-icon-emerald">event_available</mat-icon>
-                <span>Próxima Reserva Ativa</span>
+                <div class="sim-head-title">
+                  <mat-icon class="header-icon-emerald">event_available</mat-icon>
+                  <span>Próxima Reserva Ativa</span>
+                </div>
                 <span class="badge-sim-emerald">Hoje</span>
               </div>
               <div class="sim-booking-content">
@@ -234,7 +246,7 @@
                 <div class="sim-booking-info">
                   <strong>Churrasqueira Gourmet 01</strong>
                   <span class="sim-muted">Turno Noite (18h às 23h)</span>
-                  <span class="sim-reserved-by">Sem risco de reserva duplicada</span>
+                  <span class="sim-reserved-by">✓ Sem risco de reserva duplicada</span>
                 </div>
               </div>
             </div>
@@ -245,22 +257,34 @@
       <!-- Faixa de Estatísticas de Impacto (Stats Strip) -->
       <div class="lp-stats-strip">
         <div class="stats-item">
-          <div class="stats-number">&lt; 1s</div>
+          <div class="stats-icon-pill icon-pill-blue">
+            <mat-icon>crop_free</mat-icon>
+          </div>
+          <div class="stats-number text-cyan">&lt; 1s</div>
           <div class="stats-label">Liberação Facial no Totem</div>
         </div>
         <div class="stats-divider"></div>
         <div class="stats-item">
-          <div class="stats-number">Zero Obras</div>
+          <div class="stats-icon-pill icon-pill-slate">
+            <mat-icon>videocam</mat-icon>
+          </div>
+          <div class="stats-number text-dark">Zero Obras</div>
           <div class="stats-label">Opera com Webcam Comum USB</div>
         </div>
         <div class="stats-divider"></div>
         <div class="stats-item">
-          <div class="stats-number">100% Web</div>
+          <div class="stats-icon-pill icon-pill-slate">
+            <mat-icon>public</mat-icon>
+          </div>
+          <div class="stats-number text-dark">100% Web</div>
           <div class="stats-label">Sem Obrigar App Pesado</div>
         </div>
         <div class="stats-divider"></div>
         <div class="stats-item">
-          <div class="stats-number">-85%</div>
+          <div class="stats-icon-pill icon-pill-emerald">
+            <mat-icon>chat</mat-icon>
+          </div>
+          <div class="stats-number text-emerald">-85%</div>
           <div class="stats-label">Mensagens no WhatsApp do Síndico</div>
         </div>
       </div>

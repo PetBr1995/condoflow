@@ -600,61 +600,77 @@
 /* 3. Seção Dedicada: Demonstração Interativa da Portaria & Resultados (CLARO) */
 .lp-demo-section {
   position: relative;
-  padding: 88px 24px 96px;
+  padding: 84px 24px 96px;
   background: #ffffff;
   border-top: 1px solid #f1f5f9;
   border-bottom: 1px solid #e2e8f0;
   overflow: hidden;
 }
 
-.lp-demo-section .lp-section-container {
+.lp-demo-container {
   position: relative;
   z-index: 1;
+  max-width: 1060px;
+  margin: 0 auto;
 }
 
 .lp-demo-section .lp-section-header {
   text-align: center;
-  max-width: 800px;
-  margin: 0 auto 52px auto;
-}
-
-.lp-demo-section .lp-section-header h2 {
-  font-size: 2.35rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  color: #0f172a;
-  line-height: 1.2;
-  margin: 16px 0 16px;
-}
-
-.lp-demo-section .lp-section-header p {
-  font-size: 1.1rem;
-  color: #475569;
-  line-height: 1.6;
+  max-width: 820px;
+  margin: 0 auto 48px auto;
 }
 
 .lp-tag-cyan {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #0284c7;
   background: #e0f2fe;
   border: 1px solid #bae6fd;
-  padding: 6px 16px;
+  padding: 6px 18px;
   border-radius: 9999px;
+  margin-bottom: 20px;
 }
 
+.lp-demo-section .lp-section-header h2 {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #0f2942;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+.lp-demo-section .lp-section-header p {
+  font-size: 1.05rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .desktop-br {
+    display: inline;
+  }
+}
+@media (max-width: 767px) {
+  .desktop-br {
+    display: none;
+  }
+}
+
+/* Simulador App Frame */
 .lp-app-frame-wrapper {
   margin-top: 0;
-  margin-bottom: 44px;
-  border-radius: 16px;
-  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.1);
+  margin-bottom: 32px;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.08);
   overflow: hidden;
-  background: #0f172a;
+  background: #0b1220;
   text-align: left;
 }
 
@@ -662,14 +678,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
-  background: #0b1324;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 20px;
+  background: #090e1a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .frame-dots {
   display: flex;
-  gap: 6px;
+  gap: 7px;
+  align-items: center;
 }
 
 .frame-dots .dot {
@@ -679,59 +696,79 @@
 }
 
 .dot.red { background: #ef4444; }
-.dot.yellow { background: #eab308; }
-.dot.green { background: #22c55e; }
+.dot.yellow { background: #f59e0b; }
+.dot.green { background: #10b981; }
 
 .frame-search {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 4px 14px;
-  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 5px 24px;
+  border-radius: 9999px;
   color: #94a3b8;
-  font-size: 0.775rem;
-  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .frame-search mat-icon {
   font-size: 14px;
   width: 14px;
   height: 14px;
+  color: #64748b;
 }
 
 .frame-live-indicator {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #4ade80;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #10b981;
 }
 
 .live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
 }
 
 .frame-body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  padding: 24px;
-  background: #0f172a;
+  padding: 22px;
+  background: #0b1220;
 }
 
 .sim-card {
-  background: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 18px;
+  position: relative;
+  border-radius: 14px;
+  padding: 18px 20px;
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sim-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.sim-card-access {
+  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
+}
+
+.sim-card-package {
+  background: radial-gradient(circle at top left, rgba(245, 158, 11, 0.14) 0%, transparent 65%), #111a2d;
+}
+
+.sim-card-booking {
+  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.14) 0%, transparent 65%), #111a2d;
 }
 
 .sim-card-header {
@@ -739,12 +776,18 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 14px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: #cbd5e1;
 }
 
-.sim-card-header mat-icon {
+.sim-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-head-title mat-icon {
   font-size: 16px;
   width: 16px;
   height: 16px;
@@ -755,59 +798,65 @@
 .header-icon-emerald { color: #34d399; }
 
 .badge-sim-live {
-  background: rgba(34, 197, 94, 0.2);
-  color: #4ade80;
-  font-size: 0.68rem;
-  padding: 2px 6px;
-  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
 }
 
 .badge-sim-amber {
-  background: rgba(245, 158, 11, 0.2);
+  background: rgba(245, 158, 11, 0.14);
   color: #fbbf24;
-  font-size: 0.68rem;
-  padding: 2px 6px;
-  border-radius: 4px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
 }
 
 .badge-sim-emerald {
-  background: rgba(52, 211, 153, 0.2);
-  color: #6ee7b7;
-  font-size: 0.68rem;
-  padding: 2px 6px;
-  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
 }
 
-.sim-access-content, .sim-package-content, .sim-booking-content {
+.sim-access-content {
   display: flex;
   gap: 12px;
   align-items: center;
 }
 
-.sim-avatar-box, .sim-carrier-box, .sim-booking-date {
+.sim-avatar-box {
+  position: relative;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 12px;
   flex-shrink: 0;
+  overflow: visible;
 }
 
-.sim-avatar-box {
-  background: #0284c7;
-  color: #ffffff;
-  position: relative;
+.avatar-photo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .sim-avatar-check {
   position: absolute;
-  bottom: -2px;
-  right: -2px;
-  background: #22c55e;
+  bottom: -3px;
+  right: -3px;
+  background: #10b981;
+  border: 2px solid #111a2d;
   border-radius: 50%;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -817,37 +866,25 @@
   font-size: 10px;
   width: 10px;
   height: 10px;
-}
-
-.sim-carrier-box {
-  background: #fef08a;
-  color: #854d0e;
-}
-
-.sim-booking-date {
-  background: #065f46;
   color: #ffffff;
-  flex-direction: column;
-  line-height: 1;
 }
 
-.b-day { font-size: 1rem; font-weight: 800; }
-.b-month { font-size: 0.6rem; font-weight: 700; opacity: 0.8; }
-
-.sim-access-info, .sim-package-info, .sim-booking-info {
+.sim-access-info {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  flex: 1;
 }
 
-.sim-access-info strong, .sim-package-info strong, .sim-booking-info strong {
-  font-size: 0.88rem;
+.sim-access-info strong {
+  font-size: 0.92rem;
+  font-weight: 700;
   color: #ffffff;
 }
 
 .sim-muted {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #94a3b8;
 }
 
@@ -856,22 +893,85 @@
   align-items: center;
   gap: 6px;
   margin-top: 4px;
+  flex-wrap: wrap;
 }
 
 .pill-sim-liberado {
-  background: #22c55e;
-  color: #052e16;
-  font-size: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.62rem;
   font-weight: 800;
-  padding: 1px 6px;
+  padding: 2px 6px;
   border-radius: 4px;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pill-check-icon {
+  font-size: 11px;
+  width: 11px;
+  height: 11px;
 }
 
 .text-sim-simil {
   font-size: 0.7rem;
   color: #38bdf8;
-  font-family: ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.sim-hud-face {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hud-face-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.4));
+}
+
+.sim-package-content, .sim-booking-content {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sim-carrier-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #fbbf24;
+  color: #451a03;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sim-carrier-box mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.sim-package-info, .sim-booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sim-package-info strong, .sim-booking-info strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .sim-pickup-code {
@@ -882,23 +982,140 @@
 }
 
 .sim-pickup-code small {
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   color: #94a3b8;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .sim-pickup-code code {
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.4);
   color: #fbbf24;
-  padding: 2px 6px;
+  padding: 1px 7px;
   border-radius: 4px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  font-family: ui-monospace, monospace;
+}
+
+.sim-booking-date {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #064e3b;
+  border: 1px solid #059669;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.b-day {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.b-month {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
 }
 
 .sim-reserved-by {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: #34d399;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Floating Stats Strip (Card Branco Flutuante com Ícones) */
+.lp-stats-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 24px 32px;
+  margin: 32px auto 0 auto;
+  max-width: 1060px;
+  box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.06);
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stats-icon-pill {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.stats-icon-pill mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.icon-pill-blue {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.icon-pill-slate {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.icon-pill-emerald {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.stats-number {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.stats-number.text-cyan {
+  color: #0284c7;
+}
+
+.stats-number.text-dark {
+  color: #0f172a;
+}
+
+.stats-number.text-emerald {
+  color: #10b981;
+}
+
+.stats-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.stats-divider {
+  width: 1px;
+  height: 48px;
+  background: #e2e8f0;
 }
 
 /* 4. Bento Grid (ESCURO) */
@@ -1855,49 +2072,6 @@
 /* ==========================================================================
    Novos Módulos Criativos (Benchmark: uCondo, TownSq, ByDoor, SIN+)
    ========================================================================== */
-
-/* 1. Stats Strip (tema claro integrado à Demo) */
-.lp-stats-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 20px 24px;
-  margin: 0 auto;
-  max-width: 1040px;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
-}
-
-.stats-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.stats-number {
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-
-.stats-label {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #64748b;
-  margin-top: 4px;
-}
-
-.stats-divider {
-  width: 1px;
-  height: 36px;
-  background: #e2e8f0;
-}
 
 /* 2. Seção Comparativa Antes vs Depois */
 .lp-comparativo-section {
