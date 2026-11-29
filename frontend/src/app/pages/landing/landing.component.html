@@ -332,14 +332,15 @@
           </button>
         </div>
       </div>
+    </div>
 
-      <!-- Pista do Slider com Scroll Snap, Drag/Grab e Suporte a Touch/Swipe -->
-      <div class="bento-slider-wrapper">
-        <div class="bento-slider-track" 
-             #bentoSlider 
-             (scroll)="onBentoScroll()"
-             (mousedown)="onBentoMouseDown($event)"
-             [class.grabbing]="isDraggingBento">
+    <!-- Pista do Slider Full-Bleed (sem caixa, sangrando de ponta a ponta) -->
+    <div class="bento-slider-wrapper">
+      <div class="bento-slider-track" 
+           #bentoSlider 
+           (scroll)="onBentoScroll()"
+           (mousedown)="onBentoMouseDown($event)"
+           [class.grabbing]="isDraggingBento">
 
           <!-- Slide 1: Biometria Facial & Totem -->
           <div class="bento-slide-card mod-card-totem">
@@ -491,10 +492,11 @@
             </div>
           </div>
 
-        </div>
       </div>
+    </div>
 
-      <!-- Indicadores de Paginação (Dots Clicáveis) -->
+    <!-- Indicadores de Paginação (Dots Clicáveis) -->
+    <div class="lp-section-container">
       <div class="bento-slider-dots">
         <button *ngFor="let s of [0,1,2,3,4]; let i = index" 
                 type="button" 

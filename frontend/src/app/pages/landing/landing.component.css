@@ -1211,10 +1211,14 @@
 
 /* 4. Slider de Módulos Integrados (Showcase Interativo Estilo Apple/Linear) */
 .lp-bento-section {
-  padding: 96px 24px;
+  padding: 96px 0;
   background: radial-gradient(ellipse at 50% 0%, #1e293b 0%, #0a0f1d 75%, #070b14 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
+}
+
+.lp-bento-section .lp-section-container {
+  padding: 0 24px;
 }
 
 .bento-header-flex {
@@ -1297,10 +1301,8 @@
 .bento-slider-wrapper {
   position: relative;
   width: 100%;
-  max-width: 1140px;
-  margin: 0 auto;
-  overflow: hidden;
-  padding: 8px 4px 16px 4px;
+  margin: -24px 0 -16px 0;
+  padding: 0;
   background: transparent;
   border: none;
 }
@@ -1311,7 +1313,11 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding-bottom: 12px;
+  padding-top: 32px;
+  padding-bottom: 40px;
+  padding-left: max(24px, calc((100% - 1140px) / 2 + 24px));
+  padding-right: max(24px, calc((100% - 1140px) / 2 + 24px));
+  scroll-padding-left: max(24px, calc((100% - 1140px) / 2 + 24px));
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   cursor: grab;
@@ -1476,13 +1482,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   background: rgba(0, 0, 0, 0.25);
-  padding: 6px 10px;
+  padding: 8px 10px;
   border-radius: 6px;
 }
-.code-label { font-size: 0.62rem; color: #94a3b8; font-weight: 700; }
-.code-text { font-family: ui-monospace, monospace; font-size: 0.82rem; color: #fbbf24; font-weight: 800; }
-.wa-sent-chip { font-size: 0.65rem; color: #22c55e; display: flex; align-items: center; gap: 2px; }
+.code-label { font-size: 0.62rem; color: #94a3b8; font-weight: 700; white-space: nowrap; }
+.code-text { font-family: ui-monospace, monospace; font-size: 0.82rem; color: #fbbf24; font-weight: 800; white-space: nowrap; }
+.wa-sent-chip { font-size: 0.65rem; color: #22c55e; display: flex; align-items: center; gap: 3px; white-space: nowrap; }
 .wa-sent-chip mat-icon { font-size: 12px; width: 12px; height: 12px; }
 
 /* Micro UI 3 (Reservas) */
