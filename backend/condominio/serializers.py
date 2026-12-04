@@ -19,6 +19,7 @@ class CondominioSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'nome', 'cnpj', 'codigo_identificador',
             'cidade', 'estado', 'plano', 'ativo',
+            'bloquear_reserva_inadimplente', 'webhook_url',
             'total_unidades', 'total_moradores', 'created_at'
         ]
         read_only_fields = ['codigo_identificador', 'plano', 'ativo', 'created_at']
@@ -29,7 +30,7 @@ class EnderecoSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Endereco
-        fields = ['id', 'condominio', 'condominio_nome', 'bloco', 'numero', 'andar', 'codigo_registro', 'created_at']
+        fields = ['id', 'condominio', 'condominio_nome', 'bloco', 'numero', 'andar', 'inadimplente', 'codigo_registro', 'created_at']
         read_only_fields = ['condominio', 'codigo_registro', 'created_at']
 
     def create(self, validated_data):
@@ -267,6 +268,9 @@ class ReservaSerializer(serializers.ModelSerializer):
             'created_at', 'updated_at'
         ]
         read_only_fields = ['condominio', 'morador', 'created_at', 'updated_at']
+        # A validação de conflito respeita o filtro parcial (status ativos + dia_inteiro) em validate()
+        # e o banco garante atomicidade via UniqueConstraint + select_for_update() na view.
+        validators = []
 
     def validate(self, attrs):
         data_reserva = attrs.get('data_reserva')
@@ -283,6 +287,20 @@ class ReservaSerializer(serializers.ModelSerializer):
             if area.condominio_id != user.condominio_id:
                 raise serializers.ValidationError({
                     "area_comum": "Esta área comum não pertence ao seu condomínio."
+                })
+
+        # Regra configurável de inadimplência: bloqueia apenas reservas de lazer (nunca portaria/encomendas)
+        if user and user.is_authenticated and not (user.is_sindico or user.is_staff or user.is_superuser):
+            if (
+                user.condominio
+                and getattr(user.condominio, 'bloquear_reserva_inadimplente', True)
+                and user.endereco
+                and getattr(user.endereco, 'inadimplente', False)
+            ):
+                raise serializers.ValidationError({
+                    "non_field_errors": [
+                        "Sua unidade possui pendência financeira registrada. Regularize junto à administração para reservar áreas comuns."
+                    ]
                 })
 
         # Se estiver criando ou alterando data/período, checa bloqueios do síndico e conflito de agendamento
@@ -571,4 +589,23 @@ class RegistroAcessoSerializer(serializers.ModelSerializer):
             'foto_capturada', 'dispositivo_ponto', 'created_at'
         ]
         read_only_fields = ['condominio', 'created_at']
+
+
+from .models import LogNotificacao
+
+
+class LogNotificacaoSerializer(serializers.ModelSerializer):
+    canal_display = serializers.CharField(source='get_canal_display', read_only=True)
+    status_display = serializers.CharField(source='get_status_display', read_only=True)
+
+    class Meta:
+        model = LogNotificacao
+        fields = [
+            'id', 'condominio', 'evento', 'destinatario',
+            'canal', 'canal_display', 'payload',
+            'status', 'status_display', 'codigo_http', 'erro',
+            'created_at', 'enviado_em'
+        ]
+        read_only_fields = fields
+
 

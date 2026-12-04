@@ -1,16 +1,20 @@
+from django.db import transaction, IntegrityError
 from rest_framework import viewsets, status
+from rest_framework.exceptions import ValidationError
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.decorators import action
 from .permissions import EhAutenticado, IsSindico
-from .models import Condominio, Usuario, Chamado, Endereco, Aviso
+from .notificacoes import disparar_evento
+from .models import Condominio, Usuario, Chamado, Endereco, Aviso, LogNotificacao
 from .serializers import (
     CondominioSerializer,
     UsuarioSerializer, 
     ChamadoSerializer, 
     EnderecoSerializer, 
-    AvisoSerializer
+    AvisoSerializer,
+    LogNotificacaoSerializer
 )
 
 class CondominioViewSet(viewsets.ModelViewSet):
@@ -275,19 +279,56 @@ class AreaComumViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'], url_path='bloquear-data', permission_classes=[EhAutenticado, IsSindico])
     def bloquear_data(self, request, pk=None):
         """Ação exclusiva do síndico para bloquear uma data/horário para a área comum."""
+        from datetime import date as dt_date
         area = self.get_object()
         user = request.user
         data_str = request.data.get('data')
         periodo = request.data.get('periodo', 'dia_inteiro')
         motivo = request.data.get('motivo', 'Indisponível pela Administração (Manutenção / Limpeza)')
+        forcar = bool(request.data.get('forcar', False))
 
         if not data_str:
             return Response({'erro': 'Informe a data a ser bloqueada.'}, status=status.HTTP_400_BAD_REQUEST)
 
+        try:
+            data_bloqueio = dt_date.fromisoformat(str(data_str))
+        except (ValueError, TypeError):
+            return Response(
+                {'erro': 'Data inválida. Utilize o formato ISO YYYY-MM-DD.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        periodos_validos = {choice[0] for choice in BloqueioAreaComum.PERIODO_CHOICES}
+        if periodo not in periodos_validos:
+            return Response(
+                {'erro': f"Período inválido. Valores aceitos: {', '.join(sorted(periodos_validos))}."},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Verifica se já existem reservas ativas conflitantes nesta data/período
+        reservas_qs = Reserva.objects.filter(
+            condominio=user.condominio,
+            area_comum=area,
+            data_reserva=data_bloqueio,
+            status__in=['pendente', 'confirmada']
+        )
+        if periodo != 'dia_inteiro':
+            reservas_qs = reservas_qs.filter(periodo__in=[periodo, 'dia_inteiro'])
+
+        if reservas_qs.exists() and not forcar:
+            conflitos = list(reservas_qs.values('id', 'periodo', 'status'))
+            return Response(
+                {
+                    'erro': 'Existem reservas ativas nesta data/período. Envie forcar=true para bloquear mesmo assim.',
+                    'conflitos': conflitos
+                },
+                status=status.HTTP_409_CONFLICT
+            )
+
         bloqueio, created = BloqueioAreaComum.objects.get_or_create(
             condominio=user.condominio,
             area_comum=area,
-            data=data_str,
+            data=data_bloqueio,
             periodo=periodo,
             defaults={'motivo': motivo, 'bloqueado_por': user}
         )
@@ -349,7 +390,35 @@ class ReservaViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         user = self.request.user
-        serializer.save(morador=user, condominio=user.condominio)
+        area = serializer.validated_data.get('area_comum')
+        data_reserva = serializer.validated_data.get('data_reserva')
+        periodo = serializer.validated_data.get('periodo', 'dia_inteiro')
+
+        try:
+            with transaction.atomic():
+                # Lock transacional por área comum para impedir double-booking em requisições concorrentes
+                AreaComum.objects.select_for_update().get(pk=area.pk)
+
+                qs = Reserva.objects.filter(
+                    area_comum=area,
+                    data_reserva=data_reserva,
+                    status__in=['pendente', 'confirmada']
+                )
+                conflito = (
+                    qs.filter(periodo=periodo).exists()
+                    or qs.filter(periodo='dia_inteiro').exists()
+                    or (periodo == 'dia_inteiro' and qs.exists())
+                )
+                if conflito:
+                    raise ValidationError({
+                        'data_reserva': f"O espaço '{area.nome}' já possui uma reserva agendada para esta data e horário."
+                    })
+
+                serializer.save(morador=user, condominio=user.condominio)
+        except IntegrityError:
+            raise ValidationError({
+                'data_reserva': f"O espaço '{area.nome}' já foi reservado para esta data e período."
+            })
 
     @action(detail=False, methods=['get'], permission_classes=[EhAutenticado])
     def ocupadas(self, request):
@@ -360,13 +429,19 @@ class ReservaViewSet(viewsets.ModelViewSet):
             return Response([])
 
         area_id = request.query_params.get('area_comum')
+        if area_id is not None and not str(area_id).isdigit():
+            return Response(
+                {'erro': 'Parâmetro area_comum deve ser um identificador numérico válido.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
         qs = Reserva.objects.filter(
             condominio=user.condominio,
             data_reserva__gte=date.today(),
             status__in=['pendente', 'confirmada']
         )
         if area_id:
-            qs = qs.filter(area_comum_id=area_id)
+            qs = qs.filter(area_comum_id=int(area_id))
 
         reservas = qs.values('id', 'area_comum_id', 'data_reserva', 'periodo', 'status')
         dados = [
@@ -387,7 +462,7 @@ class ReservaViewSet(viewsets.ModelViewSet):
             data__gte=date.today()
         )
         if area_id:
-            bloqueios = bloqueios.filter(area_comum_id=area_id)
+            bloqueios = bloqueios.filter(area_comum_id=int(area_id))
         for b in bloqueios:
             dados.append({
                 'id': f"bloqueio_{b.id}",
@@ -403,20 +478,75 @@ class ReservaViewSet(viewsets.ModelViewSet):
 
     @action(detail=True, methods=['post'], permission_classes=[EhAutenticado, IsSindico])
     def aprovar(self, request, pk=None):
-        """Ação exclusiva do síndico para aprovar a reserva."""
+        """Ação exclusiva do síndico para aprovar a reserva com lock transacional e disparo de evento."""
         reserva = self.get_object()
-        reserva.status = 'confirmada'
-        reserva.resposta_sindico = request.data.get('resposta_sindico', 'Reserva aprovada pela administração.')
-        reserva.save()
+        try:
+            with transaction.atomic():
+                AreaComum.objects.select_for_update().get(pk=reserva.area_comum_id)
+
+                qs = Reserva.objects.filter(
+                    area_comum=reserva.area_comum,
+                    data_reserva=reserva.data_reserva,
+                    status__in=['pendente', 'confirmada']
+                ).exclude(pk=reserva.pk)
+                conflito = (
+                    qs.filter(periodo=reserva.periodo).exists()
+                    or qs.filter(periodo='dia_inteiro').exists()
+                    or (reserva.periodo == 'dia_inteiro' and qs.exists())
+                )
+                if conflito:
+                    return Response(
+                        {'erro': 'Já existe outra reserva ativa conflitante para esta área, data e período.'},
+                        status=status.HTTP_409_CONFLICT
+                    )
+
+                reserva.status = 'confirmada'
+                reserva.resposta_sindico = request.data.get('resposta_sindico', 'Reserva aprovada pela administração.')
+                reserva.save()
+        except IntegrityError:
+            return Response(
+                {'erro': 'Conflito de reserva detectado ao aprovar.'},
+                status=status.HTTP_409_CONFLICT
+            )
+
+        destinatario = reserva.morador.get_full_name() or reserva.morador.username
+        disparar_evento(
+            reserva.condominio,
+            'reserva.confirmada',
+            {
+                'reserva_id': reserva.id,
+                'area_comum': reserva.area_comum.nome,
+                'data_reserva': str(reserva.data_reserva),
+                'periodo': reserva.periodo,
+                'morador': destinatario,
+                'resposta_sindico': reserva.resposta_sindico,
+            },
+            destinatario=destinatario
+        )
         return Response(ReservaSerializer(reserva).data)
 
     @action(detail=True, methods=['post'], permission_classes=[EhAutenticado, IsSindico])
     def rejeitar(self, request, pk=None):
-        """Ação exclusiva do síndico para rejeitar a reserva."""
+        """Ação exclusiva do síndico para rejeitar a reserva com disparo de evento auditado."""
         reserva = self.get_object()
         reserva.status = 'rejeitada'
         reserva.resposta_sindico = request.data.get('resposta_sindico', 'Reserva não autorizada.')
         reserva.save()
+
+        destinatario = reserva.morador.get_full_name() or reserva.morador.username
+        disparar_evento(
+            reserva.condominio,
+            'reserva.rejeitada',
+            {
+                'reserva_id': reserva.id,
+                'area_comum': reserva.area_comum.nome,
+                'data_reserva': str(reserva.data_reserva),
+                'periodo': reserva.periodo,
+                'morador': destinatario,
+                'resposta_sindico': reserva.resposta_sindico,
+            },
+            destinatario=destinatario
+        )
         return Response(ReservaSerializer(reserva).data)
 
     @action(detail=True, methods=['post'], permission_classes=[EhAutenticado])
@@ -466,7 +596,20 @@ class EncomendaViewSet(viewsets.ModelViewSet):
         return [EhAutenticado()]
 
     def perform_create(self, serializer):
-        serializer.save()
+        encomenda = serializer.save()
+        destinatario = str(encomenda.endereco) if encomenda.endereco else ''
+        disparar_evento(
+            encomenda.condominio,
+            'encomenda.recebida',
+            {
+                'encomenda_id': encomenda.id,
+                'unidade': destinatario,
+                'empresa_entrega': encomenda.empresa_entrega,
+                'codigo_retirada': encomenda.codigo_retirada,
+                'descricao': encomenda.descricao,
+            },
+            destinatario=destinatario
+        )
 
     @action(detail=True, methods=['post'], permission_classes=[EhAutenticado, IsSindico])
     def dar_baixa(self, request, pk=None):
@@ -1009,4 +1152,19 @@ class PortariaTotemViewSet(viewsets.ViewSet):
 
         registros = RegistroAcesso.objects.filter(condominio=user.condominio)[:30]
         return Response(RegistroAcessoSerializer(registros, many=True).data)
+
+
+class LogNotificacaoViewSet(viewsets.ReadOnlyModelViewSet):
+    """Trilha de auditoria de notificações e webhooks do condomínio (somente leitura para síndico)."""
+    serializer_class = LogNotificacaoSerializer
+    permission_classes = [EhAutenticado, IsSindico]
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_superuser:
+            return LogNotificacao.objects.all()
+        if not user.condominio:
+            return LogNotificacao.objects.none()
+        return LogNotificacao.objects.filter(condominio=user.condominio)
+
 

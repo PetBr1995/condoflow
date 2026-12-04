@@ -479,3 +479,151 @@ class CondoFlowE2ETestCase(APITestCase):
         self.assertEqual(res_hist.status_code, status.HTTP_200_OK)
         self.assertGreaterEqual(len(res_hist.data), 2)
 
+    # ==========================================
+    # TESTE 7: REGRA CONFIGURÁVEL DE INADIMPLÊNCIA EM RESERVAS
+    # ==========================================
+    def test_inadimplencia_bloqueia_reserva_e_permite_quando_desabilitada(self):
+        """Unidade inadimplente é bloqueada de reservar quando a regra está ativa no condomínio."""
+        area = AreaComum.objects.create(
+            condominio=self.condo_alpha,
+            nome="Churrasqueira Gourmet",
+            capacidade_maxima=30,
+            taxa_reserva=100.00
+        )
+        headers_morador = self.get_jwt_header("22222222222")
+        data_futura = (date.today() + timedelta(days=20)).isoformat()
+
+        # Marca a unidade A101 como inadimplente (condomínio tem bloquear_reserva_inadimplente=True por padrão)
+        self.unidade_a101.inadimplente = True
+        self.unidade_a101.save()
+
+        res_bloqueado = self.client.post('/api/reservas/', {
+            'area_comum': area.id,
+            'data_reserva': data_futura,
+            'periodo': 'tarde'
+        }, **headers_morador)
+        self.assertEqual(res_bloqueado.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Desabilita a regra no condomínio -> morador volta a poder reservar
+        self.condo_alpha.bloquear_reserva_inadimplente = False
+        self.condo_alpha.save()
+
+        res_liberado = self.client.post('/api/reservas/', {
+            'area_comum': area.id,
+            'data_reserva': data_futura,
+            'periodo': 'tarde'
+        }, **headers_morador)
+        self.assertEqual(res_liberado.status_code, status.HTTP_201_CREATED)
+
+    # ==========================================
+    # TESTE 8: VALIDAÇÃO DE DATAS, CONFLITO DE BLOQUEIO E QUERY PARAMS
+    # ==========================================
+    def test_validacao_datas_bloqueio_e_ocupadas(self):
+        """Garante HTTP 400 para datas/parâmetros inválidos e HTTP 409 ao bloquear data com reserva ativa."""
+        area = AreaComum.objects.create(
+            condominio=self.condo_alpha,
+            nome="Quadra Poliesportiva",
+            capacidade_maxima=20
+        )
+        headers_sindico = self.get_jwt_header("11111111111")
+        headers_morador = self.get_jwt_header("22222222222")
+
+        # Data malformada -> 400
+        res_data_inv = self.client.post(f'/api/areas-comuns/{area.id}/bloquear-data/', {
+            'data': '2026-99-99',
+            'periodo': 'dia_inteiro'
+        }, **headers_sindico)
+        self.assertEqual(res_data_inv.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Período inválido -> 400
+        res_periodo_inv = self.client.post(f'/api/areas-comuns/{area.id}/bloquear-data/', {
+            'data': (date.today() + timedelta(days=25)).isoformat(),
+            'periodo': 'madrugada'
+        }, **headers_sindico)
+        self.assertEqual(res_periodo_inv.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Parâmetro area_comum não numérico em /ocupadas/ -> 400
+        res_ocupadas_inv = self.client.get('/api/reservas/ocupadas/?area_comum=abc', **headers_morador)
+        self.assertEqual(res_ocupadas_inv.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Bloqueio em data com reserva ativa -> 409 Conflict (sem forcar), 201 (com forcar=True)
+        data_conflito = (date.today() + timedelta(days=26)).isoformat()
+        res_reserva = self.client.post('/api/reservas/', {
+            'area_comum': area.id,
+            'data_reserva': data_conflito,
+            'periodo': 'manha'
+        }, **headers_morador)
+        self.assertEqual(res_reserva.status_code, status.HTTP_201_CREATED)
+
+        res_conflito = self.client.post(f'/api/areas-comuns/{area.id}/bloquear-data/', {
+            'data': data_conflito,
+            'periodo': 'manha',
+            'motivo': 'Pintura emergencial'
+        }, **headers_sindico)
+        self.assertEqual(res_conflito.status_code, status.HTTP_409_CONFLICT)
+
+        res_forcar = self.client.post(f'/api/areas-comuns/{area.id}/bloquear-data/', {
+            'data': data_conflito,
+            'periodo': 'manha',
+            'motivo': 'Pintura emergencial',
+            'forcar': True
+        }, **headers_sindico)
+        self.assertEqual(res_forcar.status_code, status.HTTP_201_CREATED)
+
+    # ==========================================
+    # TESTE 9: TRILHA DE AUDITORIA DE NOTIFICAÇÕES E WEBHOOKS
+    # ==========================================
+    def test_auditoria_webhooks_encomenda_e_reserva(self):
+        """Garante registro em LogNotificacao ao criar encomenda e aprovar/rejeitar reservas."""
+        from .models import LogNotificacao
+        area = AreaComum.objects.create(
+            condominio=self.condo_alpha,
+            nome="Salão de Jogos",
+            capacidade_maxima=15
+        )
+        headers_sindico = self.get_jwt_header("11111111111")
+        headers_morador = self.get_jwt_header("22222222222")
+
+        # 1. Portaria cadastra encomenda -> gera evento encomenda.recebida
+        res_enc = self.client.post('/api/encomendas/', {
+            'endereco': self.unidade_a101.id,
+            'empresa_entrega': 'Amazon',
+            'descricao': 'Caixa pequena'
+        }, **headers_sindico)
+        self.assertEqual(res_enc.status_code, status.HTTP_201_CREATED)
+
+        # 2. Morador cria duas reservas; síndico aprova uma e rejeita outra
+        res_r1 = self.client.post('/api/reservas/', {
+            'area_comum': area.id,
+            'data_reserva': (date.today() + timedelta(days=30)).isoformat(),
+            'periodo': 'manha'
+        }, **headers_morador)
+        self.assertEqual(res_r1.status_code, status.HTTP_201_CREATED)
+
+        res_r2 = self.client.post('/api/reservas/', {
+            'area_comum': area.id,
+            'data_reserva': (date.today() + timedelta(days=31)).isoformat(),
+            'periodo': 'tarde'
+        }, **headers_morador)
+        self.assertEqual(res_r2.status_code, status.HTTP_201_CREATED)
+
+        res_apr = self.client.post(f"/api/reservas/{res_r1.data['id']}/aprovar/", {}, **headers_sindico)
+        self.assertEqual(res_apr.status_code, status.HTTP_200_OK)
+
+        res_rej = self.client.post(f"/api/reservas/{res_r2.data['id']}/rejeitar/", {}, **headers_sindico)
+        self.assertEqual(res_rej.status_code, status.HTTP_200_OK)
+
+        # 3. Síndico consulta trilha de auditoria em /api/notificacoes-log/
+        res_logs = self.client.get('/api/notificacoes-log/', **headers_sindico)
+        self.assertEqual(res_logs.status_code, status.HTTP_200_OK)
+        eventos = {item['evento'] for item in res_logs.data}
+        self.assertIn('encomenda.recebida', eventos)
+        self.assertIn('reserva.confirmada', eventos)
+        self.assertIn('reserva.rejeitada', eventos)
+
+        # 4. Morador não pode acessar /api/notificacoes-log/
+        res_morador = self.client.get('/api/notificacoes-log/', **headers_morador)
+        self.assertEqual(res_morador.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(LogNotificacao.objects.filter(condominio=self.condo_alpha).count(), 3)
+
+

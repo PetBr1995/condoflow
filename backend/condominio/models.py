@@ -19,6 +19,9 @@ class Condominio(models.Model):
     estado = models.CharField(max_length=2, default="AM", verbose_name="UF")
     plano = models.CharField(max_length=20, choices=PLANO_CHOICES, default='trial', verbose_name="Plano Contratado")
     ativo = models.BooleanField(default=True, verbose_name="Assinatura Ativa?")
+    bloquear_reserva_inadimplente = models.BooleanField(default=True, verbose_name="Bloquear Reservas de Inadimplentes?")
+    webhook_url = models.URLField(blank=True, default="", verbose_name="URL de Webhook (WhatsApp / n8n / ERP)")
+    webhook_secret = models.CharField(max_length=128, blank=True, default="", verbose_name="Segredo HMAC-SHA256 do Webhook")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Cadastrado em")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Atualizado em")
 
@@ -44,6 +47,7 @@ class Endereco(models.Model):
     bloco = models.CharField(max_length=10, verbose_name="Bloco")
     numero = models.CharField(max_length=10, verbose_name="Apartamento / Número")
     andar = models.CharField(max_length=5, blank=True, null=True, verbose_name="Andar")
+    inadimplente = models.BooleanField(default=False, verbose_name="Unidade Inadimplente?")
     codigo_registro = models.CharField(max_length=30, unique=True, null=True, blank=True, verbose_name="Código de Convite do Morador")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Criado em")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Atualizado em")
@@ -188,6 +192,13 @@ class Reserva(models.Model):
         verbose_name = "Reserva de Espaço"
         verbose_name_plural = "Reservas de Espaços"
         ordering = ['-data_reserva', '-created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['area_comum', 'data_reserva', 'periodo'],
+                condition=models.Q(status__in=['pendente', 'confirmada']),
+                name='uniq_reserva_ativa_area_data_periodo'
+            )
+        ]
 
     def __str__(self):
         return f"{self.area_comum.nome} - {self.data_reserva} ({self.get_status_display()})"
@@ -493,4 +504,44 @@ class RegistroAcesso(models.Model):
 
     def __str__(self):
         return f"[{self.created_at.strftime('%d/%m/%Y %H:%M:%S')}] {self.nome_identificado} -> {self.get_status_display()}"
+
+
+class LogNotificacao(models.Model):
+    """Trilha de auditoria de notificações e disparos de webhooks por condomínio."""
+    CANAL_CHOICES = [
+        ('webhook', 'Webhook HTTP'),
+        ('interno', 'Auditoria Interna'),
+    ]
+
+    STATUS_CHOICES = [
+        ('pendente', 'Pendente'),
+        ('enviado', 'Enviado'),
+        ('falha', 'Falha no Envio'),
+        ('ignorado', 'Ignorado (Sem Webhook)'),
+    ]
+
+    condominio = models.ForeignKey(
+        Condominio,
+        on_delete=models.CASCADE,
+        related_name='logs_notificacao',
+        verbose_name="Condomínio"
+    )
+    evento = models.CharField(max_length=60, verbose_name="Evento")
+    destinatario = models.CharField(max_length=120, blank=True, default="", verbose_name="Destinatário")
+    canal = models.CharField(max_length=20, choices=CANAL_CHOICES, default='webhook', verbose_name="Canal")
+    payload = models.JSONField(default=dict, verbose_name="Payload Enviado")
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pendente', verbose_name="Status")
+    codigo_http = models.IntegerField(null=True, blank=True, verbose_name="Código HTTP")
+    erro = models.TextField(blank=True, default="", verbose_name="Detalhes / Erro")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Criado em")
+    enviado_em = models.DateTimeField(null=True, blank=True, verbose_name="Enviado em")
+
+    class Meta:
+        verbose_name = "Log de Notificação"
+        verbose_name_plural = "Logs de Notificações"
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"[{self.evento}] {self.condominio.nome} -> {self.get_status_display()}"
+
 

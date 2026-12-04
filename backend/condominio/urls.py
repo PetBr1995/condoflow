@@ -15,6 +15,7 @@ from .views import (
     BiometriaFacialViewSet,
     VisitanteViewSet,
     PortariaTotemViewSet,
+    LogNotificacaoViewSet,
     DashboardView
 )
 
@@ -33,6 +34,7 @@ router.register('enquetes', EnqueteViewSet, basename='enquetes')
 router.register('biometrias', BiometriaFacialViewSet, basename='biometrias')
 router.register('visitantes', VisitanteViewSet, basename='visitantes')
 router.register('portaria', PortariaTotemViewSet, basename='portaria')
+router.register('notificacoes-log', LogNotificacaoViewSet, basename='notificacoes-log')
 
 urlpatterns = [
     path('dashboard/', DashboardView.as_view(), name='dashboard'),
