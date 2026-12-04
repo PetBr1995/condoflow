@@ -1,6 +1,8 @@
 from pathlib import Path
 import os
+import sys
 from datetime import timedelta
+from django.core.exceptions import ImproperlyConfigured
 
 try:
     from decouple import config, Csv
@@ -20,14 +22,20 @@ except ImportError:
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Chave secreta de produção (ou chave de desenvolvimento padrão se não informada)
-SECRET_KEY = config('SECRET_KEY', default='condoflow-insecure-dev-key-77@!99#x1z')
+_LOCAL_DEV_CMDS = ('runserver', 'test', 'migrate', 'makemigrations', 'shell', 'check', 'collectstatic', 'seed_prod')
+_IS_LOCAL_CMD = any(cmd in sys.argv for cmd in _LOCAL_DEV_CMDS)
 
-# Em produção, DEBUG deve ser False
-DEBUG = config('DEBUG', default=True, cast=bool)
+# Fail-closed por padrão: DEBUG=False em produção
+DEBUG = config('DEBUG', default=_IS_LOCAL_CMD and ('runserver' in sys.argv), cast=bool)
 
-# Hosts permitidos
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='*', cast=Csv())
+# Chave secreta obrigatória em produção (fail-closed fora de comandos locais)
+_DEV_FALLBACK_KEY = 'condoflow-local-dev-only-key-never-use-in-prod'
+SECRET_KEY = config('SECRET_KEY', default=_DEV_FALLBACK_KEY)
+if not DEBUG and not _IS_LOCAL_CMD and (not SECRET_KEY or SECRET_KEY == _DEV_FALLBACK_KEY):
+    raise ImproperlyConfigured('SECRET_KEY de produção não configurada na variável de ambiente.')
+
+# Hosts permitidos (fail-closed: apenas localhost/127.0.0.1 por padrão)
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -134,6 +142,14 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
+    'DEFAULT_THROTTLE_CLASSES': (
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle',
+    ),
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': config('THROTTLE_ANON_RATE', default='60/min'),
+        'user': config('THROTTLE_USER_RATE', default='180/min'),
+    },
 }
 
 SIMPLE_JWT = {
@@ -144,10 +160,47 @@ SIMPLE_JWT = {
     'AUTH_HEADER_TYPES': ('Bearer',),
 }
 
-# Configurações de CORS
-CORS_ALLOW_ALL_ORIGINS = config('CORS_ALLOW_ALL_ORIGINS', default=True, cast=bool)
-CORS_ALLOWED_ORIGINS = config('CORS_ALLOWED_ORIGINS', default='http://localhost:4200,http://127.0.0.1:4200', cast=Csv())
+# Configurações de CORS (Fail-closed por padrão)
+CORS_ALLOW_ALL_ORIGINS = config('CORS_ALLOW_ALL_ORIGINS', default=False, cast=bool)
+CORS_ALLOWED_ORIGINS = config(
+    'CORS_ALLOWED_ORIGINS',
+    default='http://localhost:4200,http://127.0.0.1:4200',
+    cast=Csv()
+)
 CORS_ALLOW_CREDENTIALS = True
+
+# Observabilidade: Logging estruturado para stdout (Docker / Render / Cloud)
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'structured': {
+            'format': '[%(asctime)s] %(levelname)s %(name)s: %(message)s',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'structured',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': config('LOG_LEVEL', default='INFO'),
+    },
+    'loggers': {
+        'django.request': {
+            'handlers': ['console'],
+            'level': 'WARNING',
+            'propagate': False,
+        },
+        'condominio': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+    },
+}
 
 # Segurança em Produção
 if not DEBUG:

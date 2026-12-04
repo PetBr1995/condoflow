@@ -21,7 +21,7 @@ class CondominioSerializer(serializers.ModelSerializer):
             'cidade', 'estado', 'plano', 'ativo',
             'total_unidades', 'total_moradores', 'created_at'
         ]
-        read_only_fields = ['codigo_identificador', 'created_at']
+        read_only_fields = ['codigo_identificador', 'plano', 'ativo', 'created_at']
 
 
 class EnderecoSerializer(serializers.ModelSerializer):
@@ -196,6 +196,14 @@ class ChamadoSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['condominio', 'autor', 'created_at', 'updated_at']
 
+    def create(self, validated_data):
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if user and not (user.is_sindico or user.is_staff or user.is_superuser):
+            validated_data['status'] = 'aberto'
+            validated_data['resposta_sindico'] = ''
+        return super().create(validated_data)
+
 
 class AvisoSerializer(serializers.ModelSerializer):
     autor_nome = serializers.CharField(source='autor.get_full_name', read_only=True)
@@ -268,6 +276,15 @@ class ReservaSerializer(serializers.ModelSerializer):
         area = attrs.get('area_comum')
         periodo = attrs.get('periodo', 'dia_inteiro')
 
+        # Blindagem Multi-Tenant: impede reservar área comum de outro condomínio
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if area and user and user.is_authenticated and not user.is_superuser:
+            if area.condominio_id != user.condominio_id:
+                raise serializers.ValidationError({
+                    "area_comum": "Esta área comum não pertence ao seu condomínio."
+                })
+
         # Se estiver criando ou alterando data/período, checa bloqueios do síndico e conflito de agendamento
         if area and data_reserva:
             # 1. Checa se o síndico bloqueou esta data/período para manutenção/interdição
@@ -303,6 +320,14 @@ class ReservaSerializer(serializers.ModelSerializer):
 
         return attrs
 
+    def create(self, validated_data):
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if user and not (user.is_sindico or user.is_staff or user.is_superuser):
+            validated_data['status'] = 'pendente'
+            validated_data['resposta_sindico'] = ''
+        return super().create(validated_data)
+
 
 from .models import Encomenda
 
@@ -324,6 +349,22 @@ class EncomendaSerializer(serializers.ModelSerializer):
             'data_recebimento', 'data_retirada'
         ]
         read_only_fields = ['condominio', 'codigo_retirada', 'recebido_por', 'data_recebimento', 'data_retirada']
+
+    def validate_endereco(self, value):
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if value and user and user.is_authenticated and not user.is_superuser:
+            if value.condominio_id != user.condominio_id:
+                raise serializers.ValidationError("Esta unidade não pertence ao seu condomínio.")
+        return value
+
+    def validate_morador(self, value):
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if value and user and user.is_authenticated and not user.is_superuser:
+            if value.condominio_id != user.condominio_id:
+                raise serializers.ValidationError("Este morador não pertence ao seu condomínio.")
+        return value
 
     def create(self, validated_data):
         user = self.context['request'].user

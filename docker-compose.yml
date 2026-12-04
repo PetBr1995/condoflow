@@ -9,9 +9,9 @@ services:
     container_name: condoflow_db
     restart: always
     environment:
-      POSTGRES_DB: condoflow_prod
-      POSTGRES_USER: condoflow_user
-      POSTGRES_PASSWORD: condoflow_secure_pass_2026
+      POSTGRES_DB: ${POSTGRES_DB:-condoflow_prod}
+      POSTGRES_USER: ${POSTGRES_USER:-condoflow_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -26,12 +26,15 @@ services:
       dockerfile: Dockerfile
     container_name: condoflow_backend
     restart: always
+    env_file:
+      - .env
     environment:
-      DEBUG: "False"
-      SECRET_KEY: "prod-secret-key-change-me-in-production-!@#$99"
-      ALLOWED_HOSTS: "localhost,127.0.0.1,backend"
-      DATABASE_URL: "postgres://condoflow_user:condoflow_secure_pass_2026@db:5432/condoflow_prod"
-      CORS_ALLOW_ALL_ORIGINS: "True"
+      DEBUG: ${DEBUG:-False}
+      SECRET_KEY: ${SECRET_KEY:?Defina SECRET_KEY no arquivo .env}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      DATABASE_URL: postgres://${POSTGRES_USER:-condoflow_user}:${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}@db:5432/${POSTGRES_DB:-condoflow_prod}
+      CORS_ALLOW_ALL_ORIGINS: ${CORS_ALLOW_ALL_ORIGINS:-False}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost,http://localhost:4200}
     depends_on:
       - db
     ports:

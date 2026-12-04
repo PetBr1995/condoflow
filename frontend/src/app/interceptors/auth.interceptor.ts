@@ -1,32 +1,86 @@
-import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
+import { HttpInterceptorFn, HttpErrorResponse, HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, throwError } from 'rxjs';
+import { BehaviorSubject, catchError, filter, switchMap, take, throwError, timeout } from 'rxjs';
+import { API_CONFIG } from '../config';
+
+let isRefreshing = false;
+const refreshTokenSubject = new BehaviorSubject<string | null>(null);
+
+const REQUEST_TIMEOUT_MS = 15000;
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-  // Pega o crachá da gaveta
   const token = localStorage.getItem('token');
-  
-  // Pega o GPS (Router) para poder mudar de página se der erro
   const router = inject(Router);
+  const http = inject(HttpClient);
+
+  const isAuthEndpoint = req.url.includes('/token/') || req.url.includes('/token/refresh/');
 
   let headers = req.headers;
-
-  // Se tiver crachá, faz uma cópia da carta (req) e grampeia o crachá nela
-  if (token) {
+  if (token && !isAuthEndpoint) {
     headers = headers.set('Authorization', `Bearer ${token}`);
   }
 
   const requisicaoClonada = req.clone({ headers });
 
-  // Manda a carta e fica de olho na resposta
   return next(requisicaoClonada).pipe(
+    timeout(REQUEST_TIMEOUT_MS),
     catchError((erro: HttpErrorResponse) => {
-      // Se o Django devolver erro 401 (Não Autorizado / Token Vencido)
-      if (erro.status === 401) {
-        localStorage.removeItem('token'); // Joga fora o crachá vencido
-        router.navigate(['/login']);      // Manda o usuário de volta pro login
+      if (erro.status === 401 && !isAuthEndpoint) {
+        const refreshToken = localStorage.getItem('refresh_token');
+
+        if (!refreshToken) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('refresh_token');
+          router.navigate(['/login']);
+          return throwError(() => erro);
+        }
+
+        if (!isRefreshing) {
+          isRefreshing = true;
+          refreshTokenSubject.next(null);
+
+          return http
+            .post<{ access: string; refresh?: string }>(`${API_CONFIG.baseUrl}token/refresh/`, {
+              refresh: refreshToken
+            })
+            .pipe(
+              switchMap((res) => {
+                isRefreshing = false;
+                localStorage.setItem('token', res.access);
+                if (res.refresh) {
+                  localStorage.setItem('refresh_token', res.refresh);
+                }
+                refreshTokenSubject.next(res.access);
+
+                const retryReq = req.clone({
+                  headers: req.headers.set('Authorization', `Bearer ${res.access}`)
+                });
+                return next(retryReq);
+              }),
+              catchError((refreshErr) => {
+                isRefreshing = false;
+                localStorage.removeItem('token');
+                localStorage.removeItem('refresh_token');
+                router.navigate(['/login']);
+                return throwError(() => refreshErr);
+              })
+            );
+        }
+
+        // Enfileira requisições concorrentes até o refresh concluir
+        return refreshTokenSubject.pipe(
+          filter((newToken): newToken is string => newToken !== null),
+          take(1),
+          switchMap((newToken) => {
+            const retryReq = req.clone({
+              headers: req.headers.set('Authorization', `Bearer ${newToken}`)
+            });
+            return next(retryReq);
+          })
+        );
       }
+
       return throwError(() => erro);
     })
   );

@@ -261,7 +261,7 @@ class CondoFlowE2ETestCase(APITestCase):
         self.assertEqual(res_noite.status_code, status.HTTP_201_CREATED)
 
         # 10. Regra do Dia Inteiro: reserva de Dia Inteiro torna todos os turnos indisponíveis
-        data_dia_todo = "2026-11-28"
+        data_dia_todo = (date.today() + timedelta(days=15)).isoformat()
         res_dia_todo = self.client.post('/api/reservas/', {
             'area_comum': area.id,
             'data_reserva': data_dia_todo,

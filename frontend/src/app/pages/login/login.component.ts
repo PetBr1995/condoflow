@@ -37,6 +37,9 @@ export class LoginComponent {
       next: (resposta) => {
         this.carregando = false;
         localStorage.setItem('token', resposta.access);
+        if (resposta.refresh) {
+          localStorage.setItem('refresh_token', resposta.refresh);
+        }
         this.router.navigate(['/dashboard']);
       },
       error: (erro) => {

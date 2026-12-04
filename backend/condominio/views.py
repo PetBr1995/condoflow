@@ -18,8 +18,8 @@ class CondominioViewSet(viewsets.ModelViewSet):
     serializer_class = CondominioSerializer
 
     def get_permissions(self):
-        # Apenas superadministrador da plataforma pode criar ou listar todos os condomínios
-        if self.action in ['create', 'destroy']:
+        # Apenas superadministrador da plataforma pode criar, editar ou remover condomínios
+        if self.action in ['create', 'update', 'partial_update', 'destroy']:
             return [IsAdminUser()]
         return [EhAutenticado()]
 
@@ -341,6 +341,12 @@ class ReservaViewSet(viewsets.ModelViewSet):
         # Morador comum vê as suas reservas
         return Reserva.objects.filter(condominio=user.condominio, morador=user).select_related('area_comum', 'morador')
 
+    def get_permissions(self):
+        # Apenas síndico pode editar diretamente (status/resposta) ou excluir reservas
+        if self.action in ['update', 'partial_update', 'destroy']:
+            return [EhAutenticado(), IsSindico()]
+        return [EhAutenticado()]
+
     def perform_create(self, serializer):
         user = self.request.user
         serializer.save(morador=user, condominio=user.condominio)
@@ -454,8 +460,8 @@ class EncomendaViewSet(viewsets.ModelViewSet):
         ).select_related('endereco', 'morador')
 
     def get_permissions(self):
-        # Apenas síndico/porteiro pode cadastrar encomendas recebidas
-        if self.action in ['create', 'destroy']:
+        # Apenas síndico/porteiro pode cadastrar, editar ou remover encomendas recebidas
+        if self.action in ['create', 'update', 'partial_update', 'destroy']:
             return [EhAutenticado(), IsSindico()]
         return [EhAutenticado()]
 
@@ -497,6 +503,11 @@ class AutorizacaoAcessoViewSet(viewsets.ModelViewSet):
             condominio=user.condominio,
             endereco=user.endereco
         ).select_related('endereco', 'morador')
+
+    def get_permissions(self):
+        if self.action in ['update', 'partial_update', 'destroy']:
+            return [EhAutenticado(), IsSindico()]
+        return [EhAutenticado()]
 
     @action(detail=True, methods=['post'], permission_classes=[EhAutenticado, IsSindico])
     def registrar_entrada(self, request, pk=None):
@@ -585,14 +596,19 @@ class EnqueteViewSet(viewsets.ModelViewSet):
             return Response({'erro': 'Sua unidade (apartamento) já computou um voto nesta enquete.'}, status=status.HTTP_400_BAD_REQUEST)
 
         opcao = request.data.get('opcao_escolhida')
-        if not opcao or int(opcao) not in [1, 2, 3, 4]:
+        try:
+            opcao_int = int(opcao)
+        except (TypeError, ValueError):
+            return Response({'erro': 'Selecione uma opção válida de voto.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        if opcao_int not in [1, 2, 3, 4]:
             return Response({'erro': 'Selecione uma opção válida de voto.'}, status=status.HTTP_400_BAD_REQUEST)
 
         VotoEnquete.objects.create(
             enquete=enquete,
             morador=user,
             endereco=user.endereco,
-            opcao_escolhida=int(opcao)
+            opcao_escolhida=opcao_int
         )
 
         enquete = Enquete.objects.prefetch_related('votos').get(id=enquete.id)
@@ -791,8 +807,9 @@ class PortariaTotemViewSet(viewsets.ViewSet):
     """
     Controlador de Portaria e Totem Facial:
     Recebe frames da câmera ao vivo, compara com o banco de dados e registra acessos.
+    Acesso restrito a síndicos, porteiros e administradores (proteção LGPD).
     """
-    permission_classes = [EhAutenticado]
+    permission_classes = [EhAutenticado, IsSindico]
 
     @action(detail=False, methods=['post'], url_path='identificar-face')
     def identificar_face(self, request):
@@ -819,8 +836,9 @@ class PortariaTotemViewSet(viewsets.ViewSet):
             })
 
         vetor_camera = resultado['vetor']
-        hoje = date.today()
-        hora_atual = datetime.now().hour
+        agora_local = timezone.localtime()
+        hoje = agora_local.date()
+        hora_atual = agora_local.hour
 
         # 1. Busca biometrias ativas do condomínio (Moradores e Visitantes válidos)
         biometrias_moradores = BiometriaFacial.objects.filter(
