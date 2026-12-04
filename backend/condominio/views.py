@@ -777,6 +777,9 @@ class VisitanteViewSet(viewsets.ModelViewSet):
         if visitante.status != 'ativo':
             return Response({'erro': 'Este convite não está mais ativo.'}, status=status.HTTP_400_BAD_REQUEST)
 
+        if visitante.data_fim < timezone.localdate():
+            return Response({'erro': 'Este convite já expirou.'}, status=status.HTTP_400_BAD_REQUEST)
+
         foto_base64 = request.data.get('foto_base64')
         if not foto_base64:
             return Response({'erro': 'Foto não fornecida.'}, status=status.HTTP_400_BAD_REQUEST)

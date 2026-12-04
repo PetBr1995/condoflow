@@ -1,8 +1,17 @@
+import binascii
+import logging
+import threading
+import time
 import cv2
 import numpy as np
 import base64
 from pathlib import Path
 from PIL import Image
+
+logger = logging.getLogger('condominio.facial')
+
+# Limite defensivo de payload Base64 (~3 MB decodificados) contra OOM/DoS
+MAX_BASE64_LENGTH = 4_000_000
 
 # Caminhos para os pesos dos modelos de Deep Learning
 MODELS_DIR = Path(__file__).resolve().parent / 'models_weights'
@@ -12,25 +21,33 @@ YUNET_PATH = MODELS_DIR / 'face_detection_yunet_2023mar.onnx'
 # Classificador Haar Cascade como fallback de segurança
 FACE_CASCADE = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 
-# Instância única em memória do extrator SFace (OpenCV Deep Learning)
+# Lock de inferência: OpenCV DNN não é thread-safe para chamadas concorrentes na mesma instância
+_inference_lock = threading.Lock()
 _sface_recognizer = None
+_yunet_detector = None
+
 
 def get_sface_recognizer():
-    """Retorna o modelo SFace (MobileFaceNet/ResNet 128d) carregado."""
+    """Retorna o modelo SFace (MobileFaceNet/ResNet 128d) carregado em memória."""
     global _sface_recognizer
     if _sface_recognizer is None and SFACE_PATH.exists():
         try:
             _sface_recognizer = cv2.FaceRecognizerSF.create(str(SFACE_PATH), '')
+            logger.info("Modelo SFace carregado com sucesso.")
         except Exception as e:
-            print(f"[FacialEngine] Erro ao carregar SFace: {e}")
+            logger.exception("Erro ao carregar modelo SFace: %s", e)
             _sface_recognizer = None
     return _sface_recognizer
 
+
 def get_yunet_detector(largura: int, altura: int, score_threshold: float = 0.6):
-    """Retorna o detector CNN YuNet configurado para a dimensão do frame."""
-    if YUNET_PATH.exists():
-        try:
-            return cv2.FaceDetectorYN.create(
+    """Retorna instância cacheada do detector CNN YuNet ajustada à dimensão do frame."""
+    global _yunet_detector
+    if not YUNET_PATH.exists():
+        return None
+    try:
+        if _yunet_detector is None:
+            _yunet_detector = cv2.FaceDetectorYN.create(
                 str(YUNET_PATH),
                 '',
                 (int(largura), int(altura)),
@@ -38,22 +55,37 @@ def get_yunet_detector(largura: int, altura: int, score_threshold: float = 0.6):
                 nms_threshold=0.3,
                 top_k=5
             )
-        except Exception as e:
-            print(f"[FacialEngine] Erro ao instanciar YuNet: {e}")
+            logger.info("Detector CNN YuNet carregado em memória.")
+        else:
+            _yunet_detector.setInputSize((int(largura), int(altura)))
+        return _yunet_detector
+    except Exception as e:
+        logger.exception("Erro ao instanciar/redimensionar YuNet: %s", e)
     return None
 
+
 def decodificar_imagem_base64(imagem_base64: str) -> np.ndarray:
-    """Decodifica uma string base64 (com ou sem prefixo data:image/...) para um array OpenCV BGR."""
-    if not imagem_base64:
+    """Decodifica uma string base64 (com ou sem prefixo data:image/...) com validação defensiva."""
+    if not imagem_base64 or not isinstance(imagem_base64, str):
         return None
-    
+
+    if len(imagem_base64) > MAX_BASE64_LENGTH:
+        logger.warning("Payload facial rejeitado por exceder limite máximo (%d chars).", len(imagem_base64))
+        return None
+
     if ',' in imagem_base64:
         imagem_base64 = imagem_base64.split(',', 1)[1]
-    
-    dados = base64.b64decode(imagem_base64)
-    arr = np.frombuffer(dados, dtype=np.uint8)
-    img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-    return img
+
+    try:
+        dados = base64.b64decode(imagem_base64, validate=False)
+        arr = np.frombuffer(dados, dtype=np.uint8)
+        if arr.size == 0:
+            return None
+        img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+        return img
+    except (ValueError, binascii.Error, cv2.error) as e:
+        logger.warning("Falha ao decodificar imagem Base64: %s", e)
+        return None
 
 def codificar_imagem_base64(img_bgr: np.ndarray, formato: str = '.jpg') -> str:
     """Codifica um array OpenCV para string base64 com prefixo data:image/jpeg;base64,..."""
@@ -138,11 +170,12 @@ def processar_foto_facial(imagem_base64: str) -> dict:
     - Extrai o vetor biométrico profundo de 128 dimensões via SFace;
     - Retorna status, coordenadas, face recortada em base64 e vetor.
     """
+    t_inicio = time.perf_counter()
     img = decodificar_imagem_base64(imagem_base64)
     if img is None:
         return {
             'sucesso': False,
-            'erro': 'Imagem inválida ou não pôde ser decodificada.'
+            'erro': 'Imagem inválida, muito grande ou corrompida. Tente capturar novamente.'
         }
 
     altura, largura = img.shape[:2]
@@ -152,83 +185,95 @@ def processar_foto_facial(imagem_base64: str) -> dict:
             'erro': 'Resolução da foto muito baixa. Aproxime a câmera do rosto.'
         }
 
-    recognizer = get_sface_recognizer()
-    detector = get_yunet_detector(largura, altura, score_threshold=0.6)
-
     face_recortada_bgr = None
     vetor_biometrico = None
+    detector_usado = 'none'
     coord = {'x': 0, 'y': 0, 'w': 0, 'h': 0}
 
-    # 1. Tentativa com detector CNN YuNet
-    if detector is not None and recognizer is not None:
-        _, faces_detected = detector.detect(img)
-        if faces_detected is not None and len(faces_detected) > 0:
-            if len(faces_detected) > 1:
+    # 1. Tentativa com detector CNN YuNet (protegida por lock para thread-safety do OpenCV DNN)
+    with _inference_lock:
+        recognizer = get_sface_recognizer()
+        detector = get_yunet_detector(largura, altura, score_threshold=0.6)
+
+        if detector is not None and recognizer is not None:
+            _, faces_detected = detector.detect(img)
+            if faces_detected is not None and len(faces_detected) > 0:
+                if len(faces_detected) > 1:
+                    return {
+                        'sucesso': False,
+                        'erro': 'Mais de um rosto detectado. Apenas uma pessoa deve aparecer na câmera.'
+                    }
+                face_data = faces_detected[0]
+                coord = {
+                    'x': int(face_data[0]),
+                    'y': int(face_data[1]),
+                    'w': int(face_data[2]),
+                    'h': int(face_data[3])
+                }
+                # Alinha e recorta com os 5 pontos anatômicos (olhos, nariz, boca)
+                face_recortada_bgr = recognizer.alignCrop(img, face_data)
+                raw_feat = recognizer.feature(face_recortada_bgr).flatten()
+                norm = np.linalg.norm(raw_feat)
+                if norm > 0:
+                    raw_feat /= norm
+                vetor_biometrico = raw_feat.tolist()
+                detector_usado = 'yunet'
+
+        # 2. Fallback com Haar Cascade se YuNet não encontrou face
+        if vetor_biometrico is None:
+            cinza = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+            faces_haar = FACE_CASCADE.detectMultiScale(
+                cinza,
+                scaleFactor=1.15,
+                minNeighbors=5,
+                minSize=(60, 60),
+                flags=cv2.CASCADE_SCALE_IMAGE
+            )
+
+            if len(faces_haar) == 0:
+                logger.info("Face não detectada (dim=%dx%d, tempo=%.1fms)", largura, altura, (time.perf_counter() - t_inicio) * 1000)
                 return {
                     'sucesso': False,
-                    'erro': 'Mais de um rosto detectado. Apenas uma pessoa deve aparecer na câmera.'
+                    'erro': 'Nenhum rosto foi detectado na imagem. Centralize o rosto na câmera com boa iluminação.'
                 }
-            face_data = faces_detected[0]
-            coord = {
-                'x': int(face_data[0]),
-                'y': int(face_data[1]),
-                'w': int(face_data[2]),
-                'h': int(face_data[3])
-            }
-            # Alinha e recorta com os 5 pontos anatômicos (olhos, nariz, boca)
-            face_recortada_bgr = recognizer.alignCrop(img, face_data)
-            raw_feat = recognizer.feature(face_recortada_bgr).flatten()
-            norm = np.linalg.norm(raw_feat)
-            if norm > 0:
-                raw_feat /= norm
-            vetor_biometrico = raw_feat.tolist()
 
-    # 2. Fallback com Haar Cascade se YuNet não encontrou face
-    if vetor_biometrico is None:
-        cinza = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        faces_haar = FACE_CASCADE.detectMultiScale(
-            cinza,
-            scaleFactor=1.15,
-            minNeighbors=5,
-            minSize=(60, 60),
-            flags=cv2.CASCADE_SCALE_IMAGE
-        )
+            if len(faces_haar) > 1:
+                return {
+                    'sucesso': False,
+                    'erro': 'Mais de um rosto detectado. Apenas uma pessoa deve aparecer na foto de cadastro.'
+                }
 
-        if len(faces_haar) == 0:
-            return {
-                'sucesso': False,
-                'erro': 'Nenhum rosto foi detectado na imagem. Centralize o rosto na câmera com boa iluminação.'
-            }
+            x, y, w, h = faces_haar[0]
+            coord = {'x': int(x), 'y': int(y), 'w': int(w), 'h': int(h)}
 
-        if len(faces_haar) > 1:
-            return {
-                'sucesso': False,
-                'erro': 'Mais de um rosto detectado. Apenas uma pessoa deve aparecer na foto de cadastro.'
-            }
+            pad_x = int(w * 0.15)
+            pad_y = int(h * 0.20)
+            x1 = max(0, x - pad_x)
+            y1 = max(0, y - pad_y)
+            x2 = min(largura, x + w + pad_x)
+            y2 = min(altura, y + h + int(pad_y * 0.8))
 
-        x, y, w, h = faces_haar[0]
-        coord = {'x': int(x), 'y': int(y), 'w': int(w), 'h': int(h)}
+            crop = img[y1:y2, x1:x2]
+            face_recortada_bgr = cv2.resize(crop, (112, 112), interpolation=cv2.INTER_AREA)
 
-        pad_x = int(w * 0.15)
-        pad_y = int(h * 0.20)
-        x1 = max(0, x - pad_x)
-        y1 = max(0, y - pad_y)
-        x2 = min(largura, x + w + pad_x)
-        y2 = min(altura, y + h + int(pad_y * 0.8))
+            if recognizer is not None:
+                raw_feat = recognizer.feature(face_recortada_bgr).flatten()
+                norm = np.linalg.norm(raw_feat)
+                if norm > 0:
+                    raw_feat /= norm
+                vetor_biometrico = raw_feat.tolist()
+                detector_usado = 'haar+sface'
+            else:
+                vetor_biometrico = _extrair_vetor_lbp_hog_fallback(face_recortada_bgr)
+                detector_usado = 'haar+fallback'
 
-        crop = img[y1:y2, x1:x2]
-        face_recortada_bgr = cv2.resize(crop, (112, 112), interpolation=cv2.INTER_AREA)
+    # 3. Quality Gate Biométrico: distância mínima, iluminação e nitidez (anti-blur)
+    if coord['w'] < 70 or coord['h'] < 70:
+        return {
+            'sucesso': False,
+            'erro': 'Rosto muito distante da câmera. Aproxime-se para realizar a leitura.'
+        }
 
-        if recognizer is not None:
-            raw_feat = recognizer.feature(face_recortada_bgr).flatten()
-            norm = np.linalg.norm(raw_feat)
-            if norm > 0:
-                raw_feat /= norm
-            vetor_biometrico = raw_feat.tolist()
-        else:
-            vetor_biometrico = _extrair_vetor_lbp_hog_fallback(face_recortada_bgr)
-
-    # 3. Validação de iluminação
     face_gray = cv2.cvtColor(face_recortada_bgr, cv2.COLOR_BGR2GRAY)
     brilho_medio = float(np.mean(face_gray))
     if brilho_medio < 30:
@@ -242,14 +287,30 @@ def processar_foto_facial(imagem_base64: str) -> dict:
             'erro': 'Foto muito superexposta / com excesso de luz no rosto.'
         }
 
+    nitidez = float(cv2.Laplacian(face_gray, cv2.CV_64F).var())
+    if nitidez < 35.0:
+        logger.info("Foto rejeitada por baixa nitidez (laplacian=%.1f, detector=%s)", nitidez, detector_usado)
+        return {
+            'sucesso': False,
+            'erro': 'Foto borrada ou sem foco. Mantenha o rosto parado por 1 segundo e tente novamente.'
+        }
+
     face_base64 = codificar_imagem_base64(face_recortada_bgr)
+    latencia_ms = round((time.perf_counter() - t_inicio) * 1000, 1)
+    logger.info(
+        "Face processada com sucesso (detector=%s, bbox=%dx%d, brilho=%.1f, nitidez=%.1f, tempo=%.1fms)",
+        detector_usado, coord['w'], coord['h'], brilho_medio, nitidez, latencia_ms
+    )
 
     return {
         'sucesso': True,
         'vetor': vetor_biometrico,
         'face_base64': face_base64,
         'coordenadas': coord,
-        'brilho': round(brilho_medio, 1)
+        'brilho': round(brilho_medio, 1),
+        'nitidez': round(nitidez, 1),
+        'detector': detector_usado,
+        'latencia_ms': latencia_ms
     }
 
 def calcular_similaridade_cosseno(vetor1: list, vetor2: list) -> float:

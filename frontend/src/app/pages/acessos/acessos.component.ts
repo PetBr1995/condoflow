@@ -55,6 +55,8 @@ export class AcessosComponent implements OnInit, OnDestroy {
   totemAutoScan: boolean = false;
   contagemRegressivaTotem: number = 0;
   timerContagem: any = null;
+  errosConsecutivosTotem: number = 0;
+  private cooldownTotemAte: number = 0;
 
   constructor(
     public acessosService: AcessosService,
@@ -354,11 +356,14 @@ export class AcessosComponent implements OnInit, OnDestroy {
   toggleAutoScan(): void {
     this.totemAutoScan = !this.totemAutoScan;
     if (this.totemAutoScan) {
+      this.errosConsecutivosTotem = 0;
+      this.mensagemErro = '';
       this.intervaloTotem = setInterval(() => {
-        if (!this.analisandoFaceTotem && this.cameraTotemAtiva) {
+        const emCooldown = Date.now() < this.cooldownTotemAte;
+        if (!this.analisandoFaceTotem && this.cameraTotemAtiva && !emCooldown) {
           this.analisarFaceAoVivo();
         }
-      }, 2500); // Analisa a cada 2.5s
+      }, 2500); // Analisa a cada 2.5s respeitando cooldown pós-liberação
     } else {
       if (this.intervaloTotem) {
         clearInterval(this.intervaloTotem);
@@ -388,12 +393,33 @@ export class AcessosComponent implements OnInit, OnDestroy {
 
     this.acessosService.identificarFacePortaria(frameBase64, 'Portão Principal Pedestres').subscribe({
       next: (resultado) => {
+        this.errosConsecutivosTotem = 0;
+        this.mensagemErro = '';
         this.ultimoAcessoTotem = resultado;
         this.analisandoFaceTotem = false;
+
+        // Cooldown de 6s após liberação para evitar registros duplicados no Auto-Scan
+        if (resultado.autorizado) {
+          this.cooldownTotemAte = Date.now() + 6000;
+        }
         this.carregarHistoricoTotem();
       },
       error: () => {
         this.analisandoFaceTotem = false;
+        this.errosConsecutivosTotem++;
+        this.ultimoAcessoTotem = null;
+
+        if (this.errosConsecutivosTotem >= 3 && this.totemAutoScan) {
+          // Circuit-breaker: pausa Auto-Scan após 3 falhas seguidas de rede/servidor
+          if (this.intervaloTotem) {
+            clearInterval(this.intervaloTotem);
+            this.intervaloTotem = null;
+          }
+          this.totemAutoScan = false;
+          this.mensagemErro = 'Totem pausado após 3 falhas seguidas de comunicação. Utilize a liberação manual e verifique a conexão da portaria.';
+        } else {
+          this.mensagemErro = 'Falha de comunicação com o servidor na portaria. Utilize a liberação manual enquanto a conexão é restabelecida.';
+        }
       }
     });
   }
