@@ -33,7 +33,7 @@ services:
       - key: CORS_ALLOW_ALL_ORIGINS
         value: "False"
       - key: CORS_ALLOWED_ORIGINS
-        value: "https://condoflow-frontend.onrender.com,http://localhost:4200"
+        value: "https://condoflow-frontend-7e4z.onrender.com,http://localhost:4200"
 
   # Frontend SPA (Angular)
   - type: web
