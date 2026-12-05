@@ -7,7 +7,8 @@ import { API_CONFIG } from '../config';
 let isRefreshing = false;
 const refreshTokenSubject = new BehaviorSubject<string | null>(null);
 
-const REQUEST_TIMEOUT_MS = 15000;
+const REQUEST_TIMEOUT_MS = 30000;
+const AUTH_TIMEOUT_MS = 60000;
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = localStorage.getItem('token');
@@ -15,6 +16,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const http = inject(HttpClient);
 
   const isAuthEndpoint = req.url.includes('/token/') || req.url.includes('/token/refresh/');
+  const requestTimeout = isAuthEndpoint ? AUTH_TIMEOUT_MS : REQUEST_TIMEOUT_MS;
 
   let headers = req.headers;
   if (token && !isAuthEndpoint) {
@@ -24,7 +26,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const requisicaoClonada = req.clone({ headers });
 
   return next(requisicaoClonada).pipe(
-    timeout(REQUEST_TIMEOUT_MS),
+    timeout(requestTimeout),
     catchError((erro: HttpErrorResponse) => {
       if (erro.status === 401 && !isAuthEndpoint) {
         const refreshToken = localStorage.getItem('refresh_token');
