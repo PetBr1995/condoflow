@@ -13,6 +13,7 @@ import { DocumentosComponent } from './pages/documentos/documentos.component';
 import { EnquetesComponent } from './pages/enquetes/enquetes.component';
 import { ConvitePublicoComponent } from './pages/convite-publico/convite-publico.component';
 import { authGuard } from './guards/auth.guard';
+import { sindicoGuard } from './guards/sindico.guard';
 import { redirectIfAuthenticatedGuard } from './guards/redirect-authenticated.guard';
 
 export const routes: Routes = [
@@ -91,7 +92,7 @@ export const routes: Routes = [
   { 
     path: 'moradores', 
     component: Moradores,
-    canActivate: [authGuard] 
+    canActivate: [authGuard, sindicoGuard] 
   },
 
   // Fallback

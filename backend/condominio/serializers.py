@@ -197,6 +197,17 @@ class ChamadoSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['condominio', 'autor', 'created_at', 'updated_at']
 
+    def validate_foto(self, value):
+        if not value:
+            return value
+        max_bytes = 5 * 1024 * 1024  # 5 MB
+        if getattr(value, 'size', 0) > max_bytes:
+            raise serializers.ValidationError("A foto do chamado não pode ultrapassar 5 MB.")
+        ext = (getattr(value, 'name', '') or '').rsplit('.', 1)[-1].lower()
+        if ext not in {'jpg', 'jpeg', 'png', 'webp'}:
+            raise serializers.ValidationError("Formato de imagem inválido. Utilize JPG, PNG ou WEBP.")
+        return value
+
     def create(self, validated_data):
         request = self.context.get('request')
         user = getattr(request, 'user', None)
@@ -457,6 +468,20 @@ class DocumentoCondominioSerializer(serializers.ModelSerializer):
         except Exception:
             return 0
 
+    def validate_arquivo(self, value):
+        if not value:
+            return value
+        max_bytes = 10 * 1024 * 1024  # 10 MB
+        if getattr(value, 'size', 0) > max_bytes:
+            raise serializers.ValidationError("O documento não pode ultrapassar 10 MB.")
+        ext = (getattr(value, 'name', '') or '').rsplit('.', 1)[-1].lower()
+        extensoes_permitidas = {'pdf', 'png', 'jpg', 'jpeg', 'webp', 'doc', 'docx', 'xls', 'xlsx', 'txt'}
+        if ext not in extensoes_permitidas:
+            raise serializers.ValidationError(
+                "Tipo de arquivo não permitido. Formatos aceitos: PDF, imagens, Word, Excel ou TXT."
+            )
+        return value
+
     def create(self, validated_data):
         user = self.context['request'].user
         return DocumentoCondominio.objects.create(
@@ -484,24 +509,29 @@ class EnqueteSerializer(serializers.ModelSerializer):
         ]
         read_only_fields = ['condominio', 'criado_por', 'created_at']
 
+    def _contar_votos(self, obj, opcao: int) -> int:
+        # Usa obj.votos.all() em memória para aproveitar o prefetch_related('votos') sem N+1 queries
+        return sum(1 for v in obj.votos.all() if v.opcao_escolhida == opcao)
+
     def get_votos_opcao_1(self, obj):
-        return obj.votos.filter(opcao_escolhida=1).count()
+        return self._contar_votos(obj, 1)
 
     def get_votos_opcao_2(self, obj):
-        return obj.votos.filter(opcao_escolhida=2).count()
+        return self._contar_votos(obj, 2)
 
     def get_votos_opcao_3(self, obj):
-        return obj.votos.filter(opcao_escolhida=3).count()
+        return self._contar_votos(obj, 3)
 
     def get_votos_opcao_4(self, obj):
-        return obj.votos.filter(opcao_escolhida=4).count()
+        return self._contar_votos(obj, 4)
 
     def get_minha_opcao_votada(self, obj):
-        user = self.context.get('request').user if 'request' in self.context else None
-        if user and user.is_authenticated and user.endereco:
-            voto = obj.votos.filter(endereco=user.endereco).first()
-            if voto:
-                return voto.opcao_escolhida
+        request = self.context.get('request')
+        user = getattr(request, 'user', None)
+        if user and user.is_authenticated and user.endereco_id:
+            for voto in obj.votos.all():
+                if voto.endereco_id == user.endereco_id:
+                    return voto.opcao_escolhida
         return None
 
     def create(self, validated_data):

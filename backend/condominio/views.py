@@ -1168,3 +1168,25 @@ class LogNotificacaoViewSet(viewsets.ReadOnlyModelViewSet):
         return LogNotificacao.objects.filter(condominio=user.condominio)
 
 
+class HealthCheckView(APIView):
+    """Probe leve de liveness/readiness para infraestrutura (Render, Docker, Uptime Monitors)."""
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_classes = []
+
+    def get(self, request):
+        from django.db import connection
+        try:
+            connection.ensure_connection()
+            return Response(
+                {'status': 'ok', 'service': 'CondoFlow API', 'database': 'ok'},
+                status=status.HTTP_200_OK
+            )
+        except Exception:
+            return Response(
+                {'status': 'degraded', 'service': 'CondoFlow API', 'database': 'error'},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE
+            )
+
+
+

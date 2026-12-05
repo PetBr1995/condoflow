@@ -1,3 +1,5 @@
+import os
+import secrets
 from datetime import date, timedelta
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
@@ -12,11 +14,34 @@ from condominio.models import (
 
 Usuario = get_user_model()
 
+
 class Command(BaseCommand):
-    help = "Popula o banco de produção de forma idempotente com condomínios e usuários de teste"
+    help = "Popula dados iniciais de demonstração de forma idempotente (apenas quando ENABLE_DEMO_SEED=True ou --force)"
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            '--force',
+            action='store_true',
+            help='Executa o seed mesmo sem ENABLE_DEMO_SEED=True no ambiente.'
+        )
 
     def handle(self, *args, **options):
-        self.stdout.write(self.style.NOTICE("Verificando / populando dados iniciais no banco de produção..."))
+        enable_seed = os.environ.get('ENABLE_DEMO_SEED', 'False').lower() in ('1', 'true', 'yes', 'on')
+        if not enable_seed and not options.get('force'):
+            self.stdout.write(self.style.WARNING(
+                "seed_prod ignorado (defina ENABLE_DEMO_SEED=True ou use --force para executar). "
+                "Nenhuma credencial foi alterada."
+            ))
+            return
+
+        default_password = os.environ.get('SEED_DEFAULT_PASSWORD', '').strip()
+        if not default_password:
+            default_password = secrets.token_urlsafe(12)
+            self.stdout.write(self.style.WARNING(
+                f"SEED_DEFAULT_PASSWORD não definida. Senha inicial gerada para novos usuários: {default_password}"
+            ))
+
+        self.stdout.write(self.style.NOTICE("Verificando / populando dados iniciais (sem sobrescrever senhas existentes)..."))
 
         # 1. SuperAdmin da Plataforma SaaS
         admin_user, created = Usuario.objects.get_or_create(
@@ -30,12 +55,9 @@ class Command(BaseCommand):
             }
         )
         if created:
-            admin_user.set_password("admin123")
+            admin_user.set_password(default_password)
             admin_user.save()
             self.stdout.write(self.style.SUCCESS("SuperAdmin (99999999999) criado com sucesso!"))
-        else:
-            admin_user.set_password("admin123")
-            admin_user.save()
 
         # 2. Condomínio 1: Residencial Flores de Manaus
         condo1, _ = Condominio.objects.get_or_create(
@@ -90,13 +112,12 @@ class Command(BaseCommand):
             }
         )
         if created:
-            sindico1.set_password("admin123")
+            sindico1.set_password(default_password)
             sindico1.save()
         else:
             sindico1.condominio = condo1
             sindico1.is_sindico = True
-            sindico1.set_password("admin123")
-            sindico1.save()
+            sindico1.save(update_fields=['condominio', 'is_sindico'])
 
         # 6. Síndica 2 (Parque do Sol)
         sindica2, created = Usuario.objects.get_or_create(
@@ -111,13 +132,12 @@ class Command(BaseCommand):
             }
         )
         if created:
-            sindica2.set_password("admin123")
+            sindica2.set_password(default_password)
             sindica2.save()
         else:
             sindica2.condominio = condo2
             sindica2.is_sindico = True
-            sindica2.set_password("admin123")
-            sindica2.save()
+            sindica2.save(update_fields=['condominio', 'is_sindico'])
 
         # 7. Morador Peterson Brito (Flores de Manaus - A101)
         morador, created = Usuario.objects.get_or_create(
@@ -133,13 +153,12 @@ class Command(BaseCommand):
             }
         )
         if created:
-            morador.set_password("admin123")
+            morador.set_password(default_password)
             morador.save()
         else:
             morador.condominio = condo1
             morador.endereco = unidade_a101
-            morador.set_password("admin123")
-            morador.save()
+            morador.save(update_fields=['condominio', 'endereco'])
 
         # 8. Áreas Comuns
         AreaComum.objects.get_or_create(

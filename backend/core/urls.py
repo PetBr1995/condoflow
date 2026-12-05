@@ -4,12 +4,15 @@ from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework_simplejwt.views import TokenRefreshView
 from condominio.serializers import CustomTokenObtainPairSerializer
+from condominio.views import HealthCheckView
 from rest_framework_simplejwt.views import TokenObtainPairView
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
 
 urlpatterns = [
+    path('', HealthCheckView.as_view(), name='root_health'),
+    path('api/health/', HealthCheckView.as_view(), name='api_health'),
     path('admin/', admin.site.urls),
     
     # Autenticação JWT

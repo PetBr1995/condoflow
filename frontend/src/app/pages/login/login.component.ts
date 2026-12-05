@@ -44,10 +44,18 @@ export class LoginComponent {
       },
       error: (erro) => {
         this.carregando = false;
-        if (erro.status === 401) {
+        if (erro?.status === 401) {
           this.erroLogin = 'CPF ou senha incorretos. Tente novamente.';
-        } else {
+        } else if (erro?.status === 429) {
+          this.erroLogin = 'Muitas tentativas de login. Aguarde um minuto e tente novamente.';
+        } else if (erro?.name === 'TimeoutError') {
           this.erroLogin = 'Servidor iniciando (cold start). Aguarde alguns segundos e tente novamente.';
+        } else if (erro?.status === 0) {
+          this.erroLogin = 'Não foi possível conectar ao servidor. Verifique sua conexão ou política de CORS.';
+        } else if (erro?.status >= 500) {
+          this.erroLogin = 'Erro interno no servidor. Tente novamente em instantes.';
+        } else {
+          this.erroLogin = 'Não foi possível concluir o login. Verifique os dados e tente novamente.';
         }
       }
     });

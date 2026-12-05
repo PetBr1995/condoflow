@@ -626,4 +626,31 @@ class CondoFlowE2ETestCase(APITestCase):
         self.assertEqual(res_morador.status_code, status.HTTP_403_FORBIDDEN)
         self.assertEqual(LogNotificacao.objects.filter(condominio=self.condo_alpha).count(), 3)
 
+    # ==========================================
+    # TESTE 10: HEALTHCHECK E VALIDAÇÃO DE UPLOAD
+    # ==========================================
+    def test_healthcheck_e_validacao_upload_documento(self):
+        """Garante 200 OK em / e /api/health/ e rejeição de extensões proibidas em /api/documentos/."""
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        res_root = self.client.get('/')
+        self.assertEqual(res_root.status_code, status.HTTP_200_OK)
+        self.assertEqual(res_root.data['status'], 'ok')
+        self.assertEqual(res_root.data['database'], 'ok')
+
+        res_health = self.client.get('/api/health/')
+        self.assertEqual(res_health.status_code, status.HTTP_200_OK)
+        self.assertEqual(res_health.data['status'], 'ok')
+
+        headers_sindico = self.get_jwt_header("11111111111")
+        arquivo_invalido = SimpleUploadedFile("malware.exe", b"MZ-fake-binary", content_type="application/octet-stream")
+        res_upload = self.client.post('/api/documentos/', {
+            'titulo': 'Arquivo Suspeito',
+            'categoria': 'geral',
+            'arquivo': arquivo_invalido,
+        }, format='multipart', **headers_sindico)
+        self.assertEqual(res_upload.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('arquivo', res_upload.data)
+
+
 
