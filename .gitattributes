@@ -1,2 +1,11 @@
-# ferramentas de agente: não contam nas linguagens do projeto
+# ferramentas de agente e assets de skills: não contam nas linguagens do projeto
 .agents/** linguist-vendored
+.agents/**/* linguist-vendored
+.agents/* linguist-vendored
+.agents/*/* linguist-vendored
+.agents/*/*/* linguist-vendored
+.agents/*/*/*/* linguist-vendored
+.agents/*/*/*/*/* linguist-vendored
+.agents/*/*/*/*/*/* linguist-vendored
+.agents/*/*/*/*/*/*/* linguist-vendored
+.agents/*/*/*/*/*/*/*/* linguist-vendored
