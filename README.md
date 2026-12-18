@@ -4,6 +4,7 @@
 ### Plataforma SaaS de Gestão Condominial & Portaria Autônoma com IA
 **Desenvolvida com Engenharia Agêntica (AI Tech Team), Engenharia de Contexto, Spec-Driven Development (SDD) e RAG**
 
+[![CI](https://github.com/PetBr1995/condoflow/actions/workflows/ci.yml/badge.svg)](https://github.com/PetBr1995/condoflow/actions/workflows/ci.yml)
 [![Angular](https://img.shields.io/badge/Angular-18.2-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
 [![Django](https://img.shields.io/badge/Django-5.0+-092E20?style=for-the-badge&logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
