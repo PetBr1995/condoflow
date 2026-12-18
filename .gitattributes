@@ -1,0 +1,2 @@
+# ferramentas de agente: não contam nas linguagens do projeto
+.agents/** linguist-vendored
