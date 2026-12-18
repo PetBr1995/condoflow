@@ -10,5 +10,5 @@
 .agents/*/*/*/*/*/*/* linguist-vendored
 .agents/*/*/*/*/*/*/*/* linguist-vendored
 
-# evita que CSS infle a linguagem principal do repositório
-*.css linguist-detectable=false
+# marca arquivos CSS como linguist-generated nas estatísticas
+*.css linguist-generated=true
