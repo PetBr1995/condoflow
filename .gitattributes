@@ -9,3 +9,6 @@
 .agents/*/*/*/*/*/* linguist-vendored
 .agents/*/*/*/*/*/*/* linguist-vendored
 .agents/*/*/*/*/*/*/*/* linguist-vendored
+
+# evita que CSS infle a linguagem principal do repositório
+*.css linguist-detectable=false
