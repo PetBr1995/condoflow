@@ -22,6 +22,12 @@
 
 </div>
 
+
+🌐 **Demo ao vivo / Live demo:** [https://condoflow-frontend-7e4z.onrender.com](https://condoflow-frontend-7e4z.onrender.com)
+
+![CondoFlow Preview](docs/condoflow-preview.png)
+
+
 ## 📌 Sumário Executivo
 
 O **CondoFlow** é um ecossistema SaaS *multi-tenant* de alta disponibilidade voltado para a modernização da gestão e segurança condominial. A plataforma integra uma **Landing Page Comercial interativa**, um **Totem de Portaria Autônomo** com reconhecimento facial por redes neurais profundas (executadas localmente via ONNX), aplicativo do morador responsivo e empacotável para Android/iOS via Capacitor, além de um painel administrativo completo para síndicos e administradoras com identidade visual unificada.
