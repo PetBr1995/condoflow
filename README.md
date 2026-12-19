@@ -25,7 +25,15 @@
 
 🌐 **Demo ao vivo / Live demo:** [https://condoflow-frontend-7e4z.onrender.com](https://condoflow-frontend-7e4z.onrender.com)
 
-![CondoFlow Preview](docs/condoflow-preview.png)
+![CondoFlow Demo](docs/condoflow-demo.gif)
+
+## 📸 Telas do Sistema
+
+| Dashboard Operacional | Portaria & Biometria Facial (OpenCV) |
+| :---: | :---: |
+| ![Dashboard Operacional](docs/condoflow-dashboard.png) | ![Portaria & Biometria Facial](docs/condoflow-portaria.png) |
+| **Reservas de Áreas Comuns** | **Votações & Assembleia Ágil** |
+| ![Reservas de Áreas Comuns](docs/condoflow-reservas.png) | ![Votações & Assembleia Ágil](docs/condoflow-votacoes.png) |
 
 
 ## 📌 Sumário Executivo
